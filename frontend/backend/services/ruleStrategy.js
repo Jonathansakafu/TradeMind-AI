@@ -44,6 +44,25 @@
 // rules are the live rules.
 // trailAtr (stop trailed after every closed candle) is supported but unused.
 //
+// 2026-12-03: stricter filters (the user: ~50% on the Performance page still
+// felt poor). Re-tested on Dukascopy spot gold 15m, 2024-06 -> 2025-12 and
+// unseen 2026-01 -> 2026-12, $0.35 spread, maxOpen honoured:
+//   - trend pullback switched off (enabled: false): PF 1.62 before 2026
+//     but 1.08 in 2026 (+4R from 105 trades); no filter rescued it.
+//   - 4H breakout: rsiRoom (1H RSI(14) under 75 for a BUY, over 25 for a
+//     SELL -- not already stretched). PF 1.64 -> 1.96 / 1.79 -> 2.08.
+//   - 15m breakout: slope (4H EMA50 moving the trade's way over the last
+//     6 4H candles). PF 1.29 -> 1.39 / 1.53 -> 1.67.
+//   - pin bar: notExt3 (last 4H close within 3 4H ATR of the 4H EMA50).
+//     PF 1.33 -> 1.62 / 1.27 -> 1.50.
+//   backtest: below = 2024-06 -> 2026-12 with the filters (winRate =
+//   trades closed in profit, time-limit closes included).
+//   All together: ~5 signals/week (was ~9), win rate 38% -> 42% / 39% ->
+//   44% (TP vs SL, expired left out), PF 1.44 -> 1.52 / 1.43 -> 1.73,
+//   worst losing run 28R -> 14R / 23R -> 8R. Tested and rejected: ADX
+//   20/25, daily EMA20/50 trend, ATR percentile bands, 07-17 UTC for
+//   breakouts, no Friday-afternoon entries, strong-close breakouts.
+//
 // EURUSD / GBPUSD: no rule tested (RSI pullback, Donchian breakout, EMA
 // resumption, pin bar, engulfing, inside bar, 24h high/low break; 1H and
 // 4H) was clearly positive on both periods, so they get no automatic
@@ -57,29 +76,32 @@ const TF_MS = { "15m": HOUR / 4, "1h": HOUR, "4h": 4 * HOUR };
 exports.STRATEGIES = {
   XAUUSD: [
     {
-      key: "gold_trend_pullback", label: "Gold trend pullback", tf: "1h", setup: "pullback",
+      key: "gold_trend_pullback", label: "Gold trend pullback", tf: "1h", setup: "pullback", enabled: false,
       rsiExtreme: 10, sessionUtc: [7, 17], stopAtr: 2.5, targetR: 2, trailAtr: null, maxHoldHours: 48, maxOpen: 2,
       backtest: { winRate: 49, profitFactor: 1.5, tradesPerWeek: 2.2, maxDrawdownR: 17 },
     },
     {
       key: "gold_4h_breakout", label: "Gold 4-day breakout", tf: "4h", setup: "breakout",
-      lookback: 24, stopAtr: 1.5, targetR: 2, trailAtr: null, maxHoldHours: 48, maxOpen: 2,
-      backtest: { winRate: 48, profitFactor: 1.45, tradesPerWeek: 1.6, maxDrawdownR: 12 },
+      lookback: 24, stopAtr: 1.5, targetR: 2, trailAtr: null, maxHoldHours: 48, maxOpen: 2, filters: ["rsiRoom"],
+      backtest: { winRate: 55, profitFactor: 2.0, tradesPerWeek: 1.2, maxDrawdownR: 11 },
     },
     {
       key: "gold_4h_pin_bar", label: "Gold 4H pin bar", tf: "4h", setup: "pin",
-      stopAtr: 2.5, targetR: 2, trailAtr: null, maxHoldHours: 48, maxOpen: 1,
-      backtest: { winRate: 56, profitFactor: 1.55, tradesPerWeek: 0.75, maxDrawdownR: 5 },
+      stopAtr: 2.5, targetR: 2, trailAtr: null, maxHoldHours: 48, maxOpen: 1, filters: ["notExt3"],
+      backtest: { winRate: 57, profitFactor: 1.6, tradesPerWeek: 0.6, maxDrawdownR: 3 },
     },
     {
       key: "gold_15m_day_breakout", label: "Gold 15m 1-day breakout", tf: "15m", setup: "breakout",
-      lookback: 96, stopAtr: 2.5, targetR: 2, trailAtr: null, maxHoldHours: 48, maxOpen: 1,
-      backtest: { winRate: 41, profitFactor: 1.3, tradesPerWeek: 3.2, maxDrawdownR: 11 },
+      lookback: 96, stopAtr: 2.5, targetR: 2, trailAtr: null, maxHoldHours: 48, maxOpen: 1, filters: ["slope"],
+      backtest: { winRate: 46, profitFactor: 1.5, tradesPerWeek: 3.3, maxDrawdownR: 8 },
     },
   ],
 };
 
-exports.has = (pair) => !!exports.STRATEGIES[pair]?.length;
+// The pair's strategies that send signals (enabled: false ones are kept
+// so open trades from them still resolve -- byKey finds them).
+const active = (pair) => (exports.STRATEGIES[pair] || []).filter((s) => s.enabled !== false);
+exports.has = (pair) => active(pair).length > 0;
 const byKey = (key) => Object.values(exports.STRATEGIES).flat().find((s) => s.key === key);
 
 // ---- indicators (same formulas as the backtest: Wilder ATR / RSI) ----
@@ -161,9 +183,51 @@ function trendFnFrom4h(bars, h4) {
   };
 }
 
-// Pure: is closed candle i a setup for strategy s? Returns
-// { dir, atr, risk, detail } (risk = stop distance in price) or null.
+// Pure: filter context read at time tEnd (the setup candle's close), from
+// closed 4H candles h4 and 1H candles h1 -- the last one of each that had
+// closed by then.
+function contextFrom(h4, h1) {
+  const c4 = h4.map((b) => b.close), e50 = ema(c4, 50), a4 = atr(h4), r14 = rsi(h1.map((b) => b.close), 14);
+  const lastClosed = (series, ms, t) => {
+    let lo = 0, hi = series.length - 1, k = -1;
+    while (lo <= hi) { const m = (lo + hi) >> 1; if (series[m].t + ms <= t) { k = m; lo = m + 1; } else hi = m - 1; }
+    return k;
+  };
+  return (tEnd) => {
+    const k = lastClosed(h4, 4 * HOUR, tEnd), j = lastClosed(h1, HOUR, tEnd);
+    return {
+      slope4h: k >= 6 ? e50[k] - e50[k - 6] : 0,
+      ext4h: k >= 0 && a4[k] ? Math.abs(c4[k] - e50[k]) / a4[k] : Infinity,
+      rsi1h: j >= 1 ? r14[j] : 50,
+    };
+  };
+}
+
+// Extra filters a setup must pass (s.filters), given the context and the
+// trade's direction (1 buy / -1 sell). See the 2026-12-03 note above.
+const FILTERS = {
+  rsiRoom: (c, dir) => (dir === 1 ? c.rsi1h < 75 : c.rsi1h > 25),
+  slope: (c, dir) => c.slope4h * dir > 0,
+  notExt3: (c) => c.ext4h <= 3,
+};
+// Pure: the names of the filters setup `st` fails (empty = passes).
+// X.ctxFn (from contextFrom) is required when s has filters.
+function failedFilters(bars, X, i, s, st) {
+  if (!s.filters?.length) return [];
+  if (!X.ctxFn) throw new Error(`${s.key}: filter context missing`);
+  const c = X.ctxFn(bars[i].t + TF_MS[s.tf]);
+  return s.filters.filter((f) => !FILTERS[f](c, st.dir));
+}
+
+// Pure: is closed candle i a setup for strategy s, filters included?
+// Returns { dir, atr, risk, detail } (risk = stop distance in price) or null.
 function setupAt(bars, X, i, s) {
+  const st = rawSetupAt(bars, X, i, s);
+  return st && !failedFilters(bars, X, i, s, st).length ? st : null;
+}
+
+// Pure: the setup itself, before s.filters.
+function rawSetupAt(bars, X, i, s) {
   const b = bars[i], p = bars[i - 1], A = X.A[i];
   const trend = trendAt(X, i);
   const atrStop = () => s.stopAtr * A;
@@ -213,12 +277,12 @@ const spanOf = (s) => (s.tf === "15m" ? "24-hour" : "4-day");
 const decimalsFor = (p) => (p >= 100 ? 2 : p >= 10 ? 3 : 5);
 function round(n, ref) { return Number(Number(n).toFixed(decimalsFor(ref))); }
 
-exports._internals = { ema, atr, rsi, fourHour, fourHourBuckets, indicators, trendAt, trendOf4h, trendFnFrom4h, setupAt, trailedStop };
+exports._internals = { ema, atr, rsi, fourHour, fourHourBuckets, indicators, trendAt, trendOf4h, trendFnFrom4h, contextFrom, FILTERS, setupAt, rawSetupAt, failedFilters, trailedStop };
 
 // What each of the pair's setups is waiting for, from the latest closed
 // candles -- the daily "still watching" message (services/dailyStatus.js).
 exports.watchText = async (pair, price, now = Date.now()) => {
-  const list = exports.STRATEGIES[pair] || [];
+  const list = active(pair);
   if (!list.length) return null;
   const b4 = await closedBars(pair, "4h", now);
   if (b4.length < 300) return null;
@@ -323,9 +387,13 @@ async function evaluate(pair, s, livePrice, now) {
     return { strategy: s, signal: null, reason: `no fresh candle (last ${s.tf.toUpperCase()} closed ${new Date(bars[i].t + TF_MS[s.tf]).toISOString().slice(5, 16).replace("T", " ")} UTC)` };
   }
   const X = indicators(bars);
-  if (s.tf === "15m") X.trendFn = trendFnFrom4h(bars, await closedBars(pair, "4h", now));
-  const setup = setupAt(bars, X, i, s);
+  const h4 = s.tf === "4h" ? bars : await closedBars(pair, "4h", now);
+  if (s.tf === "15m") X.trendFn = trendFnFrom4h(bars, h4);
+  if (s.filters?.length) X.ctxFn = contextFrom(h4, s.tf === "1h" ? bars : await closedBars(pair, "1h", now));
+  const setup = rawSetupAt(bars, X, i, s);
   if (!setup) return { strategy: s, signal: null, reason: "no setup" };
+  const failed = failedFilters(bars, X, i, s, setup);
+  if (failed.length) return { strategy: s, signal: null, reason: `${setup.dir === 1 ? "buy" : "sell"} setup filtered out (${failed.join(", ")})` };
   const entry = livePrice || bars[i].close;
   if (Math.abs(entry - bars[i].close) > 0.5 * setup.atr) return { strategy: s, signal: null, reason: "price moved more than 0.5 ATR since the setup" };
   const dir = setup.dir;
@@ -343,7 +411,7 @@ async function evaluate(pair, s, livePrice, now) {
 
 // Every strategy of the pair, evaluated on its last closed candle.
 exports.getSignals = async (pair, livePrice, now = Date.now()) => {
-  const list = exports.STRATEGIES[pair] || [];
+  const list = active(pair);
   return Promise.all(list.map((s) => evaluate(pair, s, livePrice, now).catch((err) => ({ strategy: s, signal: null, reason: err.message }))));
 };
 
