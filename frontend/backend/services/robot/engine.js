@@ -183,6 +183,14 @@ async function journal(t, strategyLabel) {
 
 async function syncConnection(acc, broker) {
   if (acc.connection?.status === "connected") return true;
+  if (acc.broker === "metaapi" && !acc.brokerAccountId) {
+    // Still being created (robotController.finishConnect). If that never
+    // finished (server restarted mid-login), the password is gone: ask again.
+    if (Date.now() - new Date(acc.connection?.checkedAt || acc.updatedAt || 0).getTime() > 10 * 60e3) {
+      acc.connection = { status: "error", message: "The login did not finish (the server restarted). Enter the password again to connect.", checkedAt: new Date() };
+    }
+    return false;
+  }
   const st = await broker.status(acc);
   if (!st.connected) {
     const failed = st.state === "DEPLOY_FAILED";

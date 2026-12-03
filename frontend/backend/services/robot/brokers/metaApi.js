@@ -63,6 +63,28 @@ async function call(method, url, { body, headers = {}, timeoutMs = 30000 } = {})
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// The MetaApi account already made for this login + server, if any (an
+// earlier connect that finished after the browser gave up, or a reconnect):
+// reused rather than creating -- and paying for -- a second one.
+async function findAccount({ login, server }) {
+  const { data } = await call("GET", `${PROVISIONING()}/users/current/accounts?limit=1000`);
+  const list = Array.isArray(data) ? data : data?.items || [];
+  const hit = list.find((a) => String(a.login) === String(login).trim() && String(a.server).trim() === String(server).trim()
+    && !["DELETING", "DELETE_FAILED"].includes(a.state));
+  return hit ? { brokerAccountId: hit._id || hit.id, region: hit.region || null, state: hit.state } : null;
+}
+
+// Is the server's token set and accepted? { configured, accepted, status, message }.
+async function ping() {
+  if (!configured()) return { configured: false, accepted: false };
+  try {
+    await call("GET", `${PROVISIONING()}/users/current/accounts?limit=1`, { timeoutMs: 15000 });
+    return { configured: true, accepted: true };
+  } catch (err) {
+    return { configured: true, accepted: err.status === 401 || err.status === 403 ? false : null, status: err.status || null, message: err.message };
+  }
+}
+
 // Create the cloud terminal for a trader's account and start it. Returns
 // { brokerAccountId, region }. Wrong login/password/server -> BrokerError
 // with the reason (MetaApi checks the login with the broker here).
@@ -171,10 +193,14 @@ async function closedPosition(acc, positionId, from) {
   };
 }
 
+async function deploy(acc) {
+  await call("POST", `${PROVISIONING()}/users/current/accounts/${acc.brokerAccountId}/deploy`);
+}
+
 async function remove(acc) {
   await call("DELETE", `${PROVISIONING()}/users/current/accounts/${acc.brokerAccountId}`).catch((err) => {
     if (err.status !== 404) throw err;
   });
 }
 
-module.exports = { kind: "metaapi", MAGIC, configured, connect, status, accountInfo, symbols, symbolSpec, price, positions, openMarket, closePosition, closedPosition, remove, BrokerError, _tradeResult: tradeResult };
+module.exports = { kind: "metaapi", MAGIC, configured, ping, findAccount, connect, deploy, status, accountInfo, symbols, symbolSpec, price, positions, openMarket, closePosition, closedPosition, remove, BrokerError, _tradeResult: tradeResult };

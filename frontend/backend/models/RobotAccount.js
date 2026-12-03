@@ -18,6 +18,7 @@ const robotAccountSchema = new mongoose.Schema({
   connection: {
     status: { type: String, enum: ["connecting", "connected", "error"], default: "connecting" },
     message: { type: String, default: "" },
+    code: { type: String, default: null }, // MetaApi error code (E_AUTH...) when status is error
     checkedAt: Date,
   },
   info: { balance: Number, equity: Number, currency: String, broker: String, leverage: Number, updatedAt: Date },

@@ -91,18 +91,25 @@ exports.connect = async (req, res) => {
     if (typeof password !== "string" || !password || password.length > 100) return fail(res, 400, "Enter the account's password.");
     if (typeof server !== "string" || !server.trim() || server.length > 100) return fail(res, 400, "Enter the broker server exactly as MT5 shows it (e.g. Exness-MT5Trial8).");
     if (!metaApi.configured()) return fail(res, 503, "Live broker connections are not set up on this server yet (MetaApi token missing). Use a paper account meanwhile.");
-    const dup = await RobotAccount.findOne({ user: req.user._id, broker: "metaapi", login: String(login).trim(), server: server.trim() });
-    if (dup) return fail(res, 409, "This account is already connected.");
+    const key = { user: req.user._id, broker: "metaapi", login: String(login).trim(), server: server.trim() };
+    let acc = await RobotAccount.findOne(key);
+    // A failed attempt (wrong password...) can be retried in place.
+    if (acc && acc.connection?.status !== "error") return fail(res, 409, "This account is already connected (or still connecting).");
     if (!allowAttempt(req.user._id)) return fail(res, 429, "Too many connection attempts. Wait an hour and check the login details before trying again.");
 
-    const { brokerAccountId, region } = await metaApi.connect({ login, password, server, platform, name: label });
-    const acc = await RobotAccount.create({
-      user: req.user._id, broker: "metaapi", platform, login: String(login).trim(), server: server.trim(), label: label || "",
-      brokerAccountId, region, connection: { status: "connecting", message: "Starting the cloud terminal and logging in -- this can take a few minutes.", checkedAt: new Date() },
-      ...d,
-    });
-    await RobotEvent.create({ account: acc._id, message: `Account ${acc.login} on ${acc.server} added; logging in through MetaApi.` });
-    engine.runAll({ filter: { _id: acc._id } }).catch(() => {});
+    const pending = { status: "connecting", message: "Logging in to the broker through MetaApi -- this can take a few minutes.", checkedAt: new Date() };
+    if (acc) {
+      Object.assign(acc, { platform, label: label || acc.label, connection: pending });
+      await acc.save();
+    } else {
+      acc = await RobotAccount.create({ ...key, platform, label: label || "", connection: pending, ...d });
+    }
+    await RobotEvent.create({ account: acc._id, message: `Account ${acc.login} on ${acc.server}: logging in through MetaApi.` });
+    // MetaApi checks the login with the broker while it creates the cloud
+    // terminal, which can take over a minute -- longer than the browser
+    // waits. So answer now and finish in the background; the page polls the
+    // account's connection status. The password lives only in this closure.
+    finishConnect(acc._id, { login, password, server, platform, name: label });
     res.status(201).json(view(acc));
   } catch (err) {
     if (err.code === 11000) return fail(res, 409, "This account is already connected.");
@@ -110,6 +117,29 @@ exports.connect = async (req, res) => {
     fail(res, err instanceof metaApi.BrokerError && err.status && err.status < 500 ? 400 : 502, err.message || "Could not connect the account", { code: err.code });
   }
 };
+
+async function finishConnect(accountId, creds) {
+  let acc;
+  try {
+    const found = await metaApi.findAccount(creds).catch(() => null);
+    const r = found || await metaApi.connect(creds);
+    if (found) await metaApi.deploy(found).catch(() => {});
+    acc = await RobotAccount.findById(accountId);
+    if (!acc) return; // removed meanwhile
+    acc.brokerAccountId = r.brokerAccountId;
+    acc.region = r.region || acc.region;
+    acc.connection = { status: "connecting", message: "Starting the cloud terminal and logging in -- this can take a few minutes.", checkedAt: new Date() };
+    await acc.save();
+    await RobotEvent.create({ account: acc._id, message: found ? "Reusing the MetaApi terminal already set up for this account." : "MetaApi accepted the login; starting the cloud terminal." });
+    engine.runAll({ filter: { _id: acc._id } }).catch(() => {});
+  } catch (err) {
+    acc = await RobotAccount.findById(accountId);
+    if (!acc) return;
+    acc.connection = { status: "error", message: err.message || "Could not connect the account", code: err.code || null, checkedAt: new Date() };
+    await acc.save();
+    await RobotEvent.create({ account: acc._id, level: "error", message: `Login failed: ${acc.connection.message}` });
+  }
+}
 
 const NUM = {
   riskPercent: [0.01, 10], riskAmount: [0.01, 1000000], maxLot: [0.01, 1000],
@@ -195,6 +225,7 @@ exports.closeAll = async (req, res) => {
 exports.reconnect = async (req, res) => {
   const acc = await own(req, res);
   if (!acc) return;
+  if (acc.broker === "metaapi" && !acc.brokerAccountId) return fail(res, 400, "Enter the password again in Add account to connect this account.");
   if (acc.broker === "metaapi") acc.connection = { status: "connecting", message: "Checking the connection...", checkedAt: new Date() };
   await acc.save();
   await engine.runAll({ filter: { _id: acc._id } }).catch(() => {});

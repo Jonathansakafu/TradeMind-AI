@@ -101,9 +101,32 @@ router.get("/health", async (req, res) => {
       pricesAvailable = `error: ${err.message}`;
     }
 
+    // Auto-trading robot (services/robot/): is the MetaApi token set and
+    // accepted (never printed), and account counts -- aggregate only.
+    const robot = await (async () => {
+      try {
+        const RobotAccount = require("../models/RobotAccount");
+        const RobotTrade = require("../models/RobotTrade");
+        const [metaApi, byStatus, running, openTrades, errorCodes] = await Promise.all([
+          require("../services/robot/brokers/metaApi").ping(),
+          RobotAccount.aggregate([{ $group: { _id: { broker: "$broker", status: "$connection.status" }, n: { $sum: 1 } } }]),
+          RobotAccount.countDocuments({ running: true }),
+          RobotTrade.countDocuments({ status: "open" }),
+          RobotAccount.distinct("connection.code", { "connection.status": "error" }),
+        ]);
+        return {
+          metaApi,
+          accounts: Object.fromEntries(byStatus.map((r) => [`${r._id.broker}:${r._id.status}`, r.n])),
+          running, openTrades,
+          connectionErrorCodes: errorCodes.filter(Boolean),
+        };
+      } catch (err) { return { error: err.message }; }
+    })();
+
     res.json({
       now: new Date(),
       running: isAutoGenerateRunning(),
+      robot,
       notifications: {
         last1h, last6h, last24h, last7d,
         latest: latest && { at: latest.createdAt, source: latest.source, type: latest.type },
