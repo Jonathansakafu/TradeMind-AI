@@ -6,11 +6,13 @@ import { useMemo, useState } from "react";
 import MainLayout from "../layouts/MainLayout";
 import {
   Bot, Play, Square, RefreshCw, Plus, Trash2, Eye, EyeOff, ShieldAlert, ShieldCheck,
-  Lock, AlertTriangle, CheckCircle2, XCircle, Loader2, Zap, X, Info,
+  Lock, AlertTriangle, CheckCircle2, XCircle, Loader2, Zap, X, Info, Download, Copy, KeyRound,
 } from "lucide-react";
 import { useAuth } from "../hooks/useAuth";
 import { useResource } from "../hooks/useResource";
 import * as api from "../api/robot";
+import { downloadFile } from "../utils/nativeDownload";
+import eaTemplate from "../data/TradeMind_Robot_EA.mq5?raw";
 
 const card = "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl";
 const input = "w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-green-500";
@@ -76,7 +78,7 @@ function Robot() {
                 <button key={a._id} onClick={() => setSelectedId(a._id)}
                   className={`${btn} whitespace-nowrap border ${a._id === account?._id ? "border-green-500 text-green-600 dark:text-green-400 bg-green-500/10" : "border-slate-200 dark:border-slate-800 text-slate-500"}`}>
                   {a.running && <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />}
-                  {a.label || (a.broker === "paper" ? "Paper account" : `${a.login} · ${a.server}`)}
+                  {a.label || (a.broker === "paper" ? "Paper account" : a.broker === "ea" ? "My MT5 (EA)" : `${a.login} · ${a.server}`)}
                   <TypeBadge acc={a} small />
                 </button>
               ))}
@@ -118,7 +120,7 @@ function TypeBadge({ acc, small }) {
 
 // ---------------- connect ----------------
 function ConnectForm({ catalog, headers, onConnected, onCancel }) {
-  const [mode, setMode] = useState(catalog.metaApiConfigured ? "metaapi" : "paper");
+  const [mode, setMode] = useState(catalog.metaApiConfigured ? "metaapi" : "ea");
   const [platform, setPlatform] = useState("mt5");
   const [login, setLogin] = useState("");
   const [password, setPassword] = useState("");
@@ -133,7 +135,9 @@ function ConnectForm({ catalog, headers, onConnected, onCancel }) {
     e.preventDefault();
     setBusy(true); setError("");
     try {
-      const body = mode === "paper" ? { broker: "paper", balance: Number(balance), label } : { broker: "metaapi", platform, login: login.trim(), password, server: server.trim(), label };
+      const body = mode === "paper" ? { broker: "paper", balance: Number(balance), label }
+        : mode === "ea" ? { broker: "ea", label }
+        : { broker: "metaapi", platform, login: login.trim(), password, server: server.trim(), label };
       const acc = await api.connectRobotAccount(headers, body);
       setPassword("");
       onConnected(acc);
@@ -148,14 +152,30 @@ function ConnectForm({ catalog, headers, onConnected, onCancel }) {
         {onCancel && <button type="button" onClick={onCancel} className="text-slate-400 hover:text-slate-600" aria-label="Cancel"><X size={18} /></button>}
       </div>
 
-      <div className="flex bg-slate-100 dark:bg-slate-950/50 rounded-xl p-1 mb-5 max-w-md">
-        {[["metaapi", "MT4 / MT5 broker account"], ["paper", "Paper (practice money)"]].map(([k, l]) => (
+      <div className="flex bg-slate-100 dark:bg-slate-950/50 rounded-xl p-1 mb-5 max-w-2xl">
+        {[["metaapi", "MT4 / MT5 login (cloud)"], ["ea", "My own MT5 (free, via EA)"], ["paper", "Paper (practice)"]].map(([k, l]) => (
           <button type="button" key={k} onClick={() => setMode(k)}
             className={`flex-1 px-3 py-2 rounded-lg text-sm font-semibold transition ${mode === k ? "bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow" : "text-slate-500"}`}>{l}</button>
         ))}
       </div>
 
-      {mode === "metaapi" ? (
+      {mode === "ea" ? (
+        <div className="space-y-4">
+          <p className="text-sm text-slate-600 dark:text-slate-300">
+            Free: the robot's TradeMind EA runs in <b>your own MT5 terminal</b> (Windows or Mac), logged in to your account. TradeMind picks the trades with the strategies and risk you choose here, and the EA places them in MT5 with stop loss and take profit.
+            You log in inside MT5 — no password is entered here.
+          </p>
+          <ul className="text-xs text-slate-500 space-y-1 list-disc pl-5">
+            <li>MT5 must stay open and online for the robot to trade (a PC that's on, or a VPS). The MT5 phone app can't run EAs.</li>
+            <li>Open trades keep their stop loss and take profit at the broker even when MT5 is closed.</li>
+            <li>A hedging account is best (most brokers' default); on netting accounts keep 1 trade per symbol.</li>
+          </ul>
+          <label className="block max-w-md">
+            <span className="block text-xs font-semibold text-slate-500 mb-1.5">Name (optional)</span>
+            <input className={input} value={label} onChange={(e) => setLabel(e.target.value)} placeholder="e.g. JustMarkets demo (EA)" maxLength={60} />
+          </label>
+        </div>
+      ) : mode === "metaapi" ? (
         <>
           {!catalog.metaApiConfigured && (
             <Banner tone="amber">Broker logins are not switched on for this server yet (the MetaApi token is missing). You can practise with a paper account meanwhile.</Banner>
@@ -215,7 +235,7 @@ function ConnectForm({ catalog, headers, onConnected, onCancel }) {
       {error && <div className="mt-4"><Banner tone="red">{error}</Banner></div>}
       <button type="submit" disabled={busy || (mode === "metaapi" && !catalog.metaApiConfigured)} className={`${btn} mt-5 bg-green-500 hover:bg-green-400 text-slate-950 w-full sm:w-auto`}>
         {busy ? <Loader2 size={16} className="animate-spin" /> : <Zap size={16} />}
-        {busy ? (mode === "paper" ? "Creating…" : "Logging in to the broker…") : mode === "paper" ? "Create paper account" : "Connect account"}
+        {busy ? (mode === "metaapi" ? "Logging in to the broker…" : "Creating…") : mode === "paper" ? "Create paper account" : mode === "ea" ? "Create and get the EA" : "Connect account"}
       </button>
     </form>
   );
@@ -258,7 +278,7 @@ function AccountPanel({ account, catalog, headers, onChange, onRemoved, onError 
   };
 
   const remove = async () => {
-    if (!window.confirm(`Remove ${account.label || account.login}? The robot stops${account.broker === "metaapi" ? " and the cloud terminal is deleted" : ""}. Trades still open at the broker keep their stop loss and take profit.`)) return;
+    if (!window.confirm(`Remove ${account.label || account.login}? The robot stops${account.broker === "metaapi" ? " and the cloud terminal is deleted" : account.broker === "ea" ? " and the EA stops working (remove it from MT5 too)" : ""}. Trades still open at the broker keep their stop loss and take profit.`)) return;
     try { await api.removeRobotAccount(headers, account._id, false); onRemoved(); }
     catch (err) {
       if (err?.response?.data?.openTrades && window.confirm(`${api.errorText(err)}\n\nRemove anyway?`)) {
@@ -280,13 +300,13 @@ function AccountPanel({ account, catalog, headers, onChange, onRemoved, onError 
             {live ? <ShieldAlert className="text-red-500 flex-shrink-0" size={28} /> : <ShieldCheck className="text-green-500 flex-shrink-0" size={28} />}
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-bold text-slate-900 dark:text-white">{account.label || (account.broker === "paper" ? "Paper account" : `${account.platform.toUpperCase()} ${account.login}`)}</span>
+                <span className="font-bold text-slate-900 dark:text-white">{account.label || (account.broker === "paper" ? "Paper account" : account.broker === "ea" ? "My MT5 (EA)" : `${account.platform.toUpperCase()} ${account.login}`)}</span>
                 <TypeBadge acc={account} />
                 {account.running
                   ? <span className="text-xs font-semibold text-green-600 dark:text-green-400 flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" /> Running</span>
                   : <span className="text-xs font-semibold text-slate-400">Stopped</span>}
               </div>
-              <p className="text-xs text-slate-500 mt-1">{account.broker === "paper" ? "Simulated money at live prices" : `${account.server} · ${account.info?.broker || ""}`}</p>
+              <p className="text-xs text-slate-500 mt-1">{account.broker === "paper" ? "Simulated money at live prices" : account.broker === "ea" ? `Your MT5 via EA${account.info?.login ? ` · ${account.info.login} · ${account.info.server}` : ""}` : `${account.server} · ${account.info?.broker || ""}`}</p>
               <p className={`text-xs mt-1 flex items-center gap-1 ${conn.status === "error" ? "text-red-500" : conn.status === "connecting" ? "text-amber-600 dark:text-amber-400" : "text-slate-500"}`}>
                 {conn.status === "connecting" ? <Loader2 size={12} className="animate-spin" /> : conn.status === "error" ? <XCircle size={12} /> : <CheckCircle2 size={12} className="text-green-500" />}
                 {conn.message}{account.lastRunAt ? ` · last check ${ago(account.lastRunAt)}` : ""}
@@ -328,6 +348,8 @@ function AccountPanel({ account, catalog, headers, onChange, onRemoved, onError 
         </div>
       </div>
 
+      {account.broker === "ea" && <EaSetup account={account} headers={headers} onError={onError} />}
+
       {confirmLive && (
         <LiveConfirm account={account} pairs={pairs} draft={draft} onCancel={() => setConfirmLive(false)} onConfirm={() => start(true)} busy={busy === "start"} />
       )}
@@ -350,6 +372,54 @@ function AccountPanel({ account, catalog, headers, onChange, onRemoved, onError 
       <Trades trades={trades} currency={account.info?.currency} catalog={catalog} />
       <Events events={events} />
     </>
+  );
+}
+
+// EA bridge: download the EA (built with this account's server address and
+// token), the WebRequest URL to allow, and the steps in MT5.
+function EaSetup({ account, headers, onError }) {
+  const { data: setup, refetch } = useResource(`robot-ea-${account._id}`, () => api.fetchRobotEaSetup(headers, account._id), 60 * 60e3);
+  const [copied, setCopied] = useState(false);
+  const connected = account.connection?.status === "connected";
+  const host = setup?.url ? new URL(setup.url).origin : "";
+  const download = () => {
+    if (!setup) return;
+    const code = eaTemplate.replace("__SERVER_URL__", setup.url).replace("__ROBOT_TOKEN__", setup.token);
+    downloadFile("TradeMind_Robot_EA.mq5", code, "text/plain");
+  };
+  const copyHost = async () => { try { await navigator.clipboard.writeText(host); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* clipboard blocked */ } };
+  const rotate = async () => {
+    if (!window.confirm("Make a new EA token? The EA now in MT5 stops working until you replace it with the new download.")) return;
+    try { await api.rotateRobotEaToken(headers, account._id); await refetch(); } catch (err) { onError(api.errorText(err)); }
+  };
+  return (
+    <div className={`${card} p-5 mb-6`}>
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <h2 className="font-bold text-slate-900 dark:text-white">{connected ? "EA connected" : "Connect your MT5 with the EA"}</h2>
+        <div className="flex gap-2">
+          <button onClick={download} disabled={!setup} className={`${btn} bg-green-500 hover:bg-green-400 text-slate-950`}><Download size={16} /> Download EA</button>
+          <button onClick={rotate} disabled={!setup} className={`${btn} border border-slate-200 dark:border-slate-800 text-slate-500`} title="Make a new secret token"><KeyRound size={16} /> New token</button>
+        </div>
+      </div>
+      {!connected && (
+        <ol className="text-sm text-slate-600 dark:text-slate-300 space-y-2 list-decimal pl-5">
+          <li><b>Download EA</b> above. In MT5 open <b>MetaEditor</b> (F4) → File → Open the downloaded <code>TradeMind_Robot_EA.mq5</code> (or File → New → Expert Advisor and paste it) → <b>Compile</b> (F7).</li>
+          <li>In MT5: <b>Tools → Options → Expert Advisors</b> → tick <b>Allow algorithmic trading</b> and <b>Allow WebRequest for listed URL</b>, and add:
+            <span className="flex items-center gap-2 mt-1">
+              <code className="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 text-xs break-all">{host || "…"}</code>
+              <button type="button" onClick={copyHost} className="text-xs text-green-600 flex items-center gap-1"><Copy size={12} /> {copied ? "Copied" : "Copy"}</button>
+            </span>
+          </li>
+          <li>Drag <b>TradeMind_Robot_EA</b> from the Navigator onto <b>one</b> chart (any symbol), tick <b>Allow Algo Trading</b>, OK, and make sure the <b>Algo Trading</b> button in the toolbar is on (green).</li>
+          <li>The chart shows "Connected to TradeMind" and this page switches to <b>EA connected</b> within a minute. Keep MT5 open.</li>
+        </ol>
+      )}
+      <p className="text-xs text-slate-500 mt-3 flex items-start gap-1.5">
+        <Lock size={14} className="flex-shrink-0 mt-0.5" />
+        The downloaded EA contains this account's secret token — don't share the file. "New token" makes the old file stop working.
+        {account.info?.hedging === false && " This is a netting account: positions on the same symbol merge, so keep \"Max per symbol\" at 1."}
+      </p>
+    </div>
   );
 }
 

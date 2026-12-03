@@ -59,6 +59,7 @@ app.use("/api/sessions", require("./routes/sessionRoutes"));
 app.use("/api/quick-trade-bot", require("./routes/quickTradeBotRoutes"));
 app.use("/api/cron", require("./routes/cronRoutes"));
 app.use("/api/robot", require("./routes/robotRoutes"));
+app.use("/api/robot-ea", require("./routes/robotEaRoutes"));
 app.use("/api/tradingview", require("./routes/tradingviewRoutes"));
 app.use("/api/push", require("./routes/pushRoutes"));
 

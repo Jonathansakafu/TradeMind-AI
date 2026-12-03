@@ -24,6 +24,7 @@ const strategies = require("./strategies");
 const { bySymbol, mapBrokerSymbols } = require("./symbols");
 const metaApi = require("./brokers/metaApi");
 const { makePaperBroker } = require("./brokers/paper");
+const eaBroker = require("./brokers/ea");
 
 const HOUR = 3600e3;
 const { TF_MS } = strategies;
@@ -140,6 +141,7 @@ function brokerFor(acc, market, now = Date.now()) {
   if (acc.broker === "paper") {
     return makePaperBroker({ livePrice: market.livePrice, candles: (sym) => market.closedBars(sym, "15m", now), now: () => now });
   }
+  if (acc.broker === "ea") return eaBroker;
   return metaApi;
 }
 
@@ -182,7 +184,17 @@ async function journal(t, strategyLabel) {
 }
 
 async function syncConnection(acc, broker) {
-  if (acc.connection?.status === "connected") return true;
+  if (acc.broker === "ea") {
+    // The EA can go offline any time (MT5 closed, PC asleep): check every run.
+    const st = await broker.status(acc);
+    const was = acc.connection?.status === "connected";
+    if (!st.connected) {
+      acc.connection = { status: "connecting", message: st.message, checkedAt: new Date() };
+      if (was) await log(acc, "warn", "Your MT5 terminal went offline; the robot pauses new trades until it's back (open trades keep their stops at the broker).");
+      return false;
+    }
+    if (was) { acc.connection.message = st.message; return true; }
+  } else if (acc.connection?.status === "connected") return true;
   if (acc.broker === "metaapi" && !acc.brokerAccountId) {
     // Still being created (robotController.finishConnect). If that never
     // finished (server restarted mid-login), the password is gone: ask again.
@@ -224,7 +236,7 @@ async function syncConnection(acc, broker) {
   const names = await broker.symbols(acc).catch(() => []);
   const map = mapBrokerSymbols(names);
   acc.symbolMap = map;
-  acc.connection = { status: "connected", message: `Connected to ${info.broker || "the broker"} (${info.type === "live" ? "LIVE money" : "demo"} account, ${Object.keys(map).length} robot symbols found)`, checkedAt: new Date() };
+  acc.connection = { status: "connected", message: `${acc.broker === "ea" ? "EA connected: " : "Connected to "}${info.broker || "the broker"} (${info.type === "live" ? "LIVE money" : "demo"} account${info.login ? ` ${info.login}` : ""}, ${Object.keys(map).length} robot symbols found)`, checkedAt: new Date() };
   await log(acc, "info", acc.connection.message);
   return true;
 }
@@ -243,9 +255,19 @@ async function syncTrades(acc, broker, now) {
         const r = await broker.closePosition(acc, pos.id);
         if (!r.ok) { await log(acc, "error", `Could not close ${t.symbol} after its ${hold / HOUR} h time limit: ${r.message || r.code}`); continue; }
         t.closeReason = "time limit";
+        await t.save();
+        if (r.pending) continue; // the EA closes it; recorded on a later run
       } else continue;
     }
     if (!t.positionId) {
+      // A queued order (EA bridge) that MT5 rejected or never picked up.
+      const pr = broker.pendingResult ? await broker.pendingResult(acc, t.clientId).catch(() => null) : null;
+      if (pr?.failed) {
+        t.status = "failed"; t.error = pr.message;
+        await t.save();
+        await log(acc, "error", `${t.symbol} ${t.dir === 1 ? "BUY" : "SELL"}: ${pr.message}`);
+        continue;
+      }
       // Never confirmed and not among the open positions.
       if (now - t.openedAt.getTime() > 10 * 60e3) {
         t.status = "failed"; t.error = `${t.error ? `${t.error}; ` : ""}no position found at the broker`;
@@ -340,7 +362,7 @@ async function tradeSignals(acc, broker, info, signal, market, now) {
       continue;
     }
     t.positionId = res.positionId; t.orderId = res.orderId;
-    if (!t.positionId) {
+    if (!t.positionId && !res.pending) {
       // Some brokers answer with the order id only: look the position up now.
       const pos = (await broker.positions(acc).catch(() => [])).find((p) => p.clientId === clientId);
       if (pos) t.positionId = pos.id;
@@ -348,7 +370,7 @@ async function tradeSignals(acc, broker, info, signal, market, now) {
     await t.save();
     open = [...open, { symbol }];
     const ccy = info.currency || "";
-    await log(acc, "trade", `Opened ${symbol} ${sig.dir === 1 ? "BUY" : "SELL"} ${size.volume} lot at ${roundTo(entry, digits)}, SL ${stopLoss}, TP ${takeProfit}, risk ${t.riskAmount} ${ccy} — ${s.label}: ${sig.detail}`);
+    await log(acc, "trade", `${res.pending ? "Sent to your MT5:" : "Opened"} ${symbol} ${sig.dir === 1 ? "BUY" : "SELL"} ${size.volume} lot at ${roundTo(entry, digits)}, SL ${stopLoss}, TP ${takeProfit}, risk ${t.riskAmount} ${ccy} — ${s.label}: ${sig.detail}`);
     await notify(acc, `🤖 Robot ${acc.accountType === "live" ? "(LIVE)" : "(demo)"}: ${symbol} ${sig.dir === 1 ? "BUY" : "SELL"} ${size.volume} lot`, `${s.label}: ${sig.detail}. SL ${stopLoss}, TP ${takeProfit}, risk ${t.riskAmount} ${ccy}.`, `robot-open-${t._id}`);
   }
 }
@@ -359,7 +381,7 @@ async function runAccount(acc, { market, signal, now, brokers = brokerFor }) {
     if (!(await syncConnection(acc, broker))) return;
     if (broker.tick) await broker.tick(acc);
     const info = await broker.accountInfo(acc);
-    acc.info = { balance: info.balance, equity: info.equity, currency: info.currency, broker: info.broker, leverage: info.leverage, updatedAt: new Date() };
+    acc.info = { balance: info.balance, equity: info.equity, currency: info.currency, broker: info.broker, leverage: info.leverage, login: info.login, server: info.server, hedging: info.hedging, updatedAt: new Date() };
     if (info.type && info.type !== acc.accountType) {
       acc.accountType = info.type;
       if (info.type === "live") acc.liveConfirmedAt = null;

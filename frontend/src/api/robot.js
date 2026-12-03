@@ -18,4 +18,7 @@ export const removeRobotAccount = (headers, id, force) => data(axios.delete(`${b
 export const fetchRobotTrades = (headers, id) => data(axios.get(`${base}/accounts/${id}/trades`, { headers }));
 export const fetchRobotEvents = (headers, id) => data(axios.get(`${base}/accounts/${id}/events`, { headers }));
 
+export const fetchRobotEaSetup = (headers, id) => data(axios.get(`${base}/accounts/${id}/ea`, { headers }));
+export const rotateRobotEaToken = (headers, id) => data(axios.post(`${base}/accounts/${id}/ea/rotate`, {}, { headers }));
+
 export const errorText = (err) => err?.response?.data?.message || err?.message || "Something went wrong";

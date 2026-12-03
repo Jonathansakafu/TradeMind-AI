@@ -1,12 +1,18 @@
 // A trading account connected to the auto-trading robot (services/robot/).
 // broker "metaapi": a real MT4/MT5 account (live or demo) run by MetaApi's
 // cloud terminal -- the login password is passed to MetaApi once and never
-// stored here. broker "paper": simulated money, no broker.
+// stored here. broker "ea": the trader's own MT5 terminal running the
+// TradeMind Robot EA (free; services/robot/brokers/ea.js). broker "paper":
+// simulated money, no broker.
 const mongoose = require("mongoose");
 
 const robotAccountSchema = new mongoose.Schema({
   user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true, index: true },
-  broker: { type: String, enum: ["metaapi", "paper"], required: true },
+  broker: { type: String, enum: ["metaapi", "ea", "paper"], required: true },
+  // EA bridge: the secret the EA authenticates with (only its owner sees it)
+  // and the latest snapshot the EA sent (routes/robotEaRoutes.js).
+  eaToken: { type: String, default: undefined, select: false, index: { unique: true, sparse: true } },
+  ea: { type: mongoose.Schema.Types.Mixed, default: null },
   platform: { type: String, enum: ["mt4", "mt5"], default: "mt5" },
   login: { type: String, default: "" },
   server: { type: String, default: "" },
@@ -22,7 +28,7 @@ const robotAccountSchema = new mongoose.Schema({
     code: { type: String, default: null }, // MetaApi error code (E_AUTH...) when status is error
     checkedAt: Date,
   },
-  info: { balance: Number, equity: Number, currency: String, broker: String, leverage: Number, updatedAt: Date },
+  info: { balance: Number, equity: Number, currency: String, broker: String, leverage: Number, login: String, server: String, hedging: Boolean, updatedAt: Date },
   symbolMap: { type: Map, of: String, default: {} }, // our symbol -> the broker's name for it
 
   // Robot settings

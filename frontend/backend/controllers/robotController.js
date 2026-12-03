@@ -4,6 +4,7 @@
 // strategies / symbols / risk, start and stop, see trades and the log.
 // Every route only ever touches the signed-in user's own accounts.
 const mongoose = require("mongoose");
+const crypto = require("crypto");
 const RobotAccount = require("../models/RobotAccount");
 const RobotTrade = require("../models/RobotTrade");
 const RobotEvent = require("../models/RobotEvent");
@@ -39,6 +40,8 @@ function view(acc) {
   const o = acc.toObject({ flattenMaps: true });
   delete o.paper;
   delete o.__v;
+  delete o.eaToken; // only from GET /accounts/:id/ea
+  if (o.ea) o.ea = { lastSeenAt: o.ea.lastSeenAt, version: o.ea.version }; // the full EA snapshot stays server-side
   o.liveConfirmed = !!o.liveConfirmedAt;
   return o;
 }
@@ -83,6 +86,18 @@ exports.connect = async (req, res) => {
         paper: paper.create(start), ...d,
       });
       await RobotEvent.create({ account: acc._id, message: `Paper account created with ${start} USD of simulated money.` });
+      return res.status(201).json(view(acc));
+    }
+    if (broker === "ea") {
+      const n = await RobotAccount.countDocuments({ user: req.user._id, broker: "ea" });
+      if (n >= 5) return fail(res, 400, "You can have up to 5 EA-linked accounts.");
+      const acc = await RobotAccount.create({
+        user: req.user._id, broker: "ea", platform: "mt5", login: `ea-${crypto.randomBytes(4).toString("hex")}`, server: "MT5 (EA bridge)",
+        label: label || "My MT5 (EA)", eaToken: crypto.randomBytes(24).toString("hex"),
+        connection: { status: "connecting", message: "Waiting for the EA: download it below, add it to a chart in MT5, and allow WebRequest for the TradeMind URL.", checkedAt: new Date() },
+        ...d,
+      });
+      await RobotEvent.create({ account: acc._id, message: "EA-linked account created. Download the EA and run it in MT5 to connect." });
       return res.status(201).json(view(acc));
     }
     if (broker !== "metaapi") return fail(res, 400, "Unknown broker type");
@@ -284,6 +299,22 @@ exports.events = async (req, res) => {
   const acc = await own(req, res);
   if (!acc) return;
   res.json(await RobotEvent.find({ account: acc._id }).sort({ createdAt: -1 }).limit(Math.min(Number(req.query.limit) || 100, 300)).lean());
+};
+
+// The EA bridge's secret and URL, for the EA the owner downloads.
+exports.eaSetup = async (req, res) => {
+  if (!mongoose.Types.ObjectId.isValid(req.params.id)) return fail(res, 404, "Account not found");
+  const acc = await RobotAccount.findOne({ _id: req.params.id, user: req.user._id, broker: "ea" }).select("+eaToken");
+  if (!acc) return fail(res, 404, "Account not found");
+  if (req.method === "POST") { // new token: the old EA stops working
+    acc.eaToken = crypto.randomBytes(24).toString("hex");
+    await acc.save();
+    await RobotEvent.create({ account: acc._id, level: "warn", message: "EA token changed: download the EA again and replace it in MT5." });
+  }
+  // Render sits behind a proxy: the public scheme is in x-forwarded-proto.
+  const proto = String(req.get("x-forwarded-proto") || req.protocol).split(",")[0].trim();
+  const base = (process.env.ROBOT_EA_BASE_URL || process.env.SERVER_URL || `${proto}://${req.get("host")}`).replace(/\/$/, "");
+  res.json({ token: acc.eaToken, url: `${base}/api/robot-ea`, magic: 20261203 });
 };
 
 exports._allowAttempt = allowAttempt;

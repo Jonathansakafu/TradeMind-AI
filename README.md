@@ -28,7 +28,9 @@ and the server trades for them (`frontend/backend/services/robot/`).
   next to every checkbox; only combinations that passed trade unless "Allow untested" is on.
 - Risk: % or fixed amount per trade (lots from the stop distance), max lot, max open trades, max per symbol,
   daily loss limit, news filter; live accounts need an explicit confirmation.
-- Env: `METAAPI_TOKEN` (required for broker logins), `METAAPI_REGION` (optional). Passwords go to MetaApi only.
+- Free alternative, EA bridge: the trader runs `frontend/src/data/TradeMind_Robot_EA.mq5` (downloaded from the page with
+  the account's token) in their own MT5; it checks in with `/api/robot-ea/sync` every 5 s and executes the robot's orders.
+- Env: `METAAPI_TOKEN` (for cloud broker logins), `METAAPI_REGION` (optional). Passwords go to MetaApi only.
 - Tests: `cd frontend/backend && npm test`.
 
 ## Project structure

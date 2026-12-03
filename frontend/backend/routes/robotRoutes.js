@@ -22,5 +22,7 @@ router.post("/accounts/:id/run", h(c.runNow));
 router.delete("/accounts/:id", h(c.remove));
 router.get("/accounts/:id/trades", h(c.trades));
 router.get("/accounts/:id/events", h(c.events));
+router.get("/accounts/:id/ea", h(c.eaSetup));
+router.post("/accounts/:id/ea/rotate", h(c.eaSetup));
 
 module.exports = router;
