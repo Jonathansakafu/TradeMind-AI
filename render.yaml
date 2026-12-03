@@ -34,3 +34,8 @@ services:
         sync: false
       - key: FIREBASE_SERVICE_ACCOUNT
         sync: false
+      # Auto-trading robot broker logins (services/robot/brokers/metaApi.js)
+      - key: METAAPI_TOKEN
+        sync: false
+      - key: METAAPI_REGION
+        sync: false

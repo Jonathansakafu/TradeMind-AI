@@ -65,6 +65,12 @@ const userSchema = new mongoose.Schema(
     // nothing until a device actually registers below; email is opt-in
     // since Resend's free tier caps at 100 emails/day across the whole
     // app (password resets included), and signal volume can exceed that.
+    // Secret the MT5 EA sends with every call to the public /api/mt5 routes
+    // (added 2026-12-03: before, the user id alone was enough to read that
+    // user's pending signals or write trades into their journal). Created
+    // the first time the MT5 page loads; never sent to anyone but its owner.
+    eaKey: { type: String, default: null, select: false },
+
     notificationPrefs: {
       push: { type: Boolean, default: true },
       email: { type: Boolean, default: false },

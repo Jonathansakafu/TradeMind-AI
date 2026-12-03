@@ -1,0 +1,8708 @@
+{
+ "generatedAt": "2026-12-03T10:20:49.334Z",
+ "data": "Dukascopy 15m bid candles",
+ "period": {
+  "from": "2024-06-01",
+  "split": "2026-01-01",
+  "to": "2026-12-03"
+ },
+ "rules": "next-candle entry, stop before target inside a 15m candle, spread charged, one open trade per setup and symbol; passed = profit factor >= 1.15 and net R > 0 both before and after the split, >= 40 trades (>= 12 after the split)",
+ "results": {
+  "XAUUSD": {
+   "tm_gold_4h_breakout": {
+    "trades": 111,
+    "perWeek": 0.85,
+    "winRate": 44,
+    "inProfit": 57,
+    "netR": 43.3,
+    "avgR": 0.39,
+    "profitFactor": 2.02,
+    "maxDrawdownR": 5.7,
+    "buy": {
+     "trades": 82,
+     "netR": 37
+    },
+    "sell": {
+     "trades": 29,
+     "netR": 6.3
+    },
+    "inSample": {
+     "trades": 71,
+     "winRate": 43,
+     "netR": 25.5,
+     "profitFactor": 1.85
+    },
+    "unseen": {
+     "trades": 40,
+     "winRate": 48,
+     "netR": 17.8,
+     "profitFactor": 2.44
+    },
+    "passed": true
+   },
+   "tm_gold_15m_breakout": {
+    "trades": 414,
+    "perWeek": 3.17,
+    "winRate": 41,
+    "inProfit": 43,
+    "netR": 88.1,
+    "avgR": 0.21,
+    "profitFactor": 1.37,
+    "maxDrawdownR": 8.7,
+    "buy": {
+     "trades": 298,
+     "netR": 66.7
+    },
+    "sell": {
+     "trades": 116,
+     "netR": 21.4
+    },
+    "inSample": {
+     "trades": 261,
+     "winRate": 40,
+     "netR": 46.3,
+     "profitFactor": 1.3
+    },
+    "unseen": {
+     "trades": 153,
+     "winRate": 43,
+     "netR": 41.8,
+     "profitFactor": 1.5
+    },
+    "passed": true
+   },
+   "tm_gold_pin_bar": {
+    "trades": 82,
+    "perWeek": 0.63,
+    "winRate": 23,
+    "inProfit": 57,
+    "netR": 13,
+    "avgR": 0.16,
+    "profitFactor": 1.58,
+    "maxDrawdownR": 3,
+    "buy": {
+     "trades": 57,
+     "netR": 12.2
+    },
+    "sell": {
+     "trades": 25,
+     "netR": 0.7
+    },
+    "inSample": {
+     "trades": 55,
+     "winRate": 25,
+     "netR": 9.3,
+     "profitFactor": 1.62
+    },
+    "unseen": {
+     "trades": 27,
+     "winRate": 17,
+     "netR": 3.6,
+     "profitFactor": 1.5
+    },
+    "passed": true
+   },
+   "tm_rsi2_pullback": {
+    "trades": 198,
+    "perWeek": 1.51,
+    "winRate": 34,
+    "inProfit": 50,
+    "netR": 40.8,
+    "avgR": 0.21,
+    "profitFactor": 1.44,
+    "maxDrawdownR": 8.3,
+    "buy": {
+     "trades": 139,
+     "netR": 44
+    },
+    "sell": {
+     "trades": 59,
+     "netR": -3.3
+    },
+    "inSample": {
+     "trades": 133,
+     "winRate": 39,
+     "netR": 39.1,
+     "profitFactor": 1.66
+    },
+    "unseen": {
+     "trades": 65,
+     "winRate": 25,
+     "netR": 1.7,
+     "profitFactor": 1.05
+    },
+    "passed": false
+   },
+   "ema_9_21_cross": {
+    "trades": 164,
+    "perWeek": 1.25,
+    "winRate": 37,
+    "inProfit": 43,
+    "netR": 21.8,
+    "avgR": 0.13,
+    "profitFactor": 1.24,
+    "maxDrawdownR": 10.7,
+    "buy": {
+     "trades": 104,
+     "netR": 20.2
+    },
+    "sell": {
+     "trades": 60,
+     "netR": 1.6
+    },
+    "inSample": {
+     "trades": 103,
+     "winRate": 35,
+     "netR": 9.1,
+     "profitFactor": 1.16
+    },
+    "unseen": {
+     "trades": 61,
+     "winRate": 40,
+     "netR": 12.8,
+     "profitFactor": 1.39
+    },
+    "passed": true
+   },
+   "ema_50_200_cross": {
+    "trades": 16,
+    "perWeek": 0.12,
+    "winRate": 22,
+    "inProfit": 31,
+    "netR": -2.2,
+    "avgR": -0.14,
+    "profitFactor": 0.75,
+    "maxDrawdownR": 6.8,
+    "buy": {
+     "trades": 8,
+     "netR": 0.9
+    },
+    "sell": {
+     "trades": 8,
+     "netR": -3.1
+    },
+    "inSample": {
+     "trades": 13,
+     "winRate": 13,
+     "netR": -4.8,
+     "profitFactor": 0.42
+    },
+    "unseen": {
+     "trades": 3,
+     "winRate": 100,
+     "netR": 2.6,
+     "profitFactor": 8.33
+    },
+    "passed": false
+   },
+   "macd_signal_cross": {
+    "trades": 178,
+    "perWeek": 1.36,
+    "winRate": 39,
+    "inProfit": 42,
+    "netR": 32.5,
+    "avgR": 0.18,
+    "profitFactor": 1.32,
+    "maxDrawdownR": 7.2,
+    "buy": {
+     "trades": 132,
+     "netR": 26.4
+    },
+    "sell": {
+     "trades": 46,
+     "netR": 6.1
+    },
+    "inSample": {
+     "trades": 121,
+     "winRate": 38,
+     "netR": 19.3,
+     "profitFactor": 1.28
+    },
+    "unseen": {
+     "trades": 57,
+     "winRate": 40,
+     "netR": 13.2,
+     "profitFactor": 1.42
+    },
+    "passed": true
+   },
+   "macd_zero_cross": {
+    "trades": 83,
+    "perWeek": 0.63,
+    "winRate": 15,
+    "inProfit": 48,
+    "netR": 5.8,
+    "avgR": 0.07,
+    "profitFactor": 1.21,
+    "maxDrawdownR": 4.9,
+    "buy": {
+     "trades": 41,
+     "netR": 7
+    },
+    "sell": {
+     "trades": 42,
+     "netR": -1.2
+    },
+    "inSample": {
+     "trades": 49,
+     "winRate": 15,
+     "netR": 2.4,
+     "profitFactor": 1.16
+    },
+    "unseen": {
+     "trades": 34,
+     "winRate": 15,
+     "netR": 3.4,
+     "profitFactor": 1.27
+    },
+    "passed": true
+   },
+   "adx_di_cross": {
+    "trades": 181,
+    "perWeek": 1.38,
+    "winRate": 26,
+    "inProfit": 37,
+    "netR": -12.2,
+    "avgR": -0.07,
+    "profitFactor": 0.88,
+    "maxDrawdownR": 19.9,
+    "buy": {
+     "trades": 95,
+     "netR": 8.8
+    },
+    "sell": {
+     "trades": 86,
+     "netR": -21
+    },
+    "inSample": {
+     "trades": 110,
+     "winRate": 28,
+     "netR": -7.2,
+     "profitFactor": 0.89
+    },
+    "unseen": {
+     "trades": 71,
+     "winRate": 23,
+     "netR": -5.1,
+     "profitFactor": 0.87
+    },
+    "passed": false
+   },
+   "supertrend_flip": {
+    "trades": 96,
+    "perWeek": 0.73,
+    "winRate": 36,
+    "inProfit": 43,
+    "netR": 10.6,
+    "avgR": 0.11,
+    "profitFactor": 1.21,
+    "maxDrawdownR": 7.4,
+    "buy": {
+     "trades": 61,
+     "netR": 11.4
+    },
+    "sell": {
+     "trades": 35,
+     "netR": -0.9
+    },
+    "inSample": {
+     "trades": 62,
+     "winRate": 31,
+     "netR": -3.2,
+     "profitFactor": 0.91
+    },
+    "unseen": {
+     "trades": 34,
+     "winRate": 48,
+     "netR": 13.7,
+     "profitFactor": 1.97
+    },
+    "passed": false
+   },
+   "psar_flip": {
+    "trades": 306,
+    "perWeek": 2.34,
+    "winRate": 35,
+    "inProfit": 44,
+    "netR": 35.8,
+    "avgR": 0.12,
+    "profitFactor": 1.21,
+    "maxDrawdownR": 10.8,
+    "buy": {
+     "trades": 212,
+     "netR": 33
+    },
+    "sell": {
+     "trades": 94,
+     "netR": 2.8
+    },
+    "inSample": {
+     "trades": 204,
+     "winRate": 34,
+     "netR": 15.8,
+     "profitFactor": 1.14
+    },
+    "unseen": {
+     "trades": 102,
+     "winRate": 38,
+     "netR": 20,
+     "profitFactor": 1.38
+    },
+    "passed": false
+   },
+   "ichimoku_tk_cross": {
+    "trades": 58,
+    "perWeek": 0.44,
+    "winRate": 39,
+    "inProfit": 57,
+    "netR": 18.5,
+    "avgR": 0.32,
+    "profitFactor": 2,
+    "maxDrawdownR": 2.5,
+    "buy": {
+     "trades": 36,
+     "netR": 21.3
+    },
+    "sell": {
+     "trades": 22,
+     "netR": -2.8
+    },
+    "inSample": {
+     "trades": 32,
+     "winRate": 50,
+     "netR": 12.5,
+     "profitFactor": 2.47
+    },
+    "unseen": {
+     "trades": 26,
+     "winRate": 27,
+     "netR": 6,
+     "profitFactor": 1.6
+    },
+    "passed": true
+   },
+   "ema20_pullback": {
+    "trades": 287,
+    "perWeek": 2.19,
+    "winRate": 37,
+    "inProfit": 43,
+    "netR": 45.4,
+    "avgR": 0.16,
+    "profitFactor": 1.29,
+    "maxDrawdownR": 14.7,
+    "buy": {
+     "trades": 195,
+     "netR": 46.2
+    },
+    "sell": {
+     "trades": 92,
+     "netR": -0.7
+    },
+    "inSample": {
+     "trades": 186,
+     "winRate": 38,
+     "netR": 30.6,
+     "profitFactor": 1.31
+    },
+    "unseen": {
+     "trades": 101,
+     "winRate": 35,
+     "netR": 14.8,
+     "profitFactor": 1.26
+    },
+    "passed": true
+   },
+   "stoch_trend_pullback": {
+    "trades": 181,
+    "perWeek": 1.38,
+    "winRate": 28,
+    "inProfit": 39,
+    "netR": -6.1,
+    "avgR": -0.03,
+    "profitFactor": 0.94,
+    "maxDrawdownR": 20.3,
+    "buy": {
+     "trades": 111,
+     "netR": 6.8
+    },
+    "sell": {
+     "trades": 70,
+     "netR": -12.8
+    },
+    "inSample": {
+     "trades": 112,
+     "winRate": 33,
+     "netR": 4.9,
+     "profitFactor": 1.08
+    },
+    "unseen": {
+     "trades": 69,
+     "winRate": 21,
+     "netR": -11,
+     "profitFactor": 0.74
+    },
+    "passed": false
+   },
+   "donchian_20": {
+    "trades": 285,
+    "perWeek": 2.18,
+    "winRate": 40,
+    "inProfit": 45,
+    "netR": 61.8,
+    "avgR": 0.22,
+    "profitFactor": 1.41,
+    "maxDrawdownR": 13.4,
+    "buy": {
+     "trades": 204,
+     "netR": 52.1
+    },
+    "sell": {
+     "trades": 81,
+     "netR": 9.7
+    },
+    "inSample": {
+     "trades": 192,
+     "winRate": 37,
+     "netR": 26.4,
+     "profitFactor": 1.24
+    },
+    "unseen": {
+     "trades": 93,
+     "winRate": 46,
+     "netR": 35.4,
+     "profitFactor": 1.85
+    },
+    "passed": true
+   },
+   "london_breakout": {
+    "trades": 322,
+    "perWeek": 2.46,
+    "winRate": 36,
+    "inProfit": 36,
+    "netR": 11.7,
+    "avgR": 0.04,
+    "profitFactor": 1.05,
+    "maxDrawdownR": 36.4,
+    "buy": {
+     "trades": 172,
+     "netR": 18.3
+    },
+    "sell": {
+     "trades": 150,
+     "netR": -6.6
+    },
+    "inSample": {
+     "trades": 224,
+     "winRate": 33,
+     "netR": -14.2,
+     "profitFactor": 0.91
+    },
+    "unseen": {
+     "trades": 98,
+     "winRate": 43,
+     "netR": 25.9,
+     "profitFactor": 1.46
+    },
+    "passed": false
+   },
+   "ny_opening_range": {
+    "trades": 501,
+    "perWeek": 3.83,
+    "winRate": 30,
+    "inProfit": 35,
+    "netR": -36.9,
+    "avgR": -0.07,
+    "profitFactor": 0.88,
+    "maxDrawdownR": 46.4,
+    "buy": {
+     "trades": 259,
+     "netR": 8.8
+    },
+    "sell": {
+     "trades": 242,
+     "netR": -45.6
+    },
+    "inSample": {
+     "trades": 320,
+     "winRate": 28,
+     "netR": -38.3,
+     "profitFactor": 0.82
+    },
+    "unseen": {
+     "trades": 181,
+     "winRate": 32,
+     "netR": 1.4,
+     "profitFactor": 1.01
+    },
+    "passed": false
+   },
+   "bollinger_squeeze": {
+    "trades": 214,
+    "perWeek": 1.64,
+    "winRate": 31,
+    "inProfit": 35,
+    "netR": -7,
+    "avgR": -0.03,
+    "profitFactor": 0.95,
+    "maxDrawdownR": 14.3,
+    "buy": {
+     "trades": 116,
+     "netR": 1.9
+    },
+    "sell": {
+     "trades": 98,
+     "netR": -8.9
+    },
+    "inSample": {
+     "trades": 136,
+     "winRate": 30,
+     "netR": -9.6,
+     "profitFactor": 0.89
+    },
+    "unseen": {
+     "trades": 78,
+     "winRate": 33,
+     "netR": 2.6,
+     "profitFactor": 1.06
+    },
+    "passed": false
+   },
+   "inside_bar_breakout": {
+    "trades": 79,
+    "perWeek": 0.6,
+    "winRate": 9,
+    "inProfit": 53,
+    "netR": 7.1,
+    "avgR": 0.09,
+    "profitFactor": 1.26,
+    "maxDrawdownR": 5.9,
+    "buy": {
+     "trades": 56,
+     "netR": 10.7
+    },
+    "sell": {
+     "trades": 23,
+     "netR": -3.6
+    },
+    "inSample": {
+     "trades": 51,
+     "winRate": 13,
+     "netR": 5,
+     "profitFactor": 1.28
+    },
+    "unseen": {
+     "trades": 28,
+     "winRate": 0,
+     "netR": 2.1,
+     "profitFactor": 1.23
+    },
+    "passed": true
+   },
+   "keltner_breakout": {
+    "trades": 206,
+    "perWeek": 1.58,
+    "winRate": 44,
+    "inProfit": 48,
+    "netR": 62,
+    "avgR": 0.3,
+    "profitFactor": 1.61,
+    "maxDrawdownR": 8.3,
+    "buy": {
+     "trades": 149,
+     "netR": 55.5
+    },
+    "sell": {
+     "trades": 57,
+     "netR": 6.4
+    },
+    "inSample": {
+     "trades": 136,
+     "winRate": 44,
+     "netR": 39.8,
+     "profitFactor": 1.6
+    },
+    "unseen": {
+     "trades": 70,
+     "winRate": 44,
+     "netR": 22.2,
+     "profitFactor": 1.64
+    },
+    "passed": true
+   },
+   "prev_day_breakout": {
+    "trades": 226,
+    "perWeek": 1.73,
+    "winRate": 38,
+    "inProfit": 43,
+    "netR": 36.3,
+    "avgR": 0.16,
+    "profitFactor": 1.29,
+    "maxDrawdownR": 9.6,
+    "buy": {
+     "trades": 165,
+     "netR": 26.2
+    },
+    "sell": {
+     "trades": 61,
+     "netR": 10.1
+    },
+    "inSample": {
+     "trades": 152,
+     "winRate": 37,
+     "netR": 17.9,
+     "profitFactor": 1.2
+    },
+    "unseen": {
+     "trades": 74,
+     "winRate": 41,
+     "netR": 18.5,
+     "profitFactor": 1.49
+    },
+    "passed": true
+   },
+   "rsi_30_70": {
+    "trades": 404,
+    "perWeek": 3.09,
+    "winRate": 31,
+    "inProfit": 41,
+    "netR": -41.1,
+    "avgR": -0.1,
+    "profitFactor": 0.8,
+    "maxDrawdownR": 42.3,
+    "buy": {
+     "trades": 172,
+     "netR": 0.6
+    },
+    "sell": {
+     "trades": 232,
+     "netR": -41.7
+    },
+    "inSample": {
+     "trades": 258,
+     "winRate": 30,
+     "netR": -34,
+     "profitFactor": 0.75
+    },
+    "unseen": {
+     "trades": 146,
+     "winRate": 32,
+     "netR": -7.1,
+     "profitFactor": 0.9
+    },
+    "passed": false
+   },
+   "bollinger_reversal": {
+    "trades": 702,
+    "perWeek": 5.37,
+    "winRate": 34,
+    "inProfit": 43,
+    "netR": -42.1,
+    "avgR": -0.06,
+    "profitFactor": 0.88,
+    "maxDrawdownR": 55.5,
+    "buy": {
+     "trades": 331,
+     "netR": -4.1
+    },
+    "sell": {
+     "trades": 371,
+     "netR": -38
+    },
+    "inSample": {
+     "trades": 458,
+     "winRate": 33,
+     "netR": -40.9,
+     "profitFactor": 0.83
+    },
+    "unseen": {
+     "trades": 244,
+     "winRate": 36,
+     "netR": -1.2,
+     "profitFactor": 0.99
+    },
+    "passed": false
+   },
+   "cci_reversal": {
+    "trades": 827,
+    "perWeek": 6.32,
+    "winRate": 38,
+    "inProfit": 44,
+    "netR": -6.6,
+    "avgR": -0.01,
+    "profitFactor": 0.98,
+    "maxDrawdownR": 30.9,
+    "buy": {
+     "trades": 389,
+     "netR": 19.5
+    },
+    "sell": {
+     "trades": 438,
+     "netR": -26
+    },
+    "inSample": {
+     "trades": 530,
+     "winRate": 38,
+     "netR": -8,
+     "profitFactor": 0.97
+    },
+    "unseen": {
+     "trades": 297,
+     "winRate": 37,
+     "netR": 1.4,
+     "profitFactor": 1.01
+    },
+    "passed": false
+   },
+   "stoch_reversal": {
+    "trades": 855,
+    "perWeek": 6.54,
+    "winRate": 32,
+    "inProfit": 41,
+    "netR": -85.7,
+    "avgR": -0.1,
+    "profitFactor": 0.81,
+    "maxDrawdownR": 95.3,
+    "buy": {
+     "trades": 364,
+     "netR": -20.2
+    },
+    "sell": {
+     "trades": 491,
+     "netR": -65.5
+    },
+    "inSample": {
+     "trades": 544,
+     "winRate": 33,
+     "netR": -57.1,
+     "profitFactor": 0.8
+    },
+    "unseen": {
+     "trades": 311,
+     "winRate": 32,
+     "netR": -28.5,
+     "profitFactor": 0.82
+    },
+    "passed": false
+   },
+   "engulfing_1h": {
+    "trades": 276,
+    "perWeek": 2.11,
+    "winRate": 40,
+    "inProfit": 47,
+    "netR": 62.8,
+    "avgR": 0.23,
+    "profitFactor": 1.44,
+    "maxDrawdownR": 13.4,
+    "buy": {
+     "trades": 191,
+     "netR": 53.5
+    },
+    "sell": {
+     "trades": 85,
+     "netR": 9.3
+    },
+    "inSample": {
+     "trades": 184,
+     "winRate": 40,
+     "netR": 40.2,
+     "profitFactor": 1.42
+    },
+    "unseen": {
+     "trades": 92,
+     "winRate": 41,
+     "netR": 22.6,
+     "profitFactor": 1.47
+    },
+    "passed": true
+   },
+   "engulfing_4h": {
+    "trades": 95,
+    "perWeek": 0.73,
+    "winRate": 15,
+    "inProfit": 55,
+    "netR": 12.9,
+    "avgR": 0.14,
+    "profitFactor": 1.44,
+    "maxDrawdownR": 5,
+    "buy": {
+     "trades": 71,
+     "netR": 8.3
+    },
+    "sell": {
+     "trades": 24,
+     "netR": 4.6
+    },
+    "inSample": {
+     "trades": 67,
+     "winRate": 11,
+     "netR": 8.4,
+     "profitFactor": 1.41
+    },
+    "unseen": {
+     "trades": 28,
+     "winRate": 25,
+     "netR": 4.5,
+     "profitFactor": 1.54
+    },
+    "passed": true
+   },
+   "morning_evening_star": {
+    "trades": 30,
+    "perWeek": 0.23,
+    "winRate": 11,
+    "inProfit": 50,
+    "netR": 0,
+    "avgR": 0,
+    "profitFactor": 1,
+    "maxDrawdownR": 5.1,
+    "buy": {
+     "trades": 18,
+     "netR": 3.4
+    },
+    "sell": {
+     "trades": 12,
+     "netR": -3.4
+    },
+    "inSample": {
+     "trades": 18,
+     "winRate": 0,
+     "netR": 0.6,
+     "profitFactor": 1.11
+    },
+    "unseen": {
+     "trades": 12,
+     "winRate": 25,
+     "netR": -0.6,
+     "profitFactor": 0.88
+    },
+    "passed": false
+   },
+   "three_soldiers_crows": {
+    "trades": 22,
+    "perWeek": 0.17,
+    "winRate": 57,
+    "inProfit": 59,
+    "netR": 15.7,
+    "avgR": 0.71,
+    "profitFactor": 2.71,
+    "maxDrawdownR": 3.1,
+    "buy": {
+     "trades": 20,
+     "netR": 14.7
+    },
+    "sell": {
+     "trades": 2,
+     "netR": 1
+    },
+    "inSample": {
+     "trades": 17,
+     "winRate": 56,
+     "netR": 11.7,
+     "profitFactor": 2.64
+    },
+    "unseen": {
+     "trades": 5,
+     "winRate": 60,
+     "netR": 4,
+     "profitFactor": 2.96
+    },
+    "passed": false
+   },
+   "pin_bar_1h": {
+    "trades": 195,
+    "perWeek": 1.49,
+    "winRate": 41,
+    "inProfit": 45,
+    "netR": 42.7,
+    "avgR": 0.22,
+    "profitFactor": 1.42,
+    "maxDrawdownR": 9.5,
+    "buy": {
+     "trades": 144,
+     "netR": 35.3
+    },
+    "sell": {
+     "trades": 51,
+     "netR": 7.4
+    },
+    "inSample": {
+     "trades": 127,
+     "winRate": 42,
+     "netR": 30.5,
+     "profitFactor": 1.47
+    },
+    "unseen": {
+     "trades": 68,
+     "winRate": 39,
+     "netR": 12.3,
+     "profitFactor": 1.32
+    },
+    "passed": true
+   },
+   "fair_value_gap": {
+    "trades": 277,
+    "perWeek": 2.12,
+    "winRate": 39,
+    "inProfit": 46,
+    "netR": 59.4,
+    "avgR": 0.21,
+    "profitFactor": 1.41,
+    "maxDrawdownR": 11.2,
+    "buy": {
+     "trades": 193,
+     "netR": 50.3
+    },
+    "sell": {
+     "trades": 84,
+     "netR": 9.1
+    },
+    "inSample": {
+     "trades": 179,
+     "winRate": 39,
+     "netR": 34.9,
+     "profitFactor": 1.37
+    },
+    "unseen": {
+     "trades": 98,
+     "winRate": 40,
+     "netR": 24.5,
+     "profitFactor": 1.5
+    },
+    "passed": true
+   },
+   "order_block": {
+    "trades": 225,
+    "perWeek": 1.72,
+    "winRate": 40,
+    "inProfit": 44,
+    "netR": 48.1,
+    "avgR": 0.21,
+    "profitFactor": 1.4,
+    "maxDrawdownR": 8.9,
+    "buy": {
+     "trades": 164,
+     "netR": 41.6
+    },
+    "sell": {
+     "trades": 61,
+     "netR": 6.5
+    },
+    "inSample": {
+     "trades": 154,
+     "winRate": 40,
+     "netR": 31.7,
+     "profitFactor": 1.38
+    },
+    "unseen": {
+     "trades": 71,
+     "winRate": 39,
+     "netR": 16.4,
+     "profitFactor": 1.46
+    },
+    "passed": true
+   },
+   "break_of_structure": {
+    "trades": 339,
+    "perWeek": 2.59,
+    "winRate": 38,
+    "inProfit": 43,
+    "netR": 54.6,
+    "avgR": 0.16,
+    "profitFactor": 1.3,
+    "maxDrawdownR": 13.6,
+    "buy": {
+     "trades": 236,
+     "netR": 48.4
+    },
+    "sell": {
+     "trades": 103,
+     "netR": 6.2
+    },
+    "inSample": {
+     "trades": 222,
+     "winRate": 35,
+     "netR": 18.2,
+     "profitFactor": 1.14
+    },
+    "unseen": {
+     "trades": 117,
+     "winRate": 44,
+     "netR": 36.4,
+     "profitFactor": 1.66
+    },
+    "passed": false
+   },
+   "liquidity_sweep": {
+    "trades": 505,
+    "perWeek": 3.86,
+    "winRate": 37,
+    "inProfit": 41,
+    "netR": -30.2,
+    "avgR": -0.06,
+    "profitFactor": 0.9,
+    "maxDrawdownR": 37.9,
+    "buy": {
+     "trades": 244,
+     "netR": -7.7
+    },
+    "sell": {
+     "trades": 261,
+     "netR": -22.5
+    },
+    "inSample": {
+     "trades": 316,
+     "winRate": 35,
+     "netR": -35.1,
+     "profitFactor": 0.81
+    },
+    "unseen": {
+     "trades": 189,
+     "winRate": 40,
+     "netR": 4.9,
+     "profitFactor": 1.05
+    },
+    "passed": false
+   },
+   "supply_demand_zone": {
+    "trades": 9,
+    "perWeek": 0.07,
+    "winRate": 0,
+    "inProfit": 44,
+    "netR": -2.1,
+    "avgR": -0.23,
+    "profitFactor": 0.59,
+    "maxDrawdownR": 3.8,
+    "buy": {
+     "trades": 6,
+     "netR": -0.4
+    },
+    "sell": {
+     "trades": 3,
+     "netR": -1.7
+    },
+    "inSample": {
+     "trades": 6,
+     "winRate": 0,
+     "netR": -3.3,
+     "profitFactor": 0.17
+    },
+    "unseen": {
+     "trades": 3,
+     "winRate": 0,
+     "netR": 1.3,
+     "profitFactor": 2.27
+    },
+    "passed": false
+   }
+  },
+  "EURUSD": {
+   "tm_gold_4h_breakout": {
+    "trades": 81,
+    "perWeek": 0.62,
+    "winRate": 32,
+    "inProfit": 43,
+    "netR": 6.1,
+    "avgR": 0.07,
+    "profitFactor": 1.15,
+    "maxDrawdownR": 8.2,
+    "buy": {
+     "trades": 38,
+     "netR": 4.8
+    },
+    "sell": {
+     "trades": 43,
+     "netR": 1.3
+    },
+    "inSample": {
+     "trades": 53,
+     "winRate": 31,
+     "netR": 4.1,
+     "profitFactor": 1.16
+    },
+    "unseen": {
+     "trades": 28,
+     "winRate": 33,
+     "netR": 2,
+     "profitFactor": 1.13
+    },
+    "passed": false
+   },
+   "tm_gold_15m_breakout": {
+    "trades": 368,
+    "perWeek": 2.81,
+    "winRate": 36,
+    "inProfit": 37,
+    "netR": 1.5,
+    "avgR": 0,
+    "profitFactor": 1.01,
+    "maxDrawdownR": 39.8,
+    "buy": {
+     "trades": 183,
+     "netR": 22.8
+    },
+    "sell": {
+     "trades": 185,
+     "netR": -21.3
+    },
+    "inSample": {
+     "trades": 221,
+     "winRate": 37,
+     "netR": 3.7,
+     "profitFactor": 1.02
+    },
+    "unseen": {
+     "trades": 147,
+     "winRate": 35,
+     "netR": -2.2,
+     "profitFactor": 0.98
+    },
+    "passed": false
+   },
+   "tm_gold_pin_bar": {
+    "trades": 89,
+    "perWeek": 0.68,
+    "winRate": 18,
+    "inProfit": 38,
+    "netR": -8.5,
+    "avgR": -0.1,
+    "profitFactor": 0.76,
+    "maxDrawdownR": 14.4,
+    "buy": {
+     "trades": 48,
+     "netR": -8.4
+    },
+    "sell": {
+     "trades": 41,
+     "netR": -0.1
+    },
+    "inSample": {
+     "trades": 60,
+     "winRate": 21,
+     "netR": -3,
+     "profitFactor": 0.87
+    },
+    "unseen": {
+     "trades": 29,
+     "winRate": 11,
+     "netR": -5.5,
+     "profitFactor": 0.52
+    },
+    "passed": false
+   },
+   "tm_rsi2_pullback": {
+    "trades": 184,
+    "perWeek": 1.41,
+    "winRate": 29,
+    "inProfit": 40,
+    "netR": -5.5,
+    "avgR": -0.03,
+    "profitFactor": 0.95,
+    "maxDrawdownR": 24,
+    "buy": {
+     "trades": 96,
+     "netR": -3.8
+    },
+    "sell": {
+     "trades": 88,
+     "netR": -1.7
+    },
+    "inSample": {
+     "trades": 121,
+     "winRate": 26,
+     "netR": -13,
+     "profitFactor": 0.81
+    },
+    "unseen": {
+     "trades": 63,
+     "winRate": 35,
+     "netR": 7.5,
+     "profitFactor": 1.24
+    },
+    "passed": false
+   },
+   "ema_9_21_cross": {
+    "trades": 166,
+    "perWeek": 1.27,
+    "winRate": 32,
+    "inProfit": 35,
+    "netR": -7,
+    "avgR": -0.04,
+    "profitFactor": 0.93,
+    "maxDrawdownR": 25.1,
+    "buy": {
+     "trades": 87,
+     "netR": -14.8
+    },
+    "sell": {
+     "trades": 79,
+     "netR": 7.7
+    },
+    "inSample": {
+     "trades": 104,
+     "winRate": 31,
+     "netR": -9.1,
+     "profitFactor": 0.86
+    },
+    "unseen": {
+     "trades": 62,
+     "winRate": 34,
+     "netR": 2.1,
+     "profitFactor": 1.06
+    },
+    "passed": false
+   },
+   "ema_50_200_cross": {
+    "trades": 14,
+    "perWeek": 0.11,
+    "winRate": 40,
+    "inProfit": 64,
+    "netR": 4.2,
+    "avgR": 0.3,
+    "profitFactor": 2.19,
+    "maxDrawdownR": 2.8,
+    "buy": {
+     "trades": 6,
+     "netR": 1.8
+    },
+    "sell": {
+     "trades": 8,
+     "netR": 2.4
+    },
+    "inSample": {
+     "trades": 7,
+     "winRate": 0,
+     "netR": -2.7,
+     "profitFactor": 0.22
+    },
+    "unseen": {
+     "trades": 7,
+     "winRate": 100,
+     "netR": 6.9,
+     "profitFactor": 57.65
+    },
+    "passed": false
+   },
+   "macd_signal_cross": {
+    "trades": 146,
+    "perWeek": 1.12,
+    "winRate": 40,
+    "inProfit": 45,
+    "netR": 21.7,
+    "avgR": 0.15,
+    "profitFactor": 1.27,
+    "maxDrawdownR": 13.2,
+    "buy": {
+     "trades": 72,
+     "netR": 1
+    },
+    "sell": {
+     "trades": 74,
+     "netR": 20.8
+    },
+    "inSample": {
+     "trades": 93,
+     "winRate": 44,
+     "netR": 20.8,
+     "profitFactor": 1.43
+    },
+    "unseen": {
+     "trades": 53,
+     "winRate": 35,
+     "netR": 1,
+     "profitFactor": 1.03
+    },
+    "passed": false
+   },
+   "macd_zero_cross": {
+    "trades": 108,
+    "perWeek": 0.83,
+    "winRate": 25,
+    "inProfit": 52,
+    "netR": 8.2,
+    "avgR": 0.08,
+    "profitFactor": 1.19,
+    "maxDrawdownR": 5.8,
+    "buy": {
+     "trades": 53,
+     "netR": -2.7
+    },
+    "sell": {
+     "trades": 55,
+     "netR": 10.9
+    },
+    "inSample": {
+     "trades": 65,
+     "winRate": 23,
+     "netR": 5.3,
+     "profitFactor": 1.21
+    },
+    "unseen": {
+     "trades": 43,
+     "winRate": 29,
+     "netR": 2.9,
+     "profitFactor": 1.16
+    },
+    "passed": true
+   },
+   "adx_di_cross": {
+    "trades": 195,
+    "perWeek": 1.49,
+    "winRate": 23,
+    "inProfit": 30,
+    "netR": -47.5,
+    "avgR": -0.24,
+    "profitFactor": 0.63,
+    "maxDrawdownR": 53.7,
+    "buy": {
+     "trades": 102,
+     "netR": -22.3
+    },
+    "sell": {
+     "trades": 93,
+     "netR": -25.3
+    },
+    "inSample": {
+     "trades": 117,
+     "winRate": 21,
+     "netR": -30.2,
+     "profitFactor": 0.62
+    },
+    "unseen": {
+     "trades": 78,
+     "winRate": 25,
+     "netR": -17.4,
+     "profitFactor": 0.66
+    },
+    "passed": false
+   },
+   "supertrend_flip": {
+    "trades": 98,
+    "perWeek": 0.75,
+    "winRate": 35,
+    "inProfit": 37,
+    "netR": -0.7,
+    "avgR": -0.01,
+    "profitFactor": 0.99,
+    "maxDrawdownR": 22,
+    "buy": {
+     "trades": 50,
+     "netR": -9.8
+    },
+    "sell": {
+     "trades": 48,
+     "netR": 9.1
+    },
+    "inSample": {
+     "trades": 58,
+     "winRate": 41,
+     "netR": 9.3,
+     "profitFactor": 1.29
+    },
+    "unseen": {
+     "trades": 40,
+     "winRate": 26,
+     "netR": -10,
+     "profitFactor": 0.65
+    },
+    "passed": false
+   },
+   "psar_flip": {
+    "trades": 299,
+    "perWeek": 2.29,
+    "winRate": 37,
+    "inProfit": 40,
+    "netR": 25,
+    "avgR": 0.08,
+    "profitFactor": 1.15,
+    "maxDrawdownR": 21,
+    "buy": {
+     "trades": 157,
+     "netR": -5.5
+    },
+    "sell": {
+     "trades": 142,
+     "netR": 30.5
+    },
+    "inSample": {
+     "trades": 198,
+     "winRate": 34,
+     "netR": -2.7,
+     "profitFactor": 0.98
+    },
+    "unseen": {
+     "trades": 101,
+     "winRate": 44,
+     "netR": 27.8,
+     "profitFactor": 1.55
+    },
+    "passed": false
+   },
+   "ichimoku_tk_cross": {
+    "trades": 66,
+    "perWeek": 0.5,
+    "winRate": 36,
+    "inProfit": 59,
+    "netR": 22.2,
+    "avgR": 0.34,
+    "profitFactor": 1.99,
+    "maxDrawdownR": 5.1,
+    "buy": {
+     "trades": 30,
+     "netR": 12.2
+    },
+    "sell": {
+     "trades": 36,
+     "netR": 9.9
+    },
+    "inSample": {
+     "trades": 44,
+     "winRate": 45,
+     "netR": 19.1,
+     "profitFactor": 2.37
+    },
+    "unseen": {
+     "trades": 22,
+     "winRate": 13,
+     "netR": 3.1,
+     "profitFactor": 1.37
+    },
+    "passed": true
+   },
+   "ema20_pullback": {
+    "trades": 314,
+    "perWeek": 2.4,
+    "winRate": 31,
+    "inProfit": 35,
+    "netR": -25.2,
+    "avgR": -0.08,
+    "profitFactor": 0.88,
+    "maxDrawdownR": 43.5,
+    "buy": {
+     "trades": 168,
+     "netR": -39.6
+    },
+    "sell": {
+     "trades": 146,
+     "netR": 14.4
+    },
+    "inSample": {
+     "trades": 201,
+     "winRate": 31,
+     "netR": -21.6,
+     "profitFactor": 0.84
+    },
+    "unseen": {
+     "trades": 113,
+     "winRate": 31,
+     "netR": -3.6,
+     "profitFactor": 0.95
+    },
+    "passed": false
+   },
+   "stoch_trend_pullback": {
+    "trades": 234,
+    "perWeek": 1.79,
+    "winRate": 30,
+    "inProfit": 36,
+    "netR": -15.2,
+    "avgR": -0.07,
+    "profitFactor": 0.9,
+    "maxDrawdownR": 33.4,
+    "buy": {
+     "trades": 115,
+     "netR": -14
+    },
+    "sell": {
+     "trades": 119,
+     "netR": -1.3
+    },
+    "inSample": {
+     "trades": 151,
+     "winRate": 29,
+     "netR": -15.1,
+     "profitFactor": 0.84
+    },
+    "unseen": {
+     "trades": 83,
+     "winRate": 32,
+     "netR": -0.1,
+     "profitFactor": 1
+    },
+    "passed": false
+   },
+   "donchian_20": {
+    "trades": 269,
+    "perWeek": 2.06,
+    "winRate": 34,
+    "inProfit": 36,
+    "netR": -6.5,
+    "avgR": -0.02,
+    "profitFactor": 0.96,
+    "maxDrawdownR": 33.8,
+    "buy": {
+     "trades": 138,
+     "netR": 3.8
+    },
+    "sell": {
+     "trades": 131,
+     "netR": -10.3
+    },
+    "inSample": {
+     "trades": 165,
+     "winRate": 36,
+     "netR": 7.9,
+     "profitFactor": 1.08
+    },
+    "unseen": {
+     "trades": 104,
+     "winRate": 30,
+     "netR": -14.4,
+     "profitFactor": 0.79
+    },
+    "passed": false
+   },
+   "london_breakout": {
+    "trades": 476,
+    "perWeek": 3.64,
+    "winRate": 38,
+    "inProfit": 38,
+    "netR": 5.1,
+    "avgR": 0.01,
+    "profitFactor": 1.02,
+    "maxDrawdownR": 49.8,
+    "buy": {
+     "trades": 235,
+     "netR": 13.7
+    },
+    "sell": {
+     "trades": 241,
+     "netR": -8.6
+    },
+    "inSample": {
+     "trades": 305,
+     "winRate": 35,
+     "netR": -15.5,
+     "profitFactor": 0.93
+    },
+    "unseen": {
+     "trades": 171,
+     "winRate": 42,
+     "netR": 20.6,
+     "profitFactor": 1.18
+    },
+    "passed": false
+   },
+   "ny_opening_range": {
+    "trades": 517,
+    "perWeek": 3.95,
+    "winRate": 28,
+    "inProfit": 34,
+    "netR": -77.2,
+    "avgR": -0.15,
+    "profitFactor": 0.77,
+    "maxDrawdownR": 86.2,
+    "buy": {
+     "trades": 240,
+     "netR": -58.7
+    },
+    "sell": {
+     "trades": 277,
+     "netR": -18.5
+    },
+    "inSample": {
+     "trades": 329,
+     "winRate": 26,
+     "netR": -69.7,
+     "profitFactor": 0.69
+    },
+    "unseen": {
+     "trades": 188,
+     "winRate": 33,
+     "netR": -7.5,
+     "profitFactor": 0.94
+    },
+    "passed": false
+   },
+   "bollinger_squeeze": {
+    "trades": 239,
+    "perWeek": 1.83,
+    "winRate": 38,
+    "inProfit": 41,
+    "netR": 24.8,
+    "avgR": 0.1,
+    "profitFactor": 1.18,
+    "maxDrawdownR": 13.5,
+    "buy": {
+     "trades": 113,
+     "netR": 15.3
+    },
+    "sell": {
+     "trades": 126,
+     "netR": 9.5
+    },
+    "inSample": {
+     "trades": 159,
+     "winRate": 42,
+     "netR": 29.7,
+     "profitFactor": 1.35
+    },
+    "unseen": {
+     "trades": 80,
+     "winRate": 30,
+     "netR": -4.9,
+     "profitFactor": 0.9
+    },
+    "passed": false
+   },
+   "inside_bar_breakout": {
+    "trades": 51,
+    "perWeek": 0.39,
+    "winRate": 12,
+    "inProfit": 43,
+    "netR": -2.5,
+    "avgR": -0.05,
+    "profitFactor": 0.87,
+    "maxDrawdownR": 7.9,
+    "buy": {
+     "trades": 26,
+     "netR": -1.4
+    },
+    "sell": {
+     "trades": 25,
+     "netR": -1.1
+    },
+    "inSample": {
+     "trades": 37,
+     "winRate": 7,
+     "netR": -7.1,
+     "profitFactor": 0.61
+    },
+    "unseen": {
+     "trades": 14,
+     "winRate": 50,
+     "netR": 4.6,
+     "profitFactor": 3.16
+    },
+    "passed": false
+   },
+   "keltner_breakout": {
+    "trades": 197,
+    "perWeek": 1.51,
+    "winRate": 35,
+    "inProfit": 37,
+    "netR": 3.2,
+    "avgR": 0.02,
+    "profitFactor": 1.03,
+    "maxDrawdownR": 20,
+    "buy": {
+     "trades": 96,
+     "netR": 6.7
+    },
+    "sell": {
+     "trades": 101,
+     "netR": -3.5
+    },
+    "inSample": {
+     "trades": 123,
+     "winRate": 35,
+     "netR": 2.6,
+     "profitFactor": 1.04
+    },
+    "unseen": {
+     "trades": 74,
+     "winRate": 35,
+     "netR": 0.7,
+     "profitFactor": 1.02
+    },
+    "passed": false
+   },
+   "prev_day_breakout": {
+    "trades": 201,
+    "perWeek": 1.54,
+    "winRate": 38,
+    "inProfit": 39,
+    "netR": 13.8,
+    "avgR": 0.07,
+    "profitFactor": 1.11,
+    "maxDrawdownR": 12.6,
+    "buy": {
+     "trades": 104,
+     "netR": 4
+    },
+    "sell": {
+     "trades": 97,
+     "netR": 9.8
+    },
+    "inSample": {
+     "trades": 128,
+     "winRate": 35,
+     "netR": -0.7,
+     "profitFactor": 0.99
+    },
+    "unseen": {
+     "trades": 73,
+     "winRate": 42,
+     "netR": 14.5,
+     "profitFactor": 1.35
+    },
+    "passed": false
+   },
+   "rsi_30_70": {
+    "trades": 384,
+    "perWeek": 2.94,
+    "winRate": 35,
+    "inProfit": 43,
+    "netR": -24.6,
+    "avgR": -0.06,
+    "profitFactor": 0.88,
+    "maxDrawdownR": 34.8,
+    "buy": {
+     "trades": 195,
+     "netR": -3.7
+    },
+    "sell": {
+     "trades": 189,
+     "netR": -20.9
+    },
+    "inSample": {
+     "trades": 251,
+     "winRate": 33,
+     "netR": -25.1,
+     "profitFactor": 0.81
+    },
+    "unseen": {
+     "trades": 133,
+     "winRate": 39,
+     "netR": 0.5,
+     "profitFactor": 1.01
+    },
+    "passed": false
+   },
+   "bollinger_reversal": {
+    "trades": 769,
+    "perWeek": 5.88,
+    "winRate": 36,
+    "inProfit": 41,
+    "netR": -57.9,
+    "avgR": -0.08,
+    "profitFactor": 0.85,
+    "maxDrawdownR": 78.5,
+    "buy": {
+     "trades": 409,
+     "netR": -27.3
+    },
+    "sell": {
+     "trades": 360,
+     "netR": -30.6
+    },
+    "inSample": {
+     "trades": 485,
+     "winRate": 35,
+     "netR": -47.5,
+     "profitFactor": 0.81
+    },
+    "unseen": {
+     "trades": 284,
+     "winRate": 37,
+     "netR": -10.4,
+     "profitFactor": 0.93
+    },
+    "passed": false
+   },
+   "cci_reversal": {
+    "trades": 836,
+    "perWeek": 6.39,
+    "winRate": 35,
+    "inProfit": 43,
+    "netR": -51.4,
+    "avgR": -0.06,
+    "profitFactor": 0.88,
+    "maxDrawdownR": 78.2,
+    "buy": {
+     "trades": 453,
+     "netR": -70.8
+    },
+    "sell": {
+     "trades": 383,
+     "netR": 19.4
+    },
+    "inSample": {
+     "trades": 526,
+     "winRate": 34,
+     "netR": -39.3,
+     "profitFactor": 0.86
+    },
+    "unseen": {
+     "trades": 310,
+     "winRate": 37,
+     "netR": -12.1,
+     "profitFactor": 0.92
+    },
+    "passed": false
+   },
+   "stoch_reversal": {
+    "trades": 843,
+    "perWeek": 6.45,
+    "winRate": 36,
+    "inProfit": 43,
+    "netR": -59.1,
+    "avgR": -0.07,
+    "profitFactor": 0.87,
+    "maxDrawdownR": 81.5,
+    "buy": {
+     "trades": 429,
+     "netR": -51.3
+    },
+    "sell": {
+     "trades": 414,
+     "netR": -7.8
+    },
+    "inSample": {
+     "trades": 527,
+     "winRate": 34,
+     "netR": -57,
+     "profitFactor": 0.8
+    },
+    "unseen": {
+     "trades": 316,
+     "winRate": 40,
+     "netR": -2.1,
+     "profitFactor": 0.99
+    },
+    "passed": false
+   },
+   "engulfing_1h": {
+    "trades": 286,
+    "perWeek": 2.19,
+    "winRate": 31,
+    "inProfit": 36,
+    "netR": -15.5,
+    "avgR": -0.05,
+    "profitFactor": 0.91,
+    "maxDrawdownR": 29.2,
+    "buy": {
+     "trades": 144,
+     "netR": -8.9
+    },
+    "sell": {
+     "trades": 142,
+     "netR": -6.6
+    },
+    "inSample": {
+     "trades": 178,
+     "winRate": 30,
+     "netR": -17.6,
+     "profitFactor": 0.84
+    },
+    "unseen": {
+     "trades": 108,
+     "winRate": 33,
+     "netR": 2,
+     "profitFactor": 1.03
+    },
+    "passed": false
+   },
+   "engulfing_4h": {
+    "trades": 80,
+    "perWeek": 0.61,
+    "winRate": 26,
+    "inProfit": 49,
+    "netR": 3.4,
+    "avgR": 0.04,
+    "profitFactor": 1.13,
+    "maxDrawdownR": 4.7,
+    "buy": {
+     "trades": 35,
+     "netR": -1.2
+    },
+    "sell": {
+     "trades": 45,
+     "netR": 4.6
+    },
+    "inSample": {
+     "trades": 52,
+     "winRate": 26,
+     "netR": -0.1,
+     "profitFactor": 0.99
+    },
+    "unseen": {
+     "trades": 28,
+     "winRate": 25,
+     "netR": 3.5,
+     "profitFactor": 1.53
+    },
+    "passed": false
+   },
+   "morning_evening_star": {
+    "trades": 36,
+    "perWeek": 0.28,
+    "winRate": 13,
+    "inProfit": 58,
+    "netR": 4.7,
+    "avgR": 0.13,
+    "profitFactor": 1.49,
+    "maxDrawdownR": 3.1,
+    "buy": {
+     "trades": 13,
+     "netR": 2.3
+    },
+    "sell": {
+     "trades": 23,
+     "netR": 2.4
+    },
+    "inSample": {
+     "trades": 22,
+     "winRate": 14,
+     "netR": 1.6,
+     "profitFactor": 1.21
+    },
+    "unseen": {
+     "trades": 14,
+     "winRate": 0,
+     "netR": 3.2,
+     "profitFactor": 2.38
+    },
+    "passed": false
+   },
+   "three_soldiers_crows": {
+    "trades": 18,
+    "perWeek": 0.14,
+    "winRate": 33,
+    "inProfit": 39,
+    "netR": 0.3,
+    "avgR": 0.02,
+    "profitFactor": 1.03,
+    "maxDrawdownR": 4.5,
+    "buy": {
+     "trades": 10,
+     "netR": -3.2
+    },
+    "sell": {
+     "trades": 8,
+     "netR": 3.5
+    },
+    "inSample": {
+     "trades": 9,
+     "winRate": 29,
+     "netR": -1.4,
+     "profitFactor": 0.76
+    },
+    "unseen": {
+     "trades": 9,
+     "winRate": 38,
+     "netR": 1.7,
+     "profitFactor": 1.33
+    },
+    "passed": false
+   },
+   "pin_bar_1h": {
+    "trades": 212,
+    "perWeek": 1.62,
+    "winRate": 34,
+    "inProfit": 40,
+    "netR": 8.3,
+    "avgR": 0.04,
+    "profitFactor": 1.07,
+    "maxDrawdownR": 26.6,
+    "buy": {
+     "trades": 109,
+     "netR": -4.4
+    },
+    "sell": {
+     "trades": 103,
+     "netR": 12.7
+    },
+    "inSample": {
+     "trades": 132,
+     "winRate": 36,
+     "netR": 10.2,
+     "profitFactor": 1.13
+    },
+    "unseen": {
+     "trades": 80,
+     "winRate": 29,
+     "netR": -1.9,
+     "profitFactor": 0.96
+    },
+    "passed": false
+   },
+   "fair_value_gap": {
+    "trades": 274,
+    "perWeek": 2.1,
+    "winRate": 36,
+    "inProfit": 39,
+    "netR": 17.2,
+    "avgR": 0.06,
+    "profitFactor": 1.11,
+    "maxDrawdownR": 19.5,
+    "buy": {
+     "trades": 142,
+     "netR": -2.8
+    },
+    "sell": {
+     "trades": 132,
+     "netR": 20
+    },
+    "inSample": {
+     "trades": 181,
+     "winRate": 36,
+     "netR": 7.6,
+     "profitFactor": 1.07
+    },
+    "unseen": {
+     "trades": 93,
+     "winRate": 35,
+     "netR": 9.6,
+     "profitFactor": 1.18
+    },
+    "passed": false
+   },
+   "order_block": {
+    "trades": 196,
+    "perWeek": 1.5,
+    "winRate": 32,
+    "inProfit": 35,
+    "netR": -12.6,
+    "avgR": -0.06,
+    "profitFactor": 0.9,
+    "maxDrawdownR": 25.3,
+    "buy": {
+     "trades": 99,
+     "netR": -10.4
+    },
+    "sell": {
+     "trades": 97,
+     "netR": -2.2
+    },
+    "inSample": {
+     "trades": 125,
+     "winRate": 33,
+     "netR": -7.2,
+     "profitFactor": 0.91
+    },
+    "unseen": {
+     "trades": 71,
+     "winRate": 31,
+     "netR": -5.4,
+     "profitFactor": 0.88
+    },
+    "passed": false
+   },
+   "break_of_structure": {
+    "trades": 326,
+    "perWeek": 2.49,
+    "winRate": 35,
+    "inProfit": 39,
+    "netR": 12.8,
+    "avgR": 0.04,
+    "profitFactor": 1.07,
+    "maxDrawdownR": 27.9,
+    "buy": {
+     "trades": 160,
+     "netR": 4.4
+    },
+    "sell": {
+     "trades": 166,
+     "netR": 8.4
+    },
+    "inSample": {
+     "trades": 208,
+     "winRate": 37,
+     "netR": 12.5,
+     "profitFactor": 1.1
+    },
+    "unseen": {
+     "trades": 118,
+     "winRate": 33,
+     "netR": 0.3,
+     "profitFactor": 1
+    },
+    "passed": false
+   },
+   "liquidity_sweep": {
+    "trades": 523,
+    "perWeek": 4,
+    "winRate": 40,
+    "inProfit": 43,
+    "netR": -14.1,
+    "avgR": -0.03,
+    "profitFactor": 0.95,
+    "maxDrawdownR": 37.5,
+    "buy": {
+     "trades": 257,
+     "netR": -25.8
+    },
+    "sell": {
+     "trades": 266,
+     "netR": 11.7
+    },
+    "inSample": {
+     "trades": 336,
+     "winRate": 38,
+     "netR": -19.9,
+     "profitFactor": 0.9
+    },
+    "unseen": {
+     "trades": 187,
+     "winRate": 43,
+     "netR": 5.8,
+     "profitFactor": 1.06
+    },
+    "passed": false
+   },
+   "supply_demand_zone": {
+    "trades": 7,
+    "perWeek": 0.05,
+    "winRate": 100,
+    "inProfit": 71,
+    "netR": 1.9,
+    "avgR": 0.27,
+    "profitFactor": 3.33,
+    "maxDrawdownR": 0.6,
+    "buy": {
+     "trades": 4,
+     "netR": 2.6
+    },
+    "sell": {
+     "trades": 3,
+     "netR": -0.7
+    },
+    "inSample": {
+     "trades": 6,
+     "winRate": 100,
+     "netR": 1.8,
+     "profitFactor": 3.2
+    },
+    "unseen": {
+     "trades": 1,
+     "winRate": null,
+     "netR": 0.1,
+     "profitFactor": 99
+    },
+    "passed": false
+   }
+  },
+  "GBPUSD": {
+   "tm_gold_4h_breakout": {
+    "trades": 94,
+    "perWeek": 0.72,
+    "winRate": 28,
+    "inProfit": 38,
+    "netR": 1,
+    "avgR": 0.01,
+    "profitFactor": 1.02,
+    "maxDrawdownR": 7.4,
+    "buy": {
+     "trades": 51,
+     "netR": 1.5
+    },
+    "sell": {
+     "trades": 43,
+     "netR": -0.5
+    },
+    "inSample": {
+     "trades": 62,
+     "winRate": 24,
+     "netR": 0.5,
+     "profitFactor": 1.02
+    },
+    "unseen": {
+     "trades": 32,
+     "winRate": 35,
+     "netR": 0.5,
+     "profitFactor": 1.03
+    },
+    "passed": false
+   },
+   "tm_gold_15m_breakout": {
+    "trades": 350,
+    "perWeek": 2.68,
+    "winRate": 34,
+    "inProfit": 36,
+    "netR": -15.9,
+    "avgR": -0.05,
+    "profitFactor": 0.93,
+    "maxDrawdownR": 29.3,
+    "buy": {
+     "trades": 193,
+     "netR": 0.1
+    },
+    "sell": {
+     "trades": 157,
+     "netR": -16
+    },
+    "inSample": {
+     "trades": 229,
+     "winRate": 35,
+     "netR": -2.7,
+     "profitFactor": 0.98
+    },
+    "unseen": {
+     "trades": 121,
+     "winRate": 31,
+     "netR": -13.2,
+     "profitFactor": 0.84
+    },
+    "passed": false
+   },
+   "tm_gold_pin_bar": {
+    "trades": 77,
+    "perWeek": 0.59,
+    "winRate": 10,
+    "inProfit": 35,
+    "netR": -13,
+    "avgR": -0.17,
+    "profitFactor": 0.62,
+    "maxDrawdownR": 15.6,
+    "buy": {
+     "trades": 47,
+     "netR": -11
+    },
+    "sell": {
+     "trades": 30,
+     "netR": -2.1
+    },
+    "inSample": {
+     "trades": 54,
+     "winRate": 13,
+     "netR": -9.5,
+     "profitFactor": 0.62
+    },
+    "unseen": {
+     "trades": 23,
+     "winRate": 0,
+     "netR": -3.6,
+     "profitFactor": 0.6
+    },
+    "passed": false
+   },
+   "tm_rsi2_pullback": {
+    "trades": 194,
+    "perWeek": 1.48,
+    "winRate": 26,
+    "inProfit": 36,
+    "netR": -18.8,
+    "avgR": -0.1,
+    "profitFactor": 0.83,
+    "maxDrawdownR": 30.9,
+    "buy": {
+     "trades": 100,
+     "netR": -19.1
+    },
+    "sell": {
+     "trades": 94,
+     "netR": 0.3
+    },
+    "inSample": {
+     "trades": 122,
+     "winRate": 26,
+     "netR": -9.2,
+     "profitFactor": 0.87
+    },
+    "unseen": {
+     "trades": 72,
+     "winRate": 27,
+     "netR": -9.7,
+     "profitFactor": 0.76
+    },
+    "passed": false
+   },
+   "ema_9_21_cross": {
+    "trades": 147,
+    "perWeek": 1.12,
+    "winRate": 32,
+    "inProfit": 35,
+    "netR": -9.7,
+    "avgR": -0.07,
+    "profitFactor": 0.89,
+    "maxDrawdownR": 30.4,
+    "buy": {
+     "trades": 76,
+     "netR": -7.3
+    },
+    "sell": {
+     "trades": 71,
+     "netR": -2.5
+    },
+    "inSample": {
+     "trades": 90,
+     "winRate": 35,
+     "netR": 0.4,
+     "profitFactor": 1.01
+    },
+    "unseen": {
+     "trades": 57,
+     "winRate": 28,
+     "netR": -10.2,
+     "profitFactor": 0.74
+    },
+    "passed": false
+   },
+   "ema_50_200_cross": {
+    "trades": 23,
+    "perWeek": 0.18,
+    "winRate": 18,
+    "inProfit": 52,
+    "netR": 1.8,
+    "avgR": 0.08,
+    "profitFactor": 1.17,
+    "maxDrawdownR": 5.3,
+    "buy": {
+     "trades": 11,
+     "netR": 4.2
+    },
+    "sell": {
+     "trades": 12,
+     "netR": -2.5
+    },
+    "inSample": {
+     "trades": 12,
+     "winRate": 20,
+     "netR": 1.1,
+     "profitFactor": 1.21
+    },
+    "unseen": {
+     "trades": 11,
+     "winRate": 17,
+     "netR": 0.6,
+     "profitFactor": 1.12
+    },
+    "passed": false
+   },
+   "macd_signal_cross": {
+    "trades": 154,
+    "perWeek": 1.18,
+    "winRate": 33,
+    "inProfit": 37,
+    "netR": -3.7,
+    "avgR": -0.02,
+    "profitFactor": 0.96,
+    "maxDrawdownR": 16.3,
+    "buy": {
+     "trades": 86,
+     "netR": 0.8
+    },
+    "sell": {
+     "trades": 68,
+     "netR": -4.6
+    },
+    "inSample": {
+     "trades": 105,
+     "winRate": 32,
+     "netR": -3.9,
+     "profitFactor": 0.94
+    },
+    "unseen": {
+     "trades": 49,
+     "winRate": 34,
+     "netR": 0.2,
+     "profitFactor": 1.01
+    },
+    "passed": false
+   },
+   "macd_zero_cross": {
+    "trades": 102,
+    "perWeek": 0.78,
+    "winRate": 24,
+    "inProfit": 46,
+    "netR": 9.3,
+    "avgR": 0.09,
+    "profitFactor": 1.22,
+    "maxDrawdownR": 7.5,
+    "buy": {
+     "trades": 56,
+     "netR": 0.8
+    },
+    "sell": {
+     "trades": 46,
+     "netR": 8.5
+    },
+    "inSample": {
+     "trades": 64,
+     "winRate": 30,
+     "netR": 11.6,
+     "profitFactor": 1.55
+    },
+    "unseen": {
+     "trades": 38,
+     "winRate": 18,
+     "netR": -2.3,
+     "profitFactor": 0.89
+    },
+    "passed": false
+   },
+   "adx_di_cross": {
+    "trades": 165,
+    "perWeek": 1.26,
+    "winRate": 30,
+    "inProfit": 38,
+    "netR": -10.5,
+    "avgR": -0.06,
+    "profitFactor": 0.9,
+    "maxDrawdownR": 21.6,
+    "buy": {
+     "trades": 84,
+     "netR": -7.5
+    },
+    "sell": {
+     "trades": 81,
+     "netR": -3
+    },
+    "inSample": {
+     "trades": 102,
+     "winRate": 28,
+     "netR": -19.2,
+     "profitFactor": 0.72
+    },
+    "unseen": {
+     "trades": 63,
+     "winRate": 36,
+     "netR": 8.7,
+     "profitFactor": 1.27
+    },
+    "passed": false
+   },
+   "supertrend_flip": {
+    "trades": 99,
+    "perWeek": 0.76,
+    "winRate": 33,
+    "inProfit": 35,
+    "netR": -3.3,
+    "avgR": -0.03,
+    "profitFactor": 0.95,
+    "maxDrawdownR": 21.2,
+    "buy": {
+     "trades": 54,
+     "netR": -3.9
+    },
+    "sell": {
+     "trades": 45,
+     "netR": 0.7
+    },
+    "inSample": {
+     "trades": 61,
+     "winRate": 35,
+     "netR": 0.6,
+     "profitFactor": 1.02
+    },
+    "unseen": {
+     "trades": 38,
+     "winRate": 30,
+     "netR": -3.9,
+     "profitFactor": 0.84
+    },
+    "passed": false
+   },
+   "psar_flip": {
+    "trades": 306,
+    "perWeek": 2.34,
+    "winRate": 28,
+    "inProfit": 33,
+    "netR": -42.8,
+    "avgR": -0.14,
+    "profitFactor": 0.79,
+    "maxDrawdownR": 58.8,
+    "buy": {
+     "trades": 163,
+     "netR": -20.8
+    },
+    "sell": {
+     "trades": 143,
+     "netR": -21.9
+    },
+    "inSample": {
+     "trades": 198,
+     "winRate": 32,
+     "netR": -11.3,
+     "profitFactor": 0.91
+    },
+    "unseen": {
+     "trades": 108,
+     "winRate": 23,
+     "netR": -31.4,
+     "profitFactor": 0.61
+    },
+    "passed": false
+   },
+   "ichimoku_tk_cross": {
+    "trades": 72,
+    "perWeek": 0.55,
+    "winRate": 25,
+    "inProfit": 47,
+    "netR": 1.2,
+    "avgR": 0.02,
+    "profitFactor": 1.04,
+    "maxDrawdownR": 5.5,
+    "buy": {
+     "trades": 39,
+     "netR": -3.5
+    },
+    "sell": {
+     "trades": 33,
+     "netR": 4.7
+    },
+    "inSample": {
+     "trades": 44,
+     "winRate": 29,
+     "netR": 4.7,
+     "profitFactor": 1.28
+    },
+    "unseen": {
+     "trades": 28,
+     "winRate": 18,
+     "netR": -3.5,
+     "profitFactor": 0.72
+    },
+    "passed": false
+   },
+   "ema20_pullback": {
+    "trades": 291,
+    "perWeek": 2.23,
+    "winRate": 29,
+    "inProfit": 34,
+    "netR": -36.9,
+    "avgR": -0.13,
+    "profitFactor": 0.81,
+    "maxDrawdownR": 42.8,
+    "buy": {
+     "trades": 153,
+     "netR": -7.1
+    },
+    "sell": {
+     "trades": 138,
+     "netR": -29.9
+    },
+    "inSample": {
+     "trades": 187,
+     "winRate": 31,
+     "netR": -12.9,
+     "profitFactor": 0.89
+    },
+    "unseen": {
+     "trades": 104,
+     "winRate": 25,
+     "netR": -24,
+     "profitFactor": 0.68
+    },
+    "passed": false
+   },
+   "stoch_trend_pullback": {
+    "trades": 230,
+    "perWeek": 1.76,
+    "winRate": 28,
+    "inProfit": 32,
+    "netR": -34.2,
+    "avgR": -0.15,
+    "profitFactor": 0.77,
+    "maxDrawdownR": 42.1,
+    "buy": {
+     "trades": 121,
+     "netR": -9.3
+    },
+    "sell": {
+     "trades": 109,
+     "netR": -24.9
+    },
+    "inSample": {
+     "trades": 150,
+     "winRate": 27,
+     "netR": -22.8,
+     "profitFactor": 0.77
+    },
+    "unseen": {
+     "trades": 80,
+     "winRate": 29,
+     "netR": -11.4,
+     "profitFactor": 0.78
+    },
+    "passed": false
+   },
+   "donchian_20": {
+    "trades": 254,
+    "perWeek": 1.94,
+    "winRate": 36,
+    "inProfit": 39,
+    "netR": 10,
+    "avgR": 0.04,
+    "profitFactor": 1.07,
+    "maxDrawdownR": 26.5,
+    "buy": {
+     "trades": 142,
+     "netR": 6.7
+    },
+    "sell": {
+     "trades": 112,
+     "netR": 3.2
+    },
+    "inSample": {
+     "trades": 160,
+     "winRate": 38,
+     "netR": 16,
+     "profitFactor": 1.17
+    },
+    "unseen": {
+     "trades": 94,
+     "winRate": 32,
+     "netR": -6,
+     "profitFactor": 0.9
+    },
+    "passed": false
+   },
+   "london_breakout": {
+    "trades": 519,
+    "perWeek": 3.97,
+    "winRate": 34,
+    "inProfit": 35,
+    "netR": -53.1,
+    "avgR": -0.1,
+    "profitFactor": 0.86,
+    "maxDrawdownR": 75,
+    "buy": {
+     "trades": 264,
+     "netR": -17.4
+    },
+    "sell": {
+     "trades": 255,
+     "netR": -35.7
+    },
+    "inSample": {
+     "trades": 330,
+     "winRate": 32,
+     "netR": -57.6,
+     "profitFactor": 0.77
+    },
+    "unseen": {
+     "trades": 189,
+     "winRate": 39,
+     "netR": 4.5,
+     "profitFactor": 1.03
+    },
+    "passed": false
+   },
+   "ny_opening_range": {
+    "trades": 523,
+    "perWeek": 4,
+    "winRate": 33,
+    "inProfit": 39,
+    "netR": -18.8,
+    "avgR": -0.04,
+    "profitFactor": 0.94,
+    "maxDrawdownR": 52.4,
+    "buy": {
+     "trades": 257,
+     "netR": -23.6
+    },
+    "sell": {
+     "trades": 266,
+     "netR": 4.8
+    },
+    "inSample": {
+     "trades": 334,
+     "winRate": 36,
+     "netR": 19.5,
+     "profitFactor": 1.1
+    },
+    "unseen": {
+     "trades": 189,
+     "winRate": 26,
+     "netR": -38.2,
+     "profitFactor": 0.71
+    },
+    "passed": false
+   },
+   "bollinger_squeeze": {
+    "trades": 245,
+    "perWeek": 1.87,
+    "winRate": 34,
+    "inProfit": 36,
+    "netR": -5.5,
+    "avgR": -0.02,
+    "profitFactor": 0.96,
+    "maxDrawdownR": 23.6,
+    "buy": {
+     "trades": 123,
+     "netR": -12.2
+    },
+    "sell": {
+     "trades": 122,
+     "netR": 6.7
+    },
+    "inSample": {
+     "trades": 157,
+     "winRate": 33,
+     "netR": -9.2,
+     "profitFactor": 0.91
+    },
+    "unseen": {
+     "trades": 88,
+     "winRate": 36,
+     "netR": 3.6,
+     "profitFactor": 1.07
+    },
+    "passed": false
+   },
+   "inside_bar_breakout": {
+    "trades": 57,
+    "perWeek": 0.44,
+    "winRate": 10,
+    "inProfit": 42,
+    "netR": -4.9,
+    "avgR": -0.09,
+    "profitFactor": 0.79,
+    "maxDrawdownR": 8.6,
+    "buy": {
+     "trades": 30,
+     "netR": -4.5
+    },
+    "sell": {
+     "trades": 27,
+     "netR": -0.4
+    },
+    "inSample": {
+     "trades": 35,
+     "winRate": 15,
+     "netR": -0.3,
+     "profitFactor": 0.98
+    },
+    "unseen": {
+     "trades": 22,
+     "winRate": 0,
+     "netR": -4.6,
+     "profitFactor": 0.54
+    },
+    "passed": false
+   },
+   "keltner_breakout": {
+    "trades": 181,
+    "perWeek": 1.38,
+    "winRate": 36,
+    "inProfit": 40,
+    "netR": 12.4,
+    "avgR": 0.07,
+    "profitFactor": 1.12,
+    "maxDrawdownR": 14.9,
+    "buy": {
+     "trades": 96,
+     "netR": 9.1
+    },
+    "sell": {
+     "trades": 85,
+     "netR": 3.3
+    },
+    "inSample": {
+     "trades": 116,
+     "winRate": 39,
+     "netR": 21.9,
+     "profitFactor": 1.35
+    },
+    "unseen": {
+     "trades": 65,
+     "winRate": 29,
+     "netR": -9.6,
+     "profitFactor": 0.76
+    },
+    "passed": false
+   },
+   "prev_day_breakout": {
+    "trades": 210,
+    "perWeek": 1.61,
+    "winRate": 35,
+    "inProfit": 39,
+    "netR": 4.2,
+    "avgR": 0.02,
+    "profitFactor": 1.03,
+    "maxDrawdownR": 29.1,
+    "buy": {
+     "trades": 117,
+     "netR": 7.9
+    },
+    "sell": {
+     "trades": 93,
+     "netR": -3.8
+    },
+    "inSample": {
+     "trades": 134,
+     "winRate": 39,
+     "netR": 17.2,
+     "profitFactor": 1.22
+    },
+    "unseen": {
+     "trades": 76,
+     "winRate": 29,
+     "netR": -13,
+     "profitFactor": 0.74
+    },
+    "passed": false
+   },
+   "rsi_30_70": {
+    "trades": 379,
+    "perWeek": 2.9,
+    "winRate": 34,
+    "inProfit": 42,
+    "netR": -36.9,
+    "avgR": -0.1,
+    "profitFactor": 0.82,
+    "maxDrawdownR": 42.5,
+    "buy": {
+     "trades": 195,
+     "netR": -32.9
+    },
+    "sell": {
+     "trades": 184,
+     "netR": -4
+    },
+    "inSample": {
+     "trades": 245,
+     "winRate": 33,
+     "netR": -28.1,
+     "profitFactor": 0.79
+    },
+    "unseen": {
+     "trades": 134,
+     "winRate": 36,
+     "netR": -8.8,
+     "profitFactor": 0.87
+    },
+    "passed": false
+   },
+   "bollinger_reversal": {
+    "trades": 765,
+    "perWeek": 5.85,
+    "winRate": 37,
+    "inProfit": 43,
+    "netR": -43.4,
+    "avgR": -0.06,
+    "profitFactor": 0.89,
+    "maxDrawdownR": 62.3,
+    "buy": {
+     "trades": 378,
+     "netR": -26.6
+    },
+    "sell": {
+     "trades": 387,
+     "netR": -16.9
+    },
+    "inSample": {
+     "trades": 482,
+     "winRate": 37,
+     "netR": -31.4,
+     "profitFactor": 0.87
+    },
+    "unseen": {
+     "trades": 283,
+     "winRate": 37,
+     "netR": -12.1,
+     "profitFactor": 0.92
+    },
+    "passed": false
+   },
+   "cci_reversal": {
+    "trades": 827,
+    "perWeek": 6.32,
+    "winRate": 38,
+    "inProfit": 44,
+    "netR": -22.6,
+    "avgR": -0.03,
+    "profitFactor": 0.95,
+    "maxDrawdownR": 43.9,
+    "buy": {
+     "trades": 407,
+     "netR": -19.3
+    },
+    "sell": {
+     "trades": 420,
+     "netR": -3.3
+    },
+    "inSample": {
+     "trades": 524,
+     "winRate": 39,
+     "netR": -8.8,
+     "profitFactor": 0.97
+    },
+    "unseen": {
+     "trades": 303,
+     "winRate": 37,
+     "netR": -13.8,
+     "profitFactor": 0.91
+    },
+    "passed": false
+   },
+   "stoch_reversal": {
+    "trades": 856,
+    "perWeek": 6.55,
+    "winRate": 36,
+    "inProfit": 44,
+    "netR": -52.8,
+    "avgR": -0.06,
+    "profitFactor": 0.88,
+    "maxDrawdownR": 66,
+    "buy": {
+     "trades": 430,
+     "netR": -26.7
+    },
+    "sell": {
+     "trades": 426,
+     "netR": -26.2
+    },
+    "inSample": {
+     "trades": 548,
+     "winRate": 37,
+     "netR": -32.2,
+     "profitFactor": 0.89
+    },
+    "unseen": {
+     "trades": 308,
+     "winRate": 34,
+     "netR": -20.7,
+     "profitFactor": 0.87
+    },
+    "passed": false
+   },
+   "engulfing_1h": {
+    "trades": 299,
+    "perWeek": 2.29,
+    "winRate": 28,
+    "inProfit": 31,
+    "netR": -49.6,
+    "avgR": -0.17,
+    "profitFactor": 0.75,
+    "maxDrawdownR": 54.2,
+    "buy": {
+     "trades": 154,
+     "netR": -30.4
+    },
+    "sell": {
+     "trades": 145,
+     "netR": -19.2
+    },
+    "inSample": {
+     "trades": 191,
+     "winRate": 27,
+     "netR": -35.5,
+     "profitFactor": 0.72
+    },
+    "unseen": {
+     "trades": 108,
+     "winRate": 30,
+     "netR": -14,
+     "profitFactor": 0.8
+    },
+    "passed": false
+   },
+   "engulfing_4h": {
+    "trades": 74,
+    "perWeek": 0.57,
+    "winRate": 14,
+    "inProfit": 50,
+    "netR": 3.7,
+    "avgR": 0.05,
+    "profitFactor": 1.15,
+    "maxDrawdownR": 6.8,
+    "buy": {
+     "trades": 38,
+     "netR": 0.5
+    },
+    "sell": {
+     "trades": 36,
+     "netR": 3.2
+    },
+    "inSample": {
+     "trades": 51,
+     "winRate": 14,
+     "netR": 1.9,
+     "profitFactor": 1.12
+    },
+    "unseen": {
+     "trades": 23,
+     "winRate": 14,
+     "netR": 1.8,
+     "profitFactor": 1.24
+    },
+    "passed": false
+   },
+   "morning_evening_star": {
+    "trades": 31,
+    "perWeek": 0.24,
+    "winRate": 20,
+    "inProfit": 35,
+    "netR": -1.8,
+    "avgR": -0.06,
+    "profitFactor": 0.83,
+    "maxDrawdownR": 5,
+    "buy": {
+     "trades": 16,
+     "netR": -2
+    },
+    "sell": {
+     "trades": 15,
+     "netR": 0.2
+    },
+    "inSample": {
+     "trades": 17,
+     "winRate": 33,
+     "netR": -1.3,
+     "profitFactor": 0.76
+    },
+    "unseen": {
+     "trades": 14,
+     "winRate": 0,
+     "netR": -0.5,
+     "profitFactor": 0.91
+    },
+    "passed": false
+   },
+   "three_soldiers_crows": {
+    "trades": 27,
+    "perWeek": 0.21,
+    "winRate": 45,
+    "inProfit": 52,
+    "netR": 10.3,
+    "avgR": 0.38,
+    "profitFactor": 1.81,
+    "maxDrawdownR": 4.1,
+    "buy": {
+     "trades": 17,
+     "netR": 3.8
+    },
+    "sell": {
+     "trades": 10,
+     "netR": 6.6
+    },
+    "inSample": {
+     "trades": 20,
+     "winRate": 59,
+     "netR": 13.4,
+     "profitFactor": 2.78
+    },
+    "unseen": {
+     "trades": 7,
+     "winRate": 0,
+     "netR": -3.1,
+     "profitFactor": 0.42
+    },
+    "passed": false
+   },
+   "pin_bar_1h": {
+    "trades": 205,
+    "perWeek": 1.57,
+    "winRate": 27,
+    "inProfit": 34,
+    "netR": -29.6,
+    "avgR": -0.14,
+    "profitFactor": 0.78,
+    "maxDrawdownR": 41.2,
+    "buy": {
+     "trades": 116,
+     "netR": -13
+    },
+    "sell": {
+     "trades": 89,
+     "netR": -16.5
+    },
+    "inSample": {
+     "trades": 134,
+     "winRate": 32,
+     "netR": -6.7,
+     "profitFactor": 0.92
+    },
+    "unseen": {
+     "trades": 71,
+     "winRate": 19,
+     "netR": -22.9,
+     "profitFactor": 0.55
+    },
+    "passed": false
+   },
+   "fair_value_gap": {
+    "trades": 254,
+    "perWeek": 1.94,
+    "winRate": 33,
+    "inProfit": 39,
+    "netR": -0.5,
+    "avgR": 0,
+    "profitFactor": 1,
+    "maxDrawdownR": 26.6,
+    "buy": {
+     "trades": 139,
+     "netR": 4.5
+    },
+    "sell": {
+     "trades": 115,
+     "netR": -5
+    },
+    "inSample": {
+     "trades": 163,
+     "winRate": 38,
+     "netR": 16.7,
+     "profitFactor": 1.19
+    },
+    "unseen": {
+     "trades": 91,
+     "winRate": 25,
+     "netR": -17.3,
+     "profitFactor": 0.71
+    },
+    "passed": false
+   },
+   "order_block": {
+    "trades": 184,
+    "perWeek": 1.41,
+    "winRate": 31,
+    "inProfit": 35,
+    "netR": -14.4,
+    "avgR": -0.08,
+    "profitFactor": 0.87,
+    "maxDrawdownR": 25.8,
+    "buy": {
+     "trades": 105,
+     "netR": -22.8
+    },
+    "sell": {
+     "trades": 79,
+     "netR": 8.4
+    },
+    "inSample": {
+     "trades": 122,
+     "winRate": 28,
+     "netR": -16.8,
+     "profitFactor": 0.78
+    },
+    "unseen": {
+     "trades": 62,
+     "winRate": 37,
+     "netR": 2.4,
+     "profitFactor": 1.07
+    },
+    "passed": false
+   },
+   "break_of_structure": {
+    "trades": 317,
+    "perWeek": 2.42,
+    "winRate": 35,
+    "inProfit": 37,
+    "netR": 2.5,
+    "avgR": 0.01,
+    "profitFactor": 1.01,
+    "maxDrawdownR": 36.2,
+    "buy": {
+     "trades": 172,
+     "netR": -3.4
+    },
+    "sell": {
+     "trades": 145,
+     "netR": 5.9
+    },
+    "inSample": {
+     "trades": 201,
+     "winRate": 38,
+     "netR": 19.5,
+     "profitFactor": 1.17
+    },
+    "unseen": {
+     "trades": 116,
+     "winRate": 30,
+     "netR": -17,
+     "profitFactor": 0.78
+    },
+    "passed": false
+   },
+   "liquidity_sweep": {
+    "trades": 526,
+    "perWeek": 4.02,
+    "winRate": 38,
+    "inProfit": 42,
+    "netR": -31.7,
+    "avgR": -0.06,
+    "profitFactor": 0.9,
+    "maxDrawdownR": 42.5,
+    "buy": {
+     "trades": 255,
+     "netR": -29.8
+    },
+    "sell": {
+     "trades": 271,
+     "netR": -1.9
+    },
+    "inSample": {
+     "trades": 329,
+     "winRate": 40,
+     "netR": -6.5,
+     "profitFactor": 0.97
+    },
+    "unseen": {
+     "trades": 197,
+     "winRate": 36,
+     "netR": -25.2,
+     "profitFactor": 0.79
+    },
+    "passed": false
+   },
+   "supply_demand_zone": {
+    "trades": 12,
+    "perWeek": 0.09,
+    "winRate": 0,
+    "inProfit": 42,
+    "netR": -4.4,
+    "avgR": -0.36,
+    "profitFactor": 0.29,
+    "maxDrawdownR": 5.5,
+    "buy": {
+     "trades": 3,
+     "netR": -2
+    },
+    "sell": {
+     "trades": 9,
+     "netR": -2.3
+    },
+    "inSample": {
+     "trades": 7,
+     "winRate": 0,
+     "netR": -2.4,
+     "profitFactor": 0.32
+    },
+    "unseen": {
+     "trades": 5,
+     "winRate": 0,
+     "netR": -2,
+     "profitFactor": 0.25
+    },
+    "passed": false
+   }
+  },
+  "USDJPY": {
+   "tm_gold_4h_breakout": {
+    "trades": 91,
+    "perWeek": 0.7,
+    "winRate": 31,
+    "inProfit": 43,
+    "netR": 1.6,
+    "avgR": 0.02,
+    "profitFactor": 1.04,
+    "maxDrawdownR": 10.1,
+    "buy": {
+     "trades": 65,
+     "netR": 3.3
+    },
+    "sell": {
+     "trades": 26,
+     "netR": -1.6
+    },
+    "inSample": {
+     "trades": 62,
+     "winRate": 33,
+     "netR": 1,
+     "profitFactor": 1.03
+    },
+    "unseen": {
+     "trades": 29,
+     "winRate": 29,
+     "netR": 0.6,
+     "profitFactor": 1.04
+    },
+    "passed": false
+   },
+   "tm_gold_15m_breakout": {
+    "trades": 397,
+    "perWeek": 3.04,
+    "winRate": 33,
+    "inProfit": 35,
+    "netR": -22.7,
+    "avgR": -0.06,
+    "profitFactor": 0.92,
+    "maxDrawdownR": 42,
+    "buy": {
+     "trades": 271,
+     "netR": -18.7
+    },
+    "sell": {
+     "trades": 126,
+     "netR": -4
+    },
+    "inSample": {
+     "trades": 251,
+     "winRate": 35,
+     "netR": -1.4,
+     "profitFactor": 0.99
+    },
+    "unseen": {
+     "trades": 146,
+     "winRate": 31,
+     "netR": -21.3,
+     "profitFactor": 0.8
+    },
+    "passed": false
+   },
+   "tm_gold_pin_bar": {
+    "trades": 102,
+    "perWeek": 0.78,
+    "winRate": 21,
+    "inProfit": 54,
+    "netR": 3.2,
+    "avgR": 0.03,
+    "profitFactor": 1.1,
+    "maxDrawdownR": 8.3,
+    "buy": {
+     "trades": 78,
+     "netR": 0
+    },
+    "sell": {
+     "trades": 24,
+     "netR": 3.2
+    },
+    "inSample": {
+     "trades": 61,
+     "winRate": 25,
+     "netR": 3.7,
+     "profitFactor": 1.19
+    },
+    "unseen": {
+     "trades": 41,
+     "winRate": 15,
+     "netR": -0.5,
+     "profitFactor": 0.96
+    },
+    "passed": false
+   },
+   "tm_rsi2_pullback": {
+    "trades": 175,
+    "perWeek": 1.34,
+    "winRate": 17,
+    "inProfit": 37,
+    "netR": -30.9,
+    "avgR": -0.18,
+    "profitFactor": 0.69,
+    "maxDrawdownR": 36.1,
+    "buy": {
+     "trades": 103,
+     "netR": -25.9
+    },
+    "sell": {
+     "trades": 72,
+     "netR": -5
+    },
+    "inSample": {
+     "trades": 112,
+     "winRate": 18,
+     "netR": -16.7,
+     "profitFactor": 0.74
+    },
+    "unseen": {
+     "trades": 63,
+     "winRate": 16,
+     "netR": -14.2,
+     "profitFactor": 0.6
+    },
+    "passed": false
+   },
+   "ema_9_21_cross": {
+    "trades": 153,
+    "perWeek": 1.17,
+    "winRate": 30,
+    "inProfit": 39,
+    "netR": -4.8,
+    "avgR": -0.03,
+    "profitFactor": 0.95,
+    "maxDrawdownR": 22.1,
+    "buy": {
+     "trades": 97,
+     "netR": 1.1
+    },
+    "sell": {
+     "trades": 56,
+     "netR": -5.9
+    },
+    "inSample": {
+     "trades": 92,
+     "winRate": 36,
+     "netR": 9.1,
+     "profitFactor": 1.18
+    },
+    "unseen": {
+     "trades": 61,
+     "winRate": 20,
+     "netR": -13.8,
+     "profitFactor": 0.64
+    },
+    "passed": false
+   },
+   "ema_50_200_cross": {
+    "trades": 19,
+    "perWeek": 0.15,
+    "winRate": 25,
+    "inProfit": 53,
+    "netR": 2.9,
+    "avgR": 0.15,
+    "profitFactor": 1.41,
+    "maxDrawdownR": 2.6,
+    "buy": {
+     "trades": 9,
+     "netR": 4.2
+    },
+    "sell": {
+     "trades": 10,
+     "netR": -1.3
+    },
+    "inSample": {
+     "trades": 12,
+     "winRate": 40,
+     "netR": 5,
+     "profitFactor": 2.46
+    },
+    "unseen": {
+     "trades": 7,
+     "winRate": 0,
+     "netR": -2.1,
+     "profitFactor": 0.41
+    },
+    "passed": false
+   },
+   "macd_signal_cross": {
+    "trades": 154,
+    "perWeek": 1.18,
+    "winRate": 30,
+    "inProfit": 36,
+    "netR": -11.7,
+    "avgR": -0.08,
+    "profitFactor": 0.88,
+    "maxDrawdownR": 24.4,
+    "buy": {
+     "trades": 110,
+     "netR": -11.4
+    },
+    "sell": {
+     "trades": 44,
+     "netR": -0.3
+    },
+    "inSample": {
+     "trades": 98,
+     "winRate": 30,
+     "netR": -7.6,
+     "profitFactor": 0.88
+    },
+    "unseen": {
+     "trades": 56,
+     "winRate": 30,
+     "netR": -4.1,
+     "profitFactor": 0.89
+    },
+    "passed": false
+   },
+   "macd_zero_cross": {
+    "trades": 106,
+    "perWeek": 0.81,
+    "winRate": 22,
+    "inProfit": 46,
+    "netR": -1.5,
+    "avgR": -0.01,
+    "profitFactor": 0.97,
+    "maxDrawdownR": 11.6,
+    "buy": {
+     "trades": 54,
+     "netR": 6.5
+    },
+    "sell": {
+     "trades": 52,
+     "netR": -8.1
+    },
+    "inSample": {
+     "trades": 68,
+     "winRate": 19,
+     "netR": -1.2,
+     "profitFactor": 0.96
+    },
+    "unseen": {
+     "trades": 38,
+     "winRate": 26,
+     "netR": -0.3,
+     "profitFactor": 0.98
+    },
+    "passed": false
+   },
+   "adx_di_cross": {
+    "trades": 161,
+    "perWeek": 1.23,
+    "winRate": 33,
+    "inProfit": 42,
+    "netR": 8.7,
+    "avgR": 0.05,
+    "profitFactor": 1.1,
+    "maxDrawdownR": 13.4,
+    "buy": {
+     "trades": 85,
+     "netR": -7.3
+    },
+    "sell": {
+     "trades": 76,
+     "netR": 16
+    },
+    "inSample": {
+     "trades": 112,
+     "winRate": 34,
+     "netR": 6.7,
+     "profitFactor": 1.11
+    },
+    "unseen": {
+     "trades": 49,
+     "winRate": 31,
+     "netR": 2,
+     "profitFactor": 1.08
+    },
+    "passed": false
+   },
+   "supertrend_flip": {
+    "trades": 101,
+    "perWeek": 0.77,
+    "winRate": 33,
+    "inProfit": 39,
+    "netR": 2,
+    "avgR": 0.02,
+    "profitFactor": 1.03,
+    "maxDrawdownR": 10,
+    "buy": {
+     "trades": 69,
+     "netR": 9.7
+    },
+    "sell": {
+     "trades": 32,
+     "netR": -7.7
+    },
+    "inSample": {
+     "trades": 60,
+     "winRate": 38,
+     "netR": 9.4,
+     "profitFactor": 1.29
+    },
+    "unseen": {
+     "trades": 41,
+     "winRate": 26,
+     "netR": -7.4,
+     "profitFactor": 0.72
+    },
+    "passed": false
+   },
+   "psar_flip": {
+    "trades": 302,
+    "perWeek": 2.31,
+    "winRate": 33,
+    "inProfit": 37,
+    "netR": -1.2,
+    "avgR": 0,
+    "profitFactor": 0.99,
+    "maxDrawdownR": 24,
+    "buy": {
+     "trades": 190,
+     "netR": -2.8
+    },
+    "sell": {
+     "trades": 112,
+     "netR": 1.7
+    },
+    "inSample": {
+     "trades": 188,
+     "winRate": 33,
+     "netR": 3.2,
+     "profitFactor": 1.03
+    },
+    "unseen": {
+     "trades": 114,
+     "winRate": 31,
+     "netR": -4.4,
+     "profitFactor": 0.94
+    },
+    "passed": false
+   },
+   "ichimoku_tk_cross": {
+    "trades": 61,
+    "perWeek": 0.47,
+    "winRate": 33,
+    "inProfit": 44,
+    "netR": 7.7,
+    "avgR": 0.13,
+    "profitFactor": 1.31,
+    "maxDrawdownR": 8.1,
+    "buy": {
+     "trades": 33,
+     "netR": 10.6
+    },
+    "sell": {
+     "trades": 28,
+     "netR": -3
+    },
+    "inSample": {
+     "trades": 40,
+     "winRate": 35,
+     "netR": 4.8,
+     "profitFactor": 1.31
+    },
+    "unseen": {
+     "trades": 21,
+     "winRate": 30,
+     "netR": 2.8,
+     "profitFactor": 1.32
+    },
+    "passed": true
+   },
+   "ema20_pullback": {
+    "trades": 290,
+    "perWeek": 2.22,
+    "winRate": 26,
+    "inProfit": 36,
+    "netR": -36.2,
+    "avgR": -0.12,
+    "profitFactor": 0.8,
+    "maxDrawdownR": 55.5,
+    "buy": {
+     "trades": 192,
+     "netR": -1.8
+    },
+    "sell": {
+     "trades": 98,
+     "netR": -34.4
+    },
+    "inSample": {
+     "trades": 174,
+     "winRate": 25,
+     "netR": -31.5,
+     "profitFactor": 0.72
+    },
+    "unseen": {
+     "trades": 116,
+     "winRate": 27,
+     "netR": -4.8,
+     "profitFactor": 0.93
+    },
+    "passed": false
+   },
+   "stoch_trend_pullback": {
+    "trades": 200,
+    "perWeek": 1.53,
+    "winRate": 23,
+    "inProfit": 32,
+    "netR": -44.4,
+    "avgR": -0.22,
+    "profitFactor": 0.66,
+    "maxDrawdownR": 48.9,
+    "buy": {
+     "trades": 102,
+     "netR": -30.9
+    },
+    "sell": {
+     "trades": 98,
+     "netR": -13.5
+    },
+    "inSample": {
+     "trades": 131,
+     "winRate": 25,
+     "netR": -25.2,
+     "profitFactor": 0.7
+    },
+    "unseen": {
+     "trades": 69,
+     "winRate": 20,
+     "netR": -19.3,
+     "profitFactor": 0.59
+    },
+    "passed": false
+   },
+   "donchian_20": {
+    "trades": 267,
+    "perWeek": 2.04,
+    "winRate": 33,
+    "inProfit": 38,
+    "netR": 3.2,
+    "avgR": 0.01,
+    "profitFactor": 1.02,
+    "maxDrawdownR": 19.8,
+    "buy": {
+     "trades": 181,
+     "netR": 5
+    },
+    "sell": {
+     "trades": 86,
+     "netR": -1.8
+    },
+    "inSample": {
+     "trades": 166,
+     "winRate": 37,
+     "netR": 20.4,
+     "profitFactor": 1.22
+    },
+    "unseen": {
+     "trades": 101,
+     "winRate": 27,
+     "netR": -17.2,
+     "profitFactor": 0.73
+    },
+    "passed": false
+   },
+   "london_breakout": {
+    "trades": 372,
+    "perWeek": 2.84,
+    "winRate": 38,
+    "inProfit": 40,
+    "netR": 34.5,
+    "avgR": 0.09,
+    "profitFactor": 1.15,
+    "maxDrawdownR": 16.9,
+    "buy": {
+     "trades": 211,
+     "netR": 26.7
+    },
+    "sell": {
+     "trades": 161,
+     "netR": 7.8
+    },
+    "inSample": {
+     "trades": 225,
+     "winRate": 41,
+     "netR": 37.9,
+     "profitFactor": 1.28
+    },
+    "unseen": {
+     "trades": 147,
+     "winRate": 35,
+     "netR": -3.4,
+     "profitFactor": 0.97
+    },
+    "passed": false
+   },
+   "ny_opening_range": {
+    "trades": 533,
+    "perWeek": 4.08,
+    "winRate": 29,
+    "inProfit": 33,
+    "netR": -78,
+    "avgR": -0.15,
+    "profitFactor": 0.78,
+    "maxDrawdownR": 88.4,
+    "buy": {
+     "trades": 304,
+     "netR": -41.1
+    },
+    "sell": {
+     "trades": 229,
+     "netR": -36.9
+    },
+    "inSample": {
+     "trades": 330,
+     "winRate": 31,
+     "netR": -21.6,
+     "profitFactor": 0.9
+    },
+    "unseen": {
+     "trades": 203,
+     "winRate": 25,
+     "netR": -56.4,
+     "profitFactor": 0.62
+    },
+    "passed": false
+   },
+   "bollinger_squeeze": {
+    "trades": 225,
+    "perWeek": 1.72,
+    "winRate": 30,
+    "inProfit": 33,
+    "netR": -22.9,
+    "avgR": -0.1,
+    "profitFactor": 0.84,
+    "maxDrawdownR": 22.9,
+    "buy": {
+     "trades": 140,
+     "netR": -22
+    },
+    "sell": {
+     "trades": 85,
+     "netR": -0.9
+    },
+    "inSample": {
+     "trades": 141,
+     "winRate": 33,
+     "netR": -2.7,
+     "profitFactor": 0.97
+    },
+    "unseen": {
+     "trades": 84,
+     "winRate": 25,
+     "netR": -20.2,
+     "profitFactor": 0.65
+    },
+    "passed": false
+   },
+   "inside_bar_breakout": {
+    "trades": 70,
+    "perWeek": 0.54,
+    "winRate": 22,
+    "inProfit": 47,
+    "netR": 2.2,
+    "avgR": 0.03,
+    "profitFactor": 1.09,
+    "maxDrawdownR": 8.4,
+    "buy": {
+     "trades": 45,
+     "netR": 2.2
+    },
+    "sell": {
+     "trades": 25,
+     "netR": 0.1
+    },
+    "inSample": {
+     "trades": 43,
+     "winRate": 28,
+     "netR": 0.6,
+     "profitFactor": 1.04
+    },
+    "unseen": {
+     "trades": 27,
+     "winRate": 0,
+     "netR": 1.6,
+     "profitFactor": 1.21
+    },
+    "passed": false
+   },
+   "keltner_breakout": {
+    "trades": 176,
+    "perWeek": 1.35,
+    "winRate": 32,
+    "inProfit": 39,
+    "netR": -1.2,
+    "avgR": -0.01,
+    "profitFactor": 0.99,
+    "maxDrawdownR": 16.2,
+    "buy": {
+     "trades": 110,
+     "netR": 1.2
+    },
+    "sell": {
+     "trades": 66,
+     "netR": -2.4
+    },
+    "inSample": {
+     "trades": 117,
+     "winRate": 30,
+     "netR": -0.8,
+     "profitFactor": 0.99
+    },
+    "unseen": {
+     "trades": 59,
+     "winRate": 34,
+     "netR": -0.5,
+     "profitFactor": 0.99
+    },
+    "passed": false
+   },
+   "prev_day_breakout": {
+    "trades": 201,
+    "perWeek": 1.54,
+    "winRate": 32,
+    "inProfit": 40,
+    "netR": -0.1,
+    "avgR": 0,
+    "profitFactor": 1,
+    "maxDrawdownR": 14.2,
+    "buy": {
+     "trades": 131,
+     "netR": 6.4
+    },
+    "sell": {
+     "trades": 70,
+     "netR": -6.4
+    },
+    "inSample": {
+     "trades": 130,
+     "winRate": 35,
+     "netR": 10.2,
+     "profitFactor": 1.14
+    },
+    "unseen": {
+     "trades": 71,
+     "winRate": 27,
+     "netR": -10.3,
+     "profitFactor": 0.79
+    },
+    "passed": false
+   },
+   "rsi_30_70": {
+    "trades": 368,
+    "perWeek": 2.81,
+    "winRate": 37,
+    "inProfit": 44,
+    "netR": -8.4,
+    "avgR": -0.02,
+    "profitFactor": 0.96,
+    "maxDrawdownR": 36.1,
+    "buy": {
+     "trades": 186,
+     "netR": -14.1
+    },
+    "sell": {
+     "trades": 182,
+     "netR": 5.7
+    },
+    "inSample": {
+     "trades": 248,
+     "winRate": 38,
+     "netR": 1,
+     "profitFactor": 1.01
+    },
+    "unseen": {
+     "trades": 120,
+     "winRate": 34,
+     "netR": -9.4,
+     "profitFactor": 0.85
+    },
+    "passed": false
+   },
+   "bollinger_reversal": {
+    "trades": 724,
+    "perWeek": 5.54,
+    "winRate": 36,
+    "inProfit": 44,
+    "netR": -36.4,
+    "avgR": -0.05,
+    "profitFactor": 0.9,
+    "maxDrawdownR": 54.4,
+    "buy": {
+     "trades": 351,
+     "netR": -24.7
+    },
+    "sell": {
+     "trades": 373,
+     "netR": -11.6
+    },
+    "inSample": {
+     "trades": 472,
+     "winRate": 36,
+     "netR": -20,
+     "profitFactor": 0.92
+    },
+    "unseen": {
+     "trades": 252,
+     "winRate": 35,
+     "netR": -16.4,
+     "profitFactor": 0.88
+    },
+    "passed": false
+   },
+   "cci_reversal": {
+    "trades": 850,
+    "perWeek": 6.5,
+    "winRate": 37,
+    "inProfit": 44,
+    "netR": -32.5,
+    "avgR": -0.04,
+    "profitFactor": 0.93,
+    "maxDrawdownR": 58.5,
+    "buy": {
+     "trades": 407,
+     "netR": -16.8
+    },
+    "sell": {
+     "trades": 443,
+     "netR": -15.7
+    },
+    "inSample": {
+     "trades": 544,
+     "winRate": 38,
+     "netR": -11.8,
+     "profitFactor": 0.96
+    },
+    "unseen": {
+     "trades": 306,
+     "winRate": 36,
+     "netR": -20.7,
+     "profitFactor": 0.87
+    },
+    "passed": false
+   },
+   "stoch_reversal": {
+    "trades": 896,
+    "perWeek": 6.85,
+    "winRate": 36,
+    "inProfit": 42,
+    "netR": -53.6,
+    "avgR": -0.06,
+    "profitFactor": 0.89,
+    "maxDrawdownR": 77.5,
+    "buy": {
+     "trades": 357,
+     "netR": -28.6
+    },
+    "sell": {
+     "trades": 539,
+     "netR": -25
+    },
+    "inSample": {
+     "trades": 583,
+     "winRate": 36,
+     "netR": -31.4,
+     "profitFactor": 0.9
+    },
+    "unseen": {
+     "trades": 313,
+     "winRate": 37,
+     "netR": -22.2,
+     "profitFactor": 0.86
+    },
+    "passed": false
+   },
+   "engulfing_1h": {
+    "trades": 282,
+    "perWeek": 2.16,
+    "winRate": 31,
+    "inProfit": 38,
+    "netR": -4.6,
+    "avgR": -0.02,
+    "profitFactor": 0.97,
+    "maxDrawdownR": 32.8,
+    "buy": {
+     "trades": 183,
+     "netR": 5
+    },
+    "sell": {
+     "trades": 99,
+     "netR": -9.6
+    },
+    "inSample": {
+     "trades": 179,
+     "winRate": 33,
+     "netR": 6,
+     "profitFactor": 1.06
+    },
+    "unseen": {
+     "trades": 103,
+     "winRate": 27,
+     "netR": -10.6,
+     "profitFactor": 0.83
+    },
+    "passed": false
+   },
+   "engulfing_4h": {
+    "trades": 79,
+    "perWeek": 0.6,
+    "winRate": 31,
+    "inProfit": 43,
+    "netR": 6.1,
+    "avgR": 0.08,
+    "profitFactor": 1.23,
+    "maxDrawdownR": 8.9,
+    "buy": {
+     "trades": 49,
+     "netR": 6
+    },
+    "sell": {
+     "trades": 30,
+     "netR": 0.1
+    },
+    "inSample": {
+     "trades": 48,
+     "winRate": 32,
+     "netR": 2,
+     "profitFactor": 1.12
+    },
+    "unseen": {
+     "trades": 31,
+     "winRate": 30,
+     "netR": 4,
+     "profitFactor": 1.43
+    },
+    "passed": false
+   },
+   "morning_evening_star": {
+    "trades": 40,
+    "perWeek": 0.31,
+    "winRate": 36,
+    "inProfit": 45,
+    "netR": 5,
+    "avgR": 0.13,
+    "profitFactor": 1.47,
+    "maxDrawdownR": 2.6,
+    "buy": {
+     "trades": 18,
+     "netR": 0.9
+    },
+    "sell": {
+     "trades": 22,
+     "netR": 4.1
+    },
+    "inSample": {
+     "trades": 33,
+     "winRate": 33,
+     "netR": 3.3,
+     "profitFactor": 1.38
+    },
+    "unseen": {
+     "trades": 7,
+     "winRate": 50,
+     "netR": 1.7,
+     "profitFactor": 1.9
+    },
+    "passed": false
+   },
+   "three_soldiers_crows": {
+    "trades": 18,
+    "perWeek": 0.14,
+    "winRate": 27,
+    "inProfit": 33,
+    "netR": -2.1,
+    "avgR": -0.12,
+    "profitFactor": 0.82,
+    "maxDrawdownR": 6.9,
+    "buy": {
+     "trades": 15,
+     "netR": -2.8
+    },
+    "sell": {
+     "trades": 3,
+     "netR": 0.7
+    },
+    "inSample": {
+     "trades": 13,
+     "winRate": 20,
+     "netR": -2.8,
+     "profitFactor": 0.67
+    },
+    "unseen": {
+     "trades": 5,
+     "winRate": 40,
+     "netR": 0.7,
+     "profitFactor": 1.22
+    },
+    "passed": false
+   },
+   "pin_bar_1h": {
+    "trades": 221,
+    "perWeek": 1.69,
+    "winRate": 29,
+    "inProfit": 39,
+    "netR": -12.3,
+    "avgR": -0.06,
+    "profitFactor": 0.91,
+    "maxDrawdownR": 28.8,
+    "buy": {
+     "trades": 157,
+     "netR": -8.7
+    },
+    "sell": {
+     "trades": 64,
+     "netR": -3.5
+    },
+    "inSample": {
+     "trades": 138,
+     "winRate": 28,
+     "netR": -12.4,
+     "profitFactor": 0.86
+    },
+    "unseen": {
+     "trades": 83,
+     "winRate": 31,
+     "netR": 0.1,
+     "profitFactor": 1
+    },
+    "passed": false
+   },
+   "fair_value_gap": {
+    "trades": 267,
+    "perWeek": 2.04,
+    "winRate": 30,
+    "inProfit": 37,
+    "netR": -16.6,
+    "avgR": -0.06,
+    "profitFactor": 0.9,
+    "maxDrawdownR": 37.4,
+    "buy": {
+     "trades": 176,
+     "netR": -14.9
+    },
+    "sell": {
+     "trades": 91,
+     "netR": -1.8
+    },
+    "inSample": {
+     "trades": 170,
+     "winRate": 34,
+     "netR": 7.4,
+     "profitFactor": 1.07
+    },
+    "unseen": {
+     "trades": 97,
+     "winRate": 22,
+     "netR": -24,
+     "profitFactor": 0.62
+    },
+    "passed": false
+   },
+   "order_block": {
+    "trades": 219,
+    "perWeek": 1.67,
+    "winRate": 30,
+    "inProfit": 39,
+    "netR": -11,
+    "avgR": -0.05,
+    "profitFactor": 0.92,
+    "maxDrawdownR": 21.1,
+    "buy": {
+     "trades": 151,
+     "netR": -4.6
+    },
+    "sell": {
+     "trades": 68,
+     "netR": -6.5
+    },
+    "inSample": {
+     "trades": 143,
+     "winRate": 33,
+     "netR": 2.2,
+     "profitFactor": 1.03
+    },
+    "unseen": {
+     "trades": 76,
+     "winRate": 25,
+     "netR": -13.3,
+     "profitFactor": 0.73
+    },
+    "passed": false
+   },
+   "break_of_structure": {
+    "trades": 307,
+    "perWeek": 2.35,
+    "winRate": 31,
+    "inProfit": 38,
+    "netR": -9.3,
+    "avgR": -0.03,
+    "profitFactor": 0.95,
+    "maxDrawdownR": 27.3,
+    "buy": {
+     "trades": 204,
+     "netR": -3.8
+    },
+    "sell": {
+     "trades": 103,
+     "netR": -5.6
+    },
+    "inSample": {
+     "trades": 188,
+     "winRate": 34,
+     "netR": 7.4,
+     "profitFactor": 1.07
+    },
+    "unseen": {
+     "trades": 119,
+     "winRate": 26,
+     "netR": -16.7,
+     "profitFactor": 0.78
+    },
+    "passed": false
+   },
+   "liquidity_sweep": {
+    "trades": 557,
+    "perWeek": 4.26,
+    "winRate": 40,
+    "inProfit": 43,
+    "netR": -2,
+    "avgR": 0,
+    "profitFactor": 0.99,
+    "maxDrawdownR": 23.5,
+    "buy": {
+     "trades": 266,
+     "netR": 21.8
+    },
+    "sell": {
+     "trades": 291,
+     "netR": -23.8
+    },
+    "inSample": {
+     "trades": 353,
+     "winRate": 39,
+     "netR": -12,
+     "profitFactor": 0.94
+    },
+    "unseen": {
+     "trades": 204,
+     "winRate": 41,
+     "netR": 10,
+     "profitFactor": 1.1
+    },
+    "passed": false
+   },
+   "supply_demand_zone": {
+    "trades": 9,
+    "perWeek": 0.07,
+    "winRate": 20,
+    "inProfit": 44,
+    "netR": -0.5,
+    "avgR": -0.06,
+    "profitFactor": 0.89,
+    "maxDrawdownR": 3.6,
+    "buy": {
+     "trades": 5,
+     "netR": -1.2
+    },
+    "sell": {
+     "trades": 4,
+     "netR": 0.7
+    },
+    "inSample": {
+     "trades": 6,
+     "winRate": 25,
+     "netR": 0.1,
+     "profitFactor": 1.03
+    },
+    "unseen": {
+     "trades": 3,
+     "winRate": 0,
+     "netR": -0.6,
+     "profitFactor": 0.62
+    },
+    "passed": false
+   }
+  },
+  "AUDUSD": {
+   "tm_gold_4h_breakout": {
+    "trades": 104,
+    "perWeek": 0.8,
+    "winRate": 19,
+    "inProfit": 38,
+    "netR": -16,
+    "avgR": -0.15,
+    "profitFactor": 0.73,
+    "maxDrawdownR": 18.3,
+    "buy": {
+     "trades": 61,
+     "netR": -13.5
+    },
+    "sell": {
+     "trades": 43,
+     "netR": -2.6
+    },
+    "inSample": {
+     "trades": 64,
+     "winRate": 18,
+     "netR": -15.3,
+     "profitFactor": 0.58
+    },
+    "unseen": {
+     "trades": 40,
+     "winRate": 20,
+     "netR": -0.8,
+     "profitFactor": 0.97
+    },
+    "passed": false
+   },
+   "tm_gold_15m_breakout": {
+    "trades": 362,
+    "perWeek": 2.77,
+    "winRate": 32,
+    "inProfit": 33,
+    "netR": -58.6,
+    "avgR": -0.16,
+    "profitFactor": 0.78,
+    "maxDrawdownR": 69.5,
+    "buy": {
+     "trades": 203,
+     "netR": -28.9
+    },
+    "sell": {
+     "trades": 159,
+     "netR": -29.7
+    },
+    "inSample": {
+     "trades": 221,
+     "winRate": 27,
+     "netR": -61.5,
+     "profitFactor": 0.64
+    },
+    "unseen": {
+     "trades": 141,
+     "winRate": 38,
+     "netR": 3,
+     "profitFactor": 1.03
+    },
+    "passed": false
+   },
+   "tm_gold_pin_bar": {
+    "trades": 93,
+    "perWeek": 0.71,
+    "winRate": 4,
+    "inProfit": 44,
+    "netR": -9.6,
+    "avgR": -0.1,
+    "profitFactor": 0.72,
+    "maxDrawdownR": 13.2,
+    "buy": {
+     "trades": 63,
+     "netR": -8.8
+    },
+    "sell": {
+     "trades": 30,
+     "netR": -0.8
+    },
+    "inSample": {
+     "trades": 60,
+     "winRate": 0,
+     "netR": -9.8,
+     "profitFactor": 0.58
+    },
+    "unseen": {
+     "trades": 33,
+     "winRate": 11,
+     "netR": 0.1,
+     "profitFactor": 1.01
+    },
+    "passed": false
+   },
+   "tm_rsi2_pullback": {
+    "trades": 170,
+    "perWeek": 1.3,
+    "winRate": 27,
+    "inProfit": 44,
+    "netR": -6.9,
+    "avgR": -0.04,
+    "profitFactor": 0.92,
+    "maxDrawdownR": 22.7,
+    "buy": {
+     "trades": 101,
+     "netR": -17.8
+    },
+    "sell": {
+     "trades": 69,
+     "netR": 10.9
+    },
+    "inSample": {
+     "trades": 107,
+     "winRate": 28,
+     "netR": -0.2,
+     "profitFactor": 1
+    },
+    "unseen": {
+     "trades": 63,
+     "winRate": 25,
+     "netR": -6.7,
+     "profitFactor": 0.81
+    },
+    "passed": false
+   },
+   "ema_9_21_cross": {
+    "trades": 160,
+    "perWeek": 1.22,
+    "winRate": 32,
+    "inProfit": 34,
+    "netR": -12.9,
+    "avgR": -0.08,
+    "profitFactor": 0.87,
+    "maxDrawdownR": 30.7,
+    "buy": {
+     "trades": 95,
+     "netR": -11
+    },
+    "sell": {
+     "trades": 65,
+     "netR": -1.9
+    },
+    "inSample": {
+     "trades": 110,
+     "winRate": 30,
+     "netR": -13.5,
+     "profitFactor": 0.81
+    },
+    "unseen": {
+     "trades": 50,
+     "winRate": 37,
+     "netR": 0.7,
+     "profitFactor": 1.02
+    },
+    "passed": false
+   },
+   "ema_50_200_cross": {
+    "trades": 18,
+    "perWeek": 0.14,
+    "winRate": 22,
+    "inProfit": 50,
+    "netR": 1.4,
+    "avgR": 0.08,
+    "profitFactor": 1.19,
+    "maxDrawdownR": 4.8,
+    "buy": {
+     "trades": 9,
+     "netR": 0.6
+    },
+    "sell": {
+     "trades": 9,
+     "netR": 0.8
+    },
+    "inSample": {
+     "trades": 13,
+     "winRate": 29,
+     "netR": 2,
+     "profitFactor": 1.38
+    },
+    "unseen": {
+     "trades": 5,
+     "winRate": 0,
+     "netR": -0.6,
+     "profitFactor": 0.72
+    },
+    "passed": false
+   },
+   "macd_signal_cross": {
+    "trades": 163,
+    "perWeek": 1.25,
+    "winRate": 33,
+    "inProfit": 37,
+    "netR": -6.3,
+    "avgR": -0.04,
+    "profitFactor": 0.94,
+    "maxDrawdownR": 15.9,
+    "buy": {
+     "trades": 98,
+     "netR": -13.9
+    },
+    "sell": {
+     "trades": 65,
+     "netR": 7.6
+    },
+    "inSample": {
+     "trades": 101,
+     "winRate": 30,
+     "netR": -12.6,
+     "profitFactor": 0.8
+    },
+    "unseen": {
+     "trades": 62,
+     "winRate": 38,
+     "netR": 6.4,
+     "profitFactor": 1.18
+    },
+    "passed": false
+   },
+   "macd_zero_cross": {
+    "trades": 104,
+    "perWeek": 0.8,
+    "winRate": 16,
+    "inProfit": 41,
+    "netR": -14.1,
+    "avgR": -0.14,
+    "profitFactor": 0.72,
+    "maxDrawdownR": 17.7,
+    "buy": {
+     "trades": 51,
+     "netR": -15.8
+    },
+    "sell": {
+     "trades": 53,
+     "netR": 1.6
+    },
+    "inSample": {
+     "trades": 63,
+     "winRate": 21,
+     "netR": 1.9,
+     "profitFactor": 1.08
+    },
+    "unseen": {
+     "trades": 41,
+     "winRate": 12,
+     "netR": -16,
+     "profitFactor": 0.39
+    },
+    "passed": false
+   },
+   "adx_di_cross": {
+    "trades": 147,
+    "perWeek": 1.12,
+    "winRate": 26,
+    "inProfit": 30,
+    "netR": -34,
+    "avgR": -0.23,
+    "profitFactor": 0.66,
+    "maxDrawdownR": 35.3,
+    "buy": {
+     "trades": 82,
+     "netR": -26.7
+    },
+    "sell": {
+     "trades": 65,
+     "netR": -7.3
+    },
+    "inSample": {
+     "trades": 94,
+     "winRate": 26,
+     "netR": -25.2,
+     "profitFactor": 0.63
+    },
+    "unseen": {
+     "trades": 53,
+     "winRate": 28,
+     "netR": -8.8,
+     "profitFactor": 0.72
+    },
+    "passed": false
+   },
+   "supertrend_flip": {
+    "trades": 100,
+    "perWeek": 0.76,
+    "winRate": 30,
+    "inProfit": 34,
+    "netR": -6.6,
+    "avgR": -0.07,
+    "profitFactor": 0.9,
+    "maxDrawdownR": 25.5,
+    "buy": {
+     "trades": 59,
+     "netR": -12.3
+    },
+    "sell": {
+     "trades": 41,
+     "netR": 5.7
+    },
+    "inSample": {
+     "trades": 69,
+     "winRate": 27,
+     "netR": -10.9,
+     "profitFactor": 0.76
+    },
+    "unseen": {
+     "trades": 31,
+     "winRate": 38,
+     "netR": 4.3,
+     "profitFactor": 1.24
+    },
+    "passed": false
+   },
+   "psar_flip": {
+    "trades": 291,
+    "perWeek": 2.23,
+    "winRate": 33,
+    "inProfit": 40,
+    "netR": -6.5,
+    "avgR": -0.02,
+    "profitFactor": 0.96,
+    "maxDrawdownR": 33.7,
+    "buy": {
+     "trades": 166,
+     "netR": -17.2
+    },
+    "sell": {
+     "trades": 125,
+     "netR": 10.7
+    },
+    "inSample": {
+     "trades": 181,
+     "winRate": 30,
+     "netR": -13.2,
+     "profitFactor": 0.88
+    },
+    "unseen": {
+     "trades": 110,
+     "winRate": 36,
+     "netR": 6.7,
+     "profitFactor": 1.1
+    },
+    "passed": false
+   },
+   "ichimoku_tk_cross": {
+    "trades": 70,
+    "perWeek": 0.54,
+    "winRate": 17,
+    "inProfit": 46,
+    "netR": -8,
+    "avgR": -0.11,
+    "profitFactor": 0.77,
+    "maxDrawdownR": 16.8,
+    "buy": {
+     "trades": 42,
+     "netR": -5.3
+    },
+    "sell": {
+     "trades": 28,
+     "netR": -2.7
+    },
+    "inSample": {
+     "trades": 39,
+     "winRate": 17,
+     "netR": -1.9,
+     "profitFactor": 0.9
+    },
+    "unseen": {
+     "trades": 31,
+     "winRate": 18,
+     "netR": -6.1,
+     "profitFactor": 0.62
+    },
+    "passed": false
+   },
+   "ema20_pullback": {
+    "trades": 305,
+    "perWeek": 2.33,
+    "winRate": 34,
+    "inProfit": 38,
+    "netR": -2.8,
+    "avgR": -0.01,
+    "profitFactor": 0.99,
+    "maxDrawdownR": 27.9,
+    "buy": {
+     "trades": 176,
+     "netR": -15.7
+    },
+    "sell": {
+     "trades": 129,
+     "netR": 12.9
+    },
+    "inSample": {
+     "trades": 190,
+     "winRate": 32,
+     "netR": -10.2,
+     "profitFactor": 0.91
+    },
+    "unseen": {
+     "trades": 115,
+     "winRate": 37,
+     "netR": 7.4,
+     "profitFactor": 1.11
+    },
+    "passed": false
+   },
+   "stoch_trend_pullback": {
+    "trades": 202,
+    "perWeek": 1.54,
+    "winRate": 27,
+    "inProfit": 34,
+    "netR": -33.1,
+    "avgR": -0.16,
+    "profitFactor": 0.75,
+    "maxDrawdownR": 51,
+    "buy": {
+     "trades": 122,
+     "netR": -44
+    },
+    "sell": {
+     "trades": 80,
+     "netR": 10.9
+    },
+    "inSample": {
+     "trades": 130,
+     "winRate": 25,
+     "netR": -28.4,
+     "profitFactor": 0.68
+    },
+    "unseen": {
+     "trades": 72,
+     "winRate": 30,
+     "netR": -4.7,
+     "profitFactor": 0.89
+    },
+    "passed": false
+   },
+   "donchian_20": {
+    "trades": 257,
+    "perWeek": 1.97,
+    "winRate": 31,
+    "inProfit": 37,
+    "netR": -14.5,
+    "avgR": -0.06,
+    "profitFactor": 0.91,
+    "maxDrawdownR": 32,
+    "buy": {
+     "trades": 154,
+     "netR": -21.2
+    },
+    "sell": {
+     "trades": 103,
+     "netR": 6.7
+    },
+    "inSample": {
+     "trades": 156,
+     "winRate": 28,
+     "netR": -22.6,
+     "profitFactor": 0.77
+    },
+    "unseen": {
+     "trades": 101,
+     "winRate": 37,
+     "netR": 8.2,
+     "profitFactor": 1.14
+    },
+    "passed": false
+   },
+   "london_breakout": {
+    "trades": 364,
+    "perWeek": 2.78,
+    "winRate": 28,
+    "inProfit": 29,
+    "netR": -107.7,
+    "avgR": -0.3,
+    "profitFactor": 0.64,
+    "maxDrawdownR": 109,
+    "buy": {
+     "trades": 194,
+     "netR": -60.4
+    },
+    "sell": {
+     "trades": 170,
+     "netR": -47.3
+    },
+    "inSample": {
+     "trades": 236,
+     "winRate": 28,
+     "netR": -70.8,
+     "profitFactor": 0.63
+    },
+    "unseen": {
+     "trades": 128,
+     "winRate": 29,
+     "netR": -36.9,
+     "profitFactor": 0.65
+    },
+    "passed": false
+   },
+   "ny_opening_range": {
+    "trades": 530,
+    "perWeek": 4.05,
+    "winRate": 33,
+    "inProfit": 36,
+    "netR": -58.8,
+    "avgR": -0.11,
+    "profitFactor": 0.84,
+    "maxDrawdownR": 68,
+    "buy": {
+     "trades": 273,
+     "netR": -63.5
+    },
+    "sell": {
+     "trades": 257,
+     "netR": 4.7
+    },
+    "inSample": {
+     "trades": 337,
+     "winRate": 32,
+     "netR": -39.3,
+     "profitFactor": 0.83
+    },
+    "unseen": {
+     "trades": 193,
+     "winRate": 33,
+     "netR": -19.4,
+     "profitFactor": 0.85
+    },
+    "passed": false
+   },
+   "bollinger_squeeze": {
+    "trades": 224,
+    "perWeek": 1.71,
+    "winRate": 33,
+    "inProfit": 37,
+    "netR": -6.5,
+    "avgR": -0.03,
+    "profitFactor": 0.95,
+    "maxDrawdownR": 28.9,
+    "buy": {
+     "trades": 103,
+     "netR": -23.4
+    },
+    "sell": {
+     "trades": 121,
+     "netR": 17
+    },
+    "inSample": {
+     "trades": 145,
+     "winRate": 33,
+     "netR": -6.8,
+     "profitFactor": 0.92
+    },
+    "unseen": {
+     "trades": 79,
+     "winRate": 32,
+     "netR": 0.3,
+     "profitFactor": 1.01
+    },
+    "passed": false
+   },
+   "inside_bar_breakout": {
+    "trades": 63,
+    "perWeek": 0.48,
+    "winRate": 0,
+    "inProfit": 48,
+    "netR": -5.4,
+    "avgR": -0.09,
+    "profitFactor": 0.77,
+    "maxDrawdownR": 9,
+    "buy": {
+     "trades": 38,
+     "netR": -3.9
+    },
+    "sell": {
+     "trades": 25,
+     "netR": -1.5
+    },
+    "inSample": {
+     "trades": 36,
+     "winRate": 0,
+     "netR": -5.8,
+     "profitFactor": 0.6
+    },
+    "unseen": {
+     "trades": 27,
+     "winRate": 0,
+     "netR": 0.4,
+     "profitFactor": 1.04
+    },
+    "passed": false
+   },
+   "keltner_breakout": {
+    "trades": 165,
+    "perWeek": 1.26,
+    "winRate": 32,
+    "inProfit": 39,
+    "netR": -2.2,
+    "avgR": -0.01,
+    "profitFactor": 0.98,
+    "maxDrawdownR": 25.3,
+    "buy": {
+     "trades": 94,
+     "netR": 6.4
+    },
+    "sell": {
+     "trades": 71,
+     "netR": -8.6
+    },
+    "inSample": {
+     "trades": 103,
+     "winRate": 26,
+     "netR": -18.3,
+     "profitFactor": 0.72
+    },
+    "unseen": {
+     "trades": 62,
+     "winRate": 43,
+     "netR": 16.1,
+     "profitFactor": 1.57
+    },
+    "passed": false
+   },
+   "prev_day_breakout": {
+    "trades": 200,
+    "perWeek": 1.53,
+    "winRate": 31,
+    "inProfit": 36,
+    "netR": -10.8,
+    "avgR": -0.05,
+    "profitFactor": 0.92,
+    "maxDrawdownR": 25.5,
+    "buy": {
+     "trades": 122,
+     "netR": -14.7
+    },
+    "sell": {
+     "trades": 78,
+     "netR": 3.9
+    },
+    "inSample": {
+     "trades": 120,
+     "winRate": 28,
+     "netR": -20,
+     "profitFactor": 0.76
+    },
+    "unseen": {
+     "trades": 80,
+     "winRate": 36,
+     "netR": 9.2,
+     "profitFactor": 1.2
+    },
+    "passed": false
+   },
+   "rsi_30_70": {
+    "trades": 358,
+    "perWeek": 2.74,
+    "winRate": 40,
+    "inProfit": 45,
+    "netR": -8.8,
+    "avgR": -0.02,
+    "profitFactor": 0.95,
+    "maxDrawdownR": 25.9,
+    "buy": {
+     "trades": 191,
+     "netR": -10.1
+    },
+    "sell": {
+     "trades": 167,
+     "netR": 1.3
+    },
+    "inSample": {
+     "trades": 216,
+     "winRate": 42,
+     "netR": 3.4,
+     "profitFactor": 1.03
+    },
+    "unseen": {
+     "trades": 142,
+     "winRate": 36,
+     "netR": -12.1,
+     "profitFactor": 0.84
+    },
+    "passed": false
+   },
+   "bollinger_reversal": {
+    "trades": 731,
+    "perWeek": 5.59,
+    "winRate": 36,
+    "inProfit": 42,
+    "netR": -58.1,
+    "avgR": -0.08,
+    "profitFactor": 0.85,
+    "maxDrawdownR": 69.9,
+    "buy": {
+     "trades": 387,
+     "netR": -48
+    },
+    "sell": {
+     "trades": 344,
+     "netR": -10.2
+    },
+    "inSample": {
+     "trades": 453,
+     "winRate": 37,
+     "netR": -30.7,
+     "profitFactor": 0.86
+    },
+    "unseen": {
+     "trades": 278,
+     "winRate": 36,
+     "netR": -27.5,
+     "profitFactor": 0.82
+    },
+    "passed": false
+   },
+   "cci_reversal": {
+    "trades": 872,
+    "perWeek": 6.67,
+    "winRate": 39,
+    "inProfit": 42,
+    "netR": -51.9,
+    "avgR": -0.06,
+    "profitFactor": 0.89,
+    "maxDrawdownR": 66.3,
+    "buy": {
+     "trades": 468,
+     "netR": -55.7
+    },
+    "sell": {
+     "trades": 404,
+     "netR": 3.8
+    },
+    "inSample": {
+     "trades": 544,
+     "winRate": 39,
+     "netR": -33.1,
+     "profitFactor": 0.89
+    },
+    "unseen": {
+     "trades": 328,
+     "winRate": 38,
+     "netR": -18.8,
+     "profitFactor": 0.89
+    },
+    "passed": false
+   },
+   "stoch_reversal": {
+    "trades": 883,
+    "perWeek": 6.75,
+    "winRate": 36,
+    "inProfit": 41,
+    "netR": -94.5,
+    "avgR": -0.11,
+    "profitFactor": 0.8,
+    "maxDrawdownR": 108.2,
+    "buy": {
+     "trades": 428,
+     "netR": -62.4
+    },
+    "sell": {
+     "trades": 455,
+     "netR": -32.1
+    },
+    "inSample": {
+     "trades": 558,
+     "winRate": 35,
+     "netR": -71.4,
+     "profitFactor": 0.77
+    },
+    "unseen": {
+     "trades": 325,
+     "winRate": 38,
+     "netR": -23.1,
+     "profitFactor": 0.87
+    },
+    "passed": false
+   },
+   "engulfing_1h": {
+    "trades": 288,
+    "perWeek": 2.2,
+    "winRate": 30,
+    "inProfit": 36,
+    "netR": -28.4,
+    "avgR": -0.1,
+    "profitFactor": 0.85,
+    "maxDrawdownR": 48.9,
+    "buy": {
+     "trades": 169,
+     "netR": -42.9
+    },
+    "sell": {
+     "trades": 119,
+     "netR": 14.5
+    },
+    "inSample": {
+     "trades": 177,
+     "winRate": 31,
+     "netR": -15.2,
+     "profitFactor": 0.87
+    },
+    "unseen": {
+     "trades": 111,
+     "winRate": 29,
+     "netR": -13.2,
+     "profitFactor": 0.82
+    },
+    "passed": false
+   },
+   "engulfing_4h": {
+    "trades": 88,
+    "perWeek": 0.67,
+    "winRate": 10,
+    "inProfit": 55,
+    "netR": 4.5,
+    "avgR": 0.05,
+    "profitFactor": 1.2,
+    "maxDrawdownR": 9.1,
+    "buy": {
+     "trades": 46,
+     "netR": -0.8
+    },
+    "sell": {
+     "trades": 42,
+     "netR": 5.3
+    },
+    "inSample": {
+     "trades": 60,
+     "winRate": 8,
+     "netR": -0.2,
+     "profitFactor": 0.99
+    },
+    "unseen": {
+     "trades": 28,
+     "winRate": 14,
+     "netR": 4.7,
+     "profitFactor": 1.64
+    },
+    "passed": false
+   },
+   "morning_evening_star": {
+    "trades": 48,
+    "perWeek": 0.37,
+    "winRate": 25,
+    "inProfit": 31,
+    "netR": -3.3,
+    "avgR": -0.07,
+    "profitFactor": 0.81,
+    "maxDrawdownR": 11.3,
+    "buy": {
+     "trades": 23,
+     "netR": 0.4
+    },
+    "sell": {
+     "trades": 25,
+     "netR": -3.7
+    },
+    "inSample": {
+     "trades": 29,
+     "winRate": 17,
+     "netR": -4.4,
+     "profitFactor": 0.58
+    },
+    "unseen": {
+     "trades": 19,
+     "winRate": 33,
+     "netR": 1.2,
+     "profitFactor": 1.18
+    },
+    "passed": false
+   },
+   "three_soldiers_crows": {
+    "trades": 22,
+    "perWeek": 0.17,
+    "winRate": 41,
+    "inProfit": 50,
+    "netR": 4,
+    "avgR": 0.18,
+    "profitFactor": 1.36,
+    "maxDrawdownR": 3.7,
+    "buy": {
+     "trades": 14,
+     "netR": 1.5
+    },
+    "sell": {
+     "trades": 8,
+     "netR": 2.5
+    },
+    "inSample": {
+     "trades": 13,
+     "winRate": 40,
+     "netR": 1.4,
+     "profitFactor": 1.21
+    },
+    "unseen": {
+     "trades": 9,
+     "winRate": 43,
+     "netR": 2.5,
+     "profitFactor": 1.59
+    },
+    "passed": false
+   },
+   "pin_bar_1h": {
+    "trades": 215,
+    "perWeek": 1.64,
+    "winRate": 30,
+    "inProfit": 35,
+    "netR": -25.8,
+    "avgR": -0.12,
+    "profitFactor": 0.81,
+    "maxDrawdownR": 37.1,
+    "buy": {
+     "trades": 138,
+     "netR": -22.1
+    },
+    "sell": {
+     "trades": 77,
+     "netR": -3.7
+    },
+    "inSample": {
+     "trades": 134,
+     "winRate": 28,
+     "netR": -21.5,
+     "profitFactor": 0.76
+    },
+    "unseen": {
+     "trades": 81,
+     "winRate": 34,
+     "netR": -4.3,
+     "profitFactor": 0.91
+    },
+    "passed": false
+   },
+   "fair_value_gap": {
+    "trades": 280,
+    "perWeek": 2.14,
+    "winRate": 31,
+    "inProfit": 38,
+    "netR": -19.4,
+    "avgR": -0.07,
+    "profitFactor": 0.89,
+    "maxDrawdownR": 34.6,
+    "buy": {
+     "trades": 160,
+     "netR": -9.5
+    },
+    "sell": {
+     "trades": 120,
+     "netR": -9.9
+    },
+    "inSample": {
+     "trades": 173,
+     "winRate": 30,
+     "netR": -16,
+     "profitFactor": 0.85
+    },
+    "unseen": {
+     "trades": 107,
+     "winRate": 32,
+     "netR": -3.3,
+     "profitFactor": 0.95
+    },
+    "passed": false
+   },
+   "order_block": {
+    "trades": 217,
+    "perWeek": 1.66,
+    "winRate": 31,
+    "inProfit": 38,
+    "netR": -12.4,
+    "avgR": -0.06,
+    "profitFactor": 0.91,
+    "maxDrawdownR": 36.4,
+    "buy": {
+     "trades": 130,
+     "netR": -23.9
+    },
+    "sell": {
+     "trades": 87,
+     "netR": 11.4
+    },
+    "inSample": {
+     "trades": 134,
+     "winRate": 25,
+     "netR": -23.6,
+     "profitFactor": 0.73
+    },
+    "unseen": {
+     "trades": 83,
+     "winRate": 39,
+     "netR": 11.1,
+     "profitFactor": 1.24
+    },
+    "passed": false
+   },
+   "break_of_structure": {
+    "trades": 312,
+    "perWeek": 2.39,
+    "winRate": 33,
+    "inProfit": 36,
+    "netR": -6.8,
+    "avgR": -0.02,
+    "profitFactor": 0.96,
+    "maxDrawdownR": 25.3,
+    "buy": {
+     "trades": 172,
+     "netR": -9.5
+    },
+    "sell": {
+     "trades": 140,
+     "netR": 2.7
+    },
+    "inSample": {
+     "trades": 188,
+     "winRate": 31,
+     "netR": -9.2,
+     "profitFactor": 0.92
+    },
+    "unseen": {
+     "trades": 124,
+     "winRate": 35,
+     "netR": 2.4,
+     "profitFactor": 1.03
+    },
+    "passed": false
+   },
+   "liquidity_sweep": {
+    "trades": 557,
+    "perWeek": 4.26,
+    "winRate": 37,
+    "inProfit": 39,
+    "netR": -66.5,
+    "avgR": -0.12,
+    "profitFactor": 0.8,
+    "maxDrawdownR": 78.2,
+    "buy": {
+     "trades": 278,
+     "netR": -43.1
+    },
+    "sell": {
+     "trades": 279,
+     "netR": -23.4
+    },
+    "inSample": {
+     "trades": 357,
+     "winRate": 35,
+     "netR": -51.9,
+     "profitFactor": 0.77
+    },
+    "unseen": {
+     "trades": 200,
+     "winRate": 40,
+     "netR": -14.6,
+     "profitFactor": 0.88
+    },
+    "passed": false
+   },
+   "supply_demand_zone": {
+    "trades": 6,
+    "perWeek": 0.05,
+    "winRate": null,
+    "inProfit": 33,
+    "netR": 0.9,
+    "avgR": 0.15,
+    "profitFactor": 1.62,
+    "maxDrawdownR": 0.8,
+    "buy": {
+     "trades": 5,
+     "netR": -0.8
+    },
+    "sell": {
+     "trades": 1,
+     "netR": 1.7
+    },
+    "inSample": {
+     "trades": 3,
+     "winRate": null,
+     "netR": -0.2,
+     "profitFactor": 0.81
+    },
+    "unseen": {
+     "trades": 3,
+     "winRate": null,
+     "netR": 1.1,
+     "profitFactor": 2.65
+    },
+    "passed": false
+   }
+  },
+  "USDCAD": {
+   "tm_gold_4h_breakout": {
+    "trades": 103,
+    "perWeek": 0.79,
+    "winRate": 29,
+    "inProfit": 48,
+    "netR": 3.3,
+    "avgR": 0.03,
+    "profitFactor": 1.07,
+    "maxDrawdownR": 8.3,
+    "buy": {
+     "trades": 63,
+     "netR": 0.5
+    },
+    "sell": {
+     "trades": 40,
+     "netR": 2.8
+    },
+    "inSample": {
+     "trades": 69,
+     "winRate": 30,
+     "netR": 1.3,
+     "profitFactor": 1.04
+    },
+    "unseen": {
+     "trades": 34,
+     "winRate": 28,
+     "netR": 2,
+     "profitFactor": 1.13
+    },
+    "passed": false
+   },
+   "tm_gold_15m_breakout": {
+    "trades": 381,
+    "perWeek": 2.91,
+    "winRate": 34,
+    "inProfit": 37,
+    "netR": -28.8,
+    "avgR": -0.08,
+    "profitFactor": 0.89,
+    "maxDrawdownR": 45.6,
+    "buy": {
+     "trades": 227,
+     "netR": -31.8
+    },
+    "sell": {
+     "trades": 154,
+     "netR": 3
+    },
+    "inSample": {
+     "trades": 238,
+     "winRate": 31,
+     "netR": -36,
+     "profitFactor": 0.79
+    },
+    "unseen": {
+     "trades": 143,
+     "winRate": 39,
+     "netR": 7.2,
+     "profitFactor": 1.08
+    },
+    "passed": false
+   },
+   "tm_gold_pin_bar": {
+    "trades": 75,
+    "perWeek": 0.57,
+    "winRate": 25,
+    "inProfit": 56,
+    "netR": 12.8,
+    "avgR": 0.17,
+    "profitFactor": 1.55,
+    "maxDrawdownR": 5.1,
+    "buy": {
+     "trades": 48,
+     "netR": 6.1
+    },
+    "sell": {
+     "trades": 27,
+     "netR": 6.7
+    },
+    "inSample": {
+     "trades": 51,
+     "winRate": 25,
+     "netR": 7.4,
+     "profitFactor": 1.46
+    },
+    "unseen": {
+     "trades": 24,
+     "winRate": 25,
+     "netR": 5.4,
+     "profitFactor": 1.76
+    },
+    "passed": true
+   },
+   "tm_rsi2_pullback": {
+    "trades": 194,
+    "perWeek": 1.48,
+    "winRate": 34,
+    "inProfit": 42,
+    "netR": 6.6,
+    "avgR": 0.03,
+    "profitFactor": 1.06,
+    "maxDrawdownR": 11.1,
+    "buy": {
+     "trades": 108,
+     "netR": 20.6
+    },
+    "sell": {
+     "trades": 86,
+     "netR": -13.9
+    },
+    "inSample": {
+     "trades": 128,
+     "winRate": 36,
+     "netR": 7.5,
+     "profitFactor": 1.11
+    },
+    "unseen": {
+     "trades": 66,
+     "winRate": 30,
+     "netR": -0.9,
+     "profitFactor": 0.98
+    },
+    "passed": false
+   },
+   "ema_9_21_cross": {
+    "trades": 170,
+    "perWeek": 1.3,
+    "winRate": 33,
+    "inProfit": 42,
+    "netR": -0.2,
+    "avgR": 0,
+    "profitFactor": 1,
+    "maxDrawdownR": 19.6,
+    "buy": {
+     "trades": 94,
+     "netR": 3.4
+    },
+    "sell": {
+     "trades": 76,
+     "netR": -3.6
+    },
+    "inSample": {
+     "trades": 112,
+     "winRate": 29,
+     "netR": -13.7,
+     "profitFactor": 0.81
+    },
+    "unseen": {
+     "trades": 58,
+     "winRate": 42,
+     "netR": 13.5,
+     "profitFactor": 1.48
+    },
+    "passed": false
+   },
+   "ema_50_200_cross": {
+    "trades": 20,
+    "perWeek": 0.15,
+    "winRate": 50,
+    "inProfit": 55,
+    "netR": 10.1,
+    "avgR": 0.51,
+    "profitFactor": 2.56,
+    "maxDrawdownR": 3.1,
+    "buy": {
+     "trades": 10,
+     "netR": 6.3
+    },
+    "sell": {
+     "trades": 10,
+     "netR": 3.9
+    },
+    "inSample": {
+     "trades": 11,
+     "winRate": 50,
+     "netR": 5,
+     "profitFactor": 2.19
+    },
+    "unseen": {
+     "trades": 9,
+     "winRate": 50,
+     "netR": 5.2,
+     "profitFactor": 3.24
+    },
+    "passed": false
+   },
+   "macd_signal_cross": {
+    "trades": 172,
+    "perWeek": 1.32,
+    "winRate": 35,
+    "inProfit": 40,
+    "netR": 5,
+    "avgR": 0.03,
+    "profitFactor": 1.05,
+    "maxDrawdownR": 14.5,
+    "buy": {
+     "trades": 109,
+     "netR": 14.5
+    },
+    "sell": {
+     "trades": 63,
+     "netR": -9.5
+    },
+    "inSample": {
+     "trades": 119,
+     "winRate": 36,
+     "netR": 3.4,
+     "profitFactor": 1.05
+    },
+    "unseen": {
+     "trades": 53,
+     "winRate": 35,
+     "netR": 1.6,
+     "profitFactor": 1.05
+    },
+    "passed": false
+   },
+   "macd_zero_cross": {
+    "trades": 86,
+    "perWeek": 0.66,
+    "winRate": 16,
+    "inProfit": 55,
+    "netR": 7,
+    "avgR": 0.08,
+    "profitFactor": 1.22,
+    "maxDrawdownR": 7.8,
+    "buy": {
+     "trades": 42,
+     "netR": 7.5
+    },
+    "sell": {
+     "trades": 44,
+     "netR": -0.6
+    },
+    "inSample": {
+     "trades": 59,
+     "winRate": 17,
+     "netR": 9.3,
+     "profitFactor": 1.44
+    },
+    "unseen": {
+     "trades": 27,
+     "winRate": 11,
+     "netR": -2.3,
+     "profitFactor": 0.79
+    },
+    "passed": false
+   },
+   "adx_di_cross": {
+    "trades": 160,
+    "perWeek": 1.22,
+    "winRate": 23,
+    "inProfit": 31,
+    "netR": -42.1,
+    "avgR": -0.26,
+    "profitFactor": 0.62,
+    "maxDrawdownR": 48.1,
+    "buy": {
+     "trades": 77,
+     "netR": -8.6
+    },
+    "sell": {
+     "trades": 83,
+     "netR": -33.5
+    },
+    "inSample": {
+     "trades": 101,
+     "winRate": 22,
+     "netR": -29.7,
+     "profitFactor": 0.58
+    },
+    "unseen": {
+     "trades": 59,
+     "winRate": 26,
+     "netR": -12.4,
+     "profitFactor": 0.69
+    },
+    "passed": false
+   },
+   "supertrend_flip": {
+    "trades": 106,
+    "perWeek": 0.81,
+    "winRate": 35,
+    "inProfit": 40,
+    "netR": 2.7,
+    "avgR": 0.03,
+    "profitFactor": 1.04,
+    "maxDrawdownR": 13,
+    "buy": {
+     "trades": 62,
+     "netR": 2.7
+    },
+    "sell": {
+     "trades": 44,
+     "netR": 0
+    },
+    "inSample": {
+     "trades": 67,
+     "winRate": 29,
+     "netR": -5.4,
+     "profitFactor": 0.87
+    },
+    "unseen": {
+     "trades": 39,
+     "winRate": 43,
+     "netR": 8,
+     "profitFactor": 1.4
+    },
+    "passed": false
+   },
+   "psar_flip": {
+    "trades": 331,
+    "perWeek": 2.53,
+    "winRate": 36,
+    "inProfit": 39,
+    "netR": 8.9,
+    "avgR": 0.03,
+    "profitFactor": 1.04,
+    "maxDrawdownR": 18.9,
+    "buy": {
+     "trades": 183,
+     "netR": 23.6
+    },
+    "sell": {
+     "trades": 148,
+     "netR": -14.8
+    },
+    "inSample": {
+     "trades": 205,
+     "winRate": 39,
+     "netR": 21.1,
+     "profitFactor": 1.18
+    },
+    "unseen": {
+     "trades": 126,
+     "winRate": 32,
+     "netR": -12.2,
+     "profitFactor": 0.86
+    },
+    "passed": false
+   },
+   "ichimoku_tk_cross": {
+    "trades": 64,
+    "perWeek": 0.49,
+    "winRate": 19,
+    "inProfit": 56,
+    "netR": 7.5,
+    "avgR": 0.12,
+    "profitFactor": 1.33,
+    "maxDrawdownR": 5.4,
+    "buy": {
+     "trades": 33,
+     "netR": 0.7
+    },
+    "sell": {
+     "trades": 31,
+     "netR": 6.7
+    },
+    "inSample": {
+     "trades": 39,
+     "winRate": 25,
+     "netR": 5.9,
+     "profitFactor": 1.49
+    },
+    "unseen": {
+     "trades": 25,
+     "winRate": 11,
+     "netR": 1.5,
+     "profitFactor": 1.15
+    },
+    "passed": true
+   },
+   "ema20_pullback": {
+    "trades": 302,
+    "perWeek": 2.31,
+    "winRate": 35,
+    "inProfit": 39,
+    "netR": 4.3,
+    "avgR": 0.01,
+    "profitFactor": 1.02,
+    "maxDrawdownR": 21.5,
+    "buy": {
+     "trades": 179,
+     "netR": 15.6
+    },
+    "sell": {
+     "trades": 123,
+     "netR": -11.3
+    },
+    "inSample": {
+     "trades": 199,
+     "winRate": 36,
+     "netR": 3.2,
+     "profitFactor": 1.03
+    },
+    "unseen": {
+     "trades": 103,
+     "winRate": 35,
+     "netR": 1.1,
+     "profitFactor": 1.02
+    },
+    "passed": false
+   },
+   "stoch_trend_pullback": {
+    "trades": 206,
+    "perWeek": 1.58,
+    "winRate": 34,
+    "inProfit": 38,
+    "netR": -3.2,
+    "avgR": -0.02,
+    "profitFactor": 0.97,
+    "maxDrawdownR": 25.9,
+    "buy": {
+     "trades": 107,
+     "netR": 12.8
+    },
+    "sell": {
+     "trades": 99,
+     "netR": -16
+    },
+    "inSample": {
+     "trades": 139,
+     "winRate": 36,
+     "netR": 5,
+     "profitFactor": 1.06
+    },
+    "unseen": {
+     "trades": 67,
+     "winRate": 29,
+     "netR": -8.2,
+     "profitFactor": 0.82
+    },
+    "passed": false
+   },
+   "donchian_20": {
+    "trades": 265,
+    "perWeek": 2.03,
+    "winRate": 33,
+    "inProfit": 40,
+    "netR": -4.3,
+    "avgR": -0.02,
+    "profitFactor": 0.97,
+    "maxDrawdownR": 24.3,
+    "buy": {
+     "trades": 156,
+     "netR": -11.7
+    },
+    "sell": {
+     "trades": 109,
+     "netR": 7.3
+    },
+    "inSample": {
+     "trades": 169,
+     "winRate": 31,
+     "netR": -12.6,
+     "profitFactor": 0.88
+    },
+    "unseen": {
+     "trades": 96,
+     "winRate": 36,
+     "netR": 8.2,
+     "profitFactor": 1.15
+    },
+    "passed": false
+   },
+   "london_breakout": {
+    "trades": 446,
+    "perWeek": 3.41,
+    "winRate": 30,
+    "inProfit": 30,
+    "netR": -142.4,
+    "avgR": -0.32,
+    "profitFactor": 0.63,
+    "maxDrawdownR": 151.9,
+    "buy": {
+     "trades": 244,
+     "netR": -75.6
+    },
+    "sell": {
+     "trades": 202,
+     "netR": -66.8
+    },
+    "inSample": {
+     "trades": 274,
+     "winRate": 30,
+     "netR": -87.8,
+     "profitFactor": 0.63
+    },
+    "unseen": {
+     "trades": 172,
+     "winRate": 30,
+     "netR": -54.6,
+     "profitFactor": 0.63
+    },
+    "passed": false
+   },
+   "ny_opening_range": {
+    "trades": 526,
+    "perWeek": 4.02,
+    "winRate": 30,
+    "inProfit": 35,
+    "netR": -87.7,
+    "avgR": -0.17,
+    "profitFactor": 0.76,
+    "maxDrawdownR": 87.7,
+    "buy": {
+     "trades": 275,
+     "netR": -36.5
+    },
+    "sell": {
+     "trades": 251,
+     "netR": -51.2
+    },
+    "inSample": {
+     "trades": 335,
+     "winRate": 30,
+     "netR": -49.5,
+     "profitFactor": 0.79
+    },
+    "unseen": {
+     "trades": 191,
+     "winRate": 28,
+     "netR": -38.2,
+     "profitFactor": 0.72
+    },
+    "passed": false
+   },
+   "bollinger_squeeze": {
+    "trades": 236,
+    "perWeek": 1.8,
+    "winRate": 38,
+    "inProfit": 42,
+    "netR": 23,
+    "avgR": 0.1,
+    "profitFactor": 1.17,
+    "maxDrawdownR": 14.6,
+    "buy": {
+     "trades": 138,
+     "netR": 12.7
+    },
+    "sell": {
+     "trades": 98,
+     "netR": 10.4
+    },
+    "inSample": {
+     "trades": 156,
+     "winRate": 37,
+     "netR": 10.3,
+     "profitFactor": 1.11
+    },
+    "unseen": {
+     "trades": 80,
+     "winRate": 39,
+     "netR": 12.7,
+     "profitFactor": 1.3
+    },
+    "passed": false
+   },
+   "inside_bar_breakout": {
+    "trades": 45,
+    "perWeek": 0.34,
+    "winRate": 22,
+    "inProfit": 53,
+    "netR": 7.2,
+    "avgR": 0.16,
+    "profitFactor": 1.62,
+    "maxDrawdownR": 2.5,
+    "buy": {
+     "trades": 27,
+     "netR": 3.6
+    },
+    "sell": {
+     "trades": 18,
+     "netR": 3.5
+    },
+    "inSample": {
+     "trades": 34,
+     "winRate": 25,
+     "netR": 3.8,
+     "profitFactor": 1.36
+    },
+    "unseen": {
+     "trades": 11,
+     "winRate": 0,
+     "netR": 3.4,
+     "profitFactor": 3.98
+    },
+    "passed": false
+   },
+   "keltner_breakout": {
+    "trades": 196,
+    "perWeek": 1.5,
+    "winRate": 31,
+    "inProfit": 39,
+    "netR": -9.1,
+    "avgR": -0.05,
+    "profitFactor": 0.93,
+    "maxDrawdownR": 23.6,
+    "buy": {
+     "trades": 115,
+     "netR": -11.2
+    },
+    "sell": {
+     "trades": 81,
+     "netR": 2
+    },
+    "inSample": {
+     "trades": 131,
+     "winRate": 29,
+     "netR": -12.5,
+     "profitFactor": 0.85
+    },
+    "unseen": {
+     "trades": 65,
+     "winRate": 37,
+     "netR": 3.3,
+     "profitFactor": 1.09
+    },
+    "passed": false
+   },
+   "prev_day_breakout": {
+    "trades": 225,
+    "perWeek": 1.72,
+    "winRate": 36,
+    "inProfit": 41,
+    "netR": 13,
+    "avgR": 0.06,
+    "profitFactor": 1.1,
+    "maxDrawdownR": 17.3,
+    "buy": {
+     "trades": 130,
+     "netR": 13.3
+    },
+    "sell": {
+     "trades": 95,
+     "netR": -0.3
+    },
+    "inSample": {
+     "trades": 147,
+     "winRate": 33,
+     "netR": -2.9,
+     "profitFactor": 0.97
+    },
+    "unseen": {
+     "trades": 78,
+     "winRate": 42,
+     "netR": 15.9,
+     "profitFactor": 1.38
+    },
+    "passed": false
+   },
+   "rsi_30_70": {
+    "trades": 373,
+    "perWeek": 2.85,
+    "winRate": 28,
+    "inProfit": 35,
+    "netR": -92.2,
+    "avgR": -0.25,
+    "profitFactor": 0.6,
+    "maxDrawdownR": 102.6,
+    "buy": {
+     "trades": 164,
+     "netR": -29.2
+    },
+    "sell": {
+     "trades": 209,
+     "netR": -62.9
+    },
+    "inSample": {
+     "trades": 218,
+     "winRate": 30,
+     "netR": -46.8,
+     "profitFactor": 0.65
+    },
+    "unseen": {
+     "trades": 155,
+     "winRate": 24,
+     "netR": -45.4,
+     "profitFactor": 0.54
+    },
+    "passed": false
+   },
+   "bollinger_reversal": {
+    "trades": 747,
+    "perWeek": 5.71,
+    "winRate": 34,
+    "inProfit": 41,
+    "netR": -94.9,
+    "avgR": -0.13,
+    "profitFactor": 0.77,
+    "maxDrawdownR": 103.4,
+    "buy": {
+     "trades": 322,
+     "netR": -22.5
+    },
+    "sell": {
+     "trades": 425,
+     "netR": -72.4
+    },
+    "inSample": {
+     "trades": 472,
+     "winRate": 35,
+     "netR": -52.7,
+     "profitFactor": 0.79
+    },
+    "unseen": {
+     "trades": 275,
+     "winRate": 32,
+     "netR": -42.2,
+     "profitFactor": 0.73
+    },
+    "passed": false
+   },
+   "cci_reversal": {
+    "trades": 851,
+    "perWeek": 6.51,
+    "winRate": 32,
+    "inProfit": 38,
+    "netR": -163.7,
+    "avgR": -0.19,
+    "profitFactor": 0.67,
+    "maxDrawdownR": 170.5,
+    "buy": {
+     "trades": 375,
+     "netR": -37.1
+    },
+    "sell": {
+     "trades": 476,
+     "netR": -126.5
+    },
+    "inSample": {
+     "trades": 525,
+     "winRate": 33,
+     "netR": -98.6,
+     "profitFactor": 0.68
+    },
+    "unseen": {
+     "trades": 326,
+     "winRate": 30,
+     "netR": -65.1,
+     "profitFactor": 0.67
+    },
+    "passed": false
+   },
+   "stoch_reversal": {
+    "trades": 842,
+    "perWeek": 6.44,
+    "winRate": 33,
+    "inProfit": 38,
+    "netR": -146.5,
+    "avgR": -0.17,
+    "profitFactor": 0.71,
+    "maxDrawdownR": 157.1,
+    "buy": {
+     "trades": 392,
+     "netR": -38.9
+    },
+    "sell": {
+     "trades": 450,
+     "netR": -107.6
+    },
+    "inSample": {
+     "trades": 530,
+     "winRate": 35,
+     "netR": -80,
+     "profitFactor": 0.74
+    },
+    "unseen": {
+     "trades": 312,
+     "winRate": 31,
+     "netR": -66.5,
+     "profitFactor": 0.65
+    },
+    "passed": false
+   },
+   "engulfing_1h": {
+    "trades": 287,
+    "perWeek": 2.19,
+    "winRate": 36,
+    "inProfit": 39,
+    "netR": 7.3,
+    "avgR": 0.03,
+    "profitFactor": 1.04,
+    "maxDrawdownR": 18.6,
+    "buy": {
+     "trades": 157,
+     "netR": 8.2
+    },
+    "sell": {
+     "trades": 130,
+     "netR": -0.9
+    },
+    "inSample": {
+     "trades": 184,
+     "winRate": 38,
+     "netR": 14.4,
+     "profitFactor": 1.14
+    },
+    "unseen": {
+     "trades": 103,
+     "winRate": 32,
+     "netR": -7.1,
+     "profitFactor": 0.89
+    },
+    "passed": false
+   },
+   "engulfing_4h": {
+    "trades": 94,
+    "perWeek": 0.72,
+    "winRate": 15,
+    "inProfit": 49,
+    "netR": 8.2,
+    "avgR": 0.09,
+    "profitFactor": 1.31,
+    "maxDrawdownR": 4,
+    "buy": {
+     "trades": 55,
+     "netR": 8.5
+    },
+    "sell": {
+     "trades": 39,
+     "netR": -0.3
+    },
+    "inSample": {
+     "trades": 62,
+     "winRate": 17,
+     "netR": 6.6,
+     "profitFactor": 1.39
+    },
+    "unseen": {
+     "trades": 32,
+     "winRate": 13,
+     "netR": 1.5,
+     "profitFactor": 1.17
+    },
+    "passed": true
+   },
+   "morning_evening_star": {
+    "trades": 46,
+    "perWeek": 0.35,
+    "winRate": 8,
+    "inProfit": 46,
+    "netR": -0.2,
+    "avgR": 0,
+    "profitFactor": 0.99,
+    "maxDrawdownR": 8.3,
+    "buy": {
+     "trades": 23,
+     "netR": 1.9
+    },
+    "sell": {
+     "trades": 23,
+     "netR": -2.1
+    },
+    "inSample": {
+     "trades": 28,
+     "winRate": 0,
+     "netR": -7.9,
+     "profitFactor": 0.37
+    },
+    "unseen": {
+     "trades": 18,
+     "winRate": 50,
+     "netR": 7.7,
+     "profitFactor": 3.85
+    },
+    "passed": false
+   },
+   "three_soldiers_crows": {
+    "trades": 23,
+    "perWeek": 0.18,
+    "winRate": 44,
+    "inProfit": 48,
+    "netR": 6.2,
+    "avgR": 0.27,
+    "profitFactor": 1.55,
+    "maxDrawdownR": 3.3,
+    "buy": {
+     "trades": 13,
+     "netR": 10.2
+    },
+    "sell": {
+     "trades": 10,
+     "netR": -4
+    },
+    "inSample": {
+     "trades": 17,
+     "winRate": 46,
+     "netR": 4.7,
+     "profitFactor": 1.59
+    },
+    "unseen": {
+     "trades": 6,
+     "winRate": 40,
+     "netR": 1.4,
+     "profitFactor": 1.44
+    },
+    "passed": false
+   },
+   "pin_bar_1h": {
+    "trades": 200,
+    "perWeek": 1.53,
+    "winRate": 34,
+    "inProfit": 41,
+    "netR": 2.4,
+    "avgR": 0.01,
+    "profitFactor": 1.02,
+    "maxDrawdownR": 13,
+    "buy": {
+     "trades": 120,
+     "netR": 7.5
+    },
+    "sell": {
+     "trades": 80,
+     "netR": -5
+    },
+    "inSample": {
+     "trades": 125,
+     "winRate": 36,
+     "netR": 3.5,
+     "profitFactor": 1.05
+    },
+    "unseen": {
+     "trades": 75,
+     "winRate": 32,
+     "netR": -1,
+     "profitFactor": 0.98
+    },
+    "passed": false
+   },
+   "fair_value_gap": {
+    "trades": 264,
+    "perWeek": 2.02,
+    "winRate": 39,
+    "inProfit": 44,
+    "netR": 25.6,
+    "avgR": 0.1,
+    "profitFactor": 1.18,
+    "maxDrawdownR": 15.2,
+    "buy": {
+     "trades": 146,
+     "netR": 19.8
+    },
+    "sell": {
+     "trades": 118,
+     "netR": 5.7
+    },
+    "inSample": {
+     "trades": 172,
+     "winRate": 38,
+     "netR": 11.8,
+     "profitFactor": 1.12
+    },
+    "unseen": {
+     "trades": 92,
+     "winRate": 39,
+     "netR": 13.8,
+     "profitFactor": 1.29
+    },
+    "passed": false
+   },
+   "order_block": {
+    "trades": 226,
+    "perWeek": 1.73,
+    "winRate": 31,
+    "inProfit": 39,
+    "netR": -16.2,
+    "avgR": -0.07,
+    "profitFactor": 0.89,
+    "maxDrawdownR": 20.5,
+    "buy": {
+     "trades": 137,
+     "netR": -11.5
+    },
+    "sell": {
+     "trades": 89,
+     "netR": -4.7
+    },
+    "inSample": {
+     "trades": 141,
+     "winRate": 34,
+     "netR": -2.8,
+     "profitFactor": 0.97
+    },
+    "unseen": {
+     "trades": 85,
+     "winRate": 28,
+     "netR": -13.4,
+     "profitFactor": 0.76
+    },
+    "passed": false
+   },
+   "break_of_structure": {
+    "trades": 333,
+    "perWeek": 2.55,
+    "winRate": 34,
+    "inProfit": 38,
+    "netR": -3,
+    "avgR": -0.01,
+    "profitFactor": 0.99,
+    "maxDrawdownR": 14.9,
+    "buy": {
+     "trades": 193,
+     "netR": -4.1
+    },
+    "sell": {
+     "trades": 140,
+     "netR": 1.1
+    },
+    "inSample": {
+     "trades": 210,
+     "winRate": 35,
+     "netR": 2.8,
+     "profitFactor": 1.02
+    },
+    "unseen": {
+     "trades": 123,
+     "winRate": 34,
+     "netR": -5.8,
+     "profitFactor": 0.93
+    },
+    "passed": false
+   },
+   "liquidity_sweep": {
+    "trades": 567,
+    "perWeek": 4.34,
+    "winRate": 38,
+    "inProfit": 41,
+    "netR": -54.5,
+    "avgR": -0.1,
+    "profitFactor": 0.84,
+    "maxDrawdownR": 59.2,
+    "buy": {
+     "trades": 263,
+     "netR": 1.5
+    },
+    "sell": {
+     "trades": 304,
+     "netR": -56.1
+    },
+    "inSample": {
+     "trades": 348,
+     "winRate": 40,
+     "netR": -18.3,
+     "profitFactor": 0.91
+    },
+    "unseen": {
+     "trades": 219,
+     "winRate": 35,
+     "netR": -36.2,
+     "profitFactor": 0.74
+    },
+    "passed": false
+   },
+   "supply_demand_zone": {
+    "trades": 15,
+    "perWeek": 0.11,
+    "winRate": 17,
+    "inProfit": 27,
+    "netR": -1.9,
+    "avgR": -0.13,
+    "profitFactor": 0.68,
+    "maxDrawdownR": 3.3,
+    "buy": {
+     "trades": 10,
+     "netR": -4.9
+    },
+    "sell": {
+     "trades": 5,
+     "netR": 2.9
+    },
+    "inSample": {
+     "trades": 12,
+     "winRate": 25,
+     "netR": 0.2,
+     "profitFactor": 1.05
+    },
+    "unseen": {
+     "trades": 3,
+     "winRate": 0,
+     "netR": -2.1,
+     "profitFactor": 0
+    },
+    "passed": false
+   }
+  },
+  "USDCHF": {
+   "tm_gold_4h_breakout": {
+    "trades": 91,
+    "perWeek": 0.7,
+    "winRate": 28,
+    "inProfit": 43,
+    "netR": -2.6,
+    "avgR": -0.03,
+    "profitFactor": 0.94,
+    "maxDrawdownR": 10,
+    "buy": {
+     "trades": 55,
+     "netR": -11.9
+    },
+    "sell": {
+     "trades": 36,
+     "netR": 9.2
+    },
+    "inSample": {
+     "trades": 60,
+     "winRate": 31,
+     "netR": -1.3,
+     "profitFactor": 0.96
+    },
+    "unseen": {
+     "trades": 31,
+     "winRate": 20,
+     "netR": -1.3,
+     "profitFactor": 0.91
+    },
+    "passed": false
+   },
+   "tm_gold_15m_breakout": {
+    "trades": 368,
+    "perWeek": 2.81,
+    "winRate": 36,
+    "inProfit": 38,
+    "netR": -22.6,
+    "avgR": -0.06,
+    "profitFactor": 0.91,
+    "maxDrawdownR": 45.4,
+    "buy": {
+     "trades": 184,
+     "netR": -38.7
+    },
+    "sell": {
+     "trades": 184,
+     "netR": 16.1
+    },
+    "inSample": {
+     "trades": 240,
+     "winRate": 37,
+     "netR": -2.7,
+     "profitFactor": 0.98
+    },
+    "unseen": {
+     "trades": 128,
+     "winRate": 33,
+     "netR": -19.8,
+     "profitFactor": 0.79
+    },
+    "passed": false
+   },
+   "tm_gold_pin_bar": {
+    "trades": 90,
+    "perWeek": 0.69,
+    "winRate": 22,
+    "inProfit": 50,
+    "netR": 6.7,
+    "avgR": 0.07,
+    "profitFactor": 1.24,
+    "maxDrawdownR": 7.7,
+    "buy": {
+     "trades": 53,
+     "netR": -1.5
+    },
+    "sell": {
+     "trades": 37,
+     "netR": 8.1
+    },
+    "inSample": {
+     "trades": 55,
+     "winRate": 33,
+     "netR": 6.7,
+     "profitFactor": 1.43
+    },
+    "unseen": {
+     "trades": 35,
+     "winRate": 0,
+     "netR": 0,
+     "profitFactor": 1
+    },
+    "passed": false
+   },
+   "tm_rsi2_pullback": {
+    "trades": 201,
+    "perWeek": 1.54,
+    "winRate": 27,
+    "inProfit": 38,
+    "netR": -22.4,
+    "avgR": -0.11,
+    "profitFactor": 0.81,
+    "maxDrawdownR": 36.1,
+    "buy": {
+     "trades": 98,
+     "netR": -10.7
+    },
+    "sell": {
+     "trades": 103,
+     "netR": -11.7
+    },
+    "inSample": {
+     "trades": 135,
+     "winRate": 24,
+     "netR": -28.1,
+     "profitFactor": 0.67
+    },
+    "unseen": {
+     "trades": 66,
+     "winRate": 33,
+     "netR": 5.7,
+     "profitFactor": 1.17
+    },
+    "passed": false
+   },
+   "ema_9_21_cross": {
+    "trades": 152,
+    "perWeek": 1.16,
+    "winRate": 30,
+    "inProfit": 36,
+    "netR": -12.2,
+    "avgR": -0.08,
+    "profitFactor": 0.87,
+    "maxDrawdownR": 31.2,
+    "buy": {
+     "trades": 72,
+     "netR": 0.4
+    },
+    "sell": {
+     "trades": 80,
+     "netR": -12.6
+    },
+    "inSample": {
+     "trades": 98,
+     "winRate": 32,
+     "netR": -5,
+     "profitFactor": 0.92
+    },
+    "unseen": {
+     "trades": 54,
+     "winRate": 28,
+     "netR": -7.2,
+     "profitFactor": 0.8
+    },
+    "passed": false
+   },
+   "ema_50_200_cross": {
+    "trades": 24,
+    "perWeek": 0.18,
+    "winRate": 15,
+    "inProfit": 29,
+    "netR": -3.8,
+    "avgR": -0.16,
+    "profitFactor": 0.69,
+    "maxDrawdownR": 6.1,
+    "buy": {
+     "trades": 12,
+     "netR": -0.5
+    },
+    "sell": {
+     "trades": 12,
+     "netR": -3.3
+    },
+    "inSample": {
+     "trades": 13,
+     "winRate": 0,
+     "netR": -5,
+     "profitFactor": 0.26
+    },
+    "unseen": {
+     "trades": 11,
+     "winRate": 29,
+     "netR": 1.2,
+     "profitFactor": 1.21
+    },
+    "passed": false
+   },
+   "macd_signal_cross": {
+    "trades": 170,
+    "perWeek": 1.3,
+    "winRate": 30,
+    "inProfit": 36,
+    "netR": -16.7,
+    "avgR": -0.1,
+    "profitFactor": 0.85,
+    "maxDrawdownR": 27.8,
+    "buy": {
+     "trades": 92,
+     "netR": -7.6
+    },
+    "sell": {
+     "trades": 78,
+     "netR": -9.1
+    },
+    "inSample": {
+     "trades": 109,
+     "winRate": 30,
+     "netR": -11.7,
+     "profitFactor": 0.84
+    },
+    "unseen": {
+     "trades": 61,
+     "winRate": 29,
+     "netR": -5,
+     "profitFactor": 0.88
+    },
+    "passed": false
+   },
+   "macd_zero_cross": {
+    "trades": 114,
+    "perWeek": 0.87,
+    "winRate": 25,
+    "inProfit": 41,
+    "netR": -3.4,
+    "avgR": -0.03,
+    "profitFactor": 0.93,
+    "maxDrawdownR": 9.9,
+    "buy": {
+     "trades": 51,
+     "netR": -0.2
+    },
+    "sell": {
+     "trades": 63,
+     "netR": -3.2
+    },
+    "inSample": {
+     "trades": 73,
+     "winRate": 26,
+     "netR": -4.7,
+     "profitFactor": 0.86
+    },
+    "unseen": {
+     "trades": 41,
+     "winRate": 24,
+     "netR": 1.2,
+     "profitFactor": 1.07
+    },
+    "passed": false
+   },
+   "adx_di_cross": {
+    "trades": 164,
+    "perWeek": 1.25,
+    "winRate": 28,
+    "inProfit": 37,
+    "netR": -21.7,
+    "avgR": -0.13,
+    "profitFactor": 0.78,
+    "maxDrawdownR": 35,
+    "buy": {
+     "trades": 92,
+     "netR": -16
+    },
+    "sell": {
+     "trades": 72,
+     "netR": -5.7
+    },
+    "inSample": {
+     "trades": 104,
+     "winRate": 26,
+     "netR": -18.3,
+     "profitFactor": 0.72
+    },
+    "unseen": {
+     "trades": 60,
+     "winRate": 31,
+     "netR": -3.4,
+     "profitFactor": 0.9
+    },
+    "passed": false
+   },
+   "supertrend_flip": {
+    "trades": 90,
+    "perWeek": 0.69,
+    "winRate": 32,
+    "inProfit": 39,
+    "netR": -2.5,
+    "avgR": -0.03,
+    "profitFactor": 0.96,
+    "maxDrawdownR": 21.8,
+    "buy": {
+     "trades": 43,
+     "netR": -8.1
+    },
+    "sell": {
+     "trades": 47,
+     "netR": 5.5
+    },
+    "inSample": {
+     "trades": 57,
+     "winRate": 38,
+     "netR": 4.7,
+     "profitFactor": 1.14
+    },
+    "unseen": {
+     "trades": 33,
+     "winRate": 23,
+     "netR": -7.3,
+     "profitFactor": 0.68
+    },
+    "passed": false
+   },
+   "psar_flip": {
+    "trades": 311,
+    "perWeek": 2.38,
+    "winRate": 29,
+    "inProfit": 35,
+    "netR": -45.7,
+    "avgR": -0.15,
+    "profitFactor": 0.78,
+    "maxDrawdownR": 64.3,
+    "buy": {
+     "trades": 155,
+     "netR": -19.1
+    },
+    "sell": {
+     "trades": 156,
+     "netR": -26.6
+    },
+    "inSample": {
+     "trades": 197,
+     "winRate": 29,
+     "netR": -30.9,
+     "profitFactor": 0.77
+    },
+    "unseen": {
+     "trades": 114,
+     "winRate": 28,
+     "netR": -14.8,
+     "profitFactor": 0.8
+    },
+    "passed": false
+   },
+   "ichimoku_tk_cross": {
+    "trades": 72,
+    "perWeek": 0.55,
+    "winRate": 25,
+    "inProfit": 47,
+    "netR": 5.2,
+    "avgR": 0.07,
+    "profitFactor": 1.19,
+    "maxDrawdownR": 7.2,
+    "buy": {
+     "trades": 34,
+     "netR": 1.2
+    },
+    "sell": {
+     "trades": 38,
+     "netR": 4.1
+    },
+    "inSample": {
+     "trades": 45,
+     "winRate": 35,
+     "netR": 8.4,
+     "profitFactor": 1.56
+    },
+    "unseen": {
+     "trades": 27,
+     "winRate": 9,
+     "netR": -3.1,
+     "profitFactor": 0.75
+    },
+    "passed": false
+   },
+   "ema20_pullback": {
+    "trades": 317,
+    "perWeek": 2.42,
+    "winRate": 30,
+    "inProfit": 36,
+    "netR": -36.9,
+    "avgR": -0.12,
+    "profitFactor": 0.82,
+    "maxDrawdownR": 52.1,
+    "buy": {
+     "trades": 150,
+     "netR": -5.8
+    },
+    "sell": {
+     "trades": 167,
+     "netR": -31.1
+    },
+    "inSample": {
+     "trades": 202,
+     "winRate": 28,
+     "netR": -31.9,
+     "profitFactor": 0.76
+    },
+    "unseen": {
+     "trades": 115,
+     "winRate": 32,
+     "netR": -5,
+     "profitFactor": 0.93
+    },
+    "passed": false
+   },
+   "stoch_trend_pullback": {
+    "trades": 215,
+    "perWeek": 1.64,
+    "winRate": 28,
+    "inProfit": 32,
+    "netR": -41.3,
+    "avgR": -0.19,
+    "profitFactor": 0.71,
+    "maxDrawdownR": 46.7,
+    "buy": {
+     "trades": 97,
+     "netR": -19.4
+    },
+    "sell": {
+     "trades": 118,
+     "netR": -21.9
+    },
+    "inSample": {
+     "trades": 144,
+     "winRate": 25,
+     "netR": -36.5,
+     "profitFactor": 0.63
+    },
+    "unseen": {
+     "trades": 71,
+     "winRate": 33,
+     "netR": -4.8,
+     "profitFactor": 0.89
+    },
+    "passed": false
+   },
+   "donchian_20": {
+    "trades": 248,
+    "perWeek": 1.9,
+    "winRate": 32,
+    "inProfit": 38,
+    "netR": -18.6,
+    "avgR": -0.08,
+    "profitFactor": 0.88,
+    "maxDrawdownR": 41.4,
+    "buy": {
+     "trades": 125,
+     "netR": -25.5
+    },
+    "sell": {
+     "trades": 123,
+     "netR": 6.9
+    },
+    "inSample": {
+     "trades": 158,
+     "winRate": 34,
+     "netR": -4.8,
+     "profitFactor": 0.95
+    },
+    "unseen": {
+     "trades": 90,
+     "winRate": 27,
+     "netR": -13.9,
+     "profitFactor": 0.77
+    },
+    "passed": false
+   },
+   "london_breakout": {
+    "trades": 514,
+    "perWeek": 3.93,
+    "winRate": 34,
+    "inProfit": 34,
+    "netR": -101.5,
+    "avgR": -0.2,
+    "profitFactor": 0.75,
+    "maxDrawdownR": 106.8,
+    "buy": {
+     "trades": 262,
+     "netR": -46.8
+    },
+    "sell": {
+     "trades": 252,
+     "netR": -54.7
+    },
+    "inSample": {
+     "trades": 325,
+     "winRate": 35,
+     "netR": -51.9,
+     "profitFactor": 0.8
+    },
+    "unseen": {
+     "trades": 189,
+     "winRate": 33,
+     "netR": -49.7,
+     "profitFactor": 0.68
+    },
+    "passed": false
+   },
+   "ny_opening_range": {
+    "trades": 519,
+    "perWeek": 3.97,
+    "winRate": 30,
+    "inProfit": 32,
+    "netR": -110.2,
+    "avgR": -0.21,
+    "profitFactor": 0.7,
+    "maxDrawdownR": 114.3,
+    "buy": {
+     "trades": 284,
+     "netR": -72.8
+    },
+    "sell": {
+     "trades": 235,
+     "netR": -37.4
+    },
+    "inSample": {
+     "trades": 329,
+     "winRate": 31,
+     "netR": -59.4,
+     "profitFactor": 0.74
+    },
+    "unseen": {
+     "trades": 190,
+     "winRate": 28,
+     "netR": -50.9,
+     "profitFactor": 0.65
+    },
+    "passed": false
+   },
+   "bollinger_squeeze": {
+    "trades": 235,
+    "perWeek": 1.8,
+    "winRate": 30,
+    "inProfit": 37,
+    "netR": -27.6,
+    "avgR": -0.12,
+    "profitFactor": 0.82,
+    "maxDrawdownR": 34.5,
+    "buy": {
+     "trades": 121,
+     "netR": -18.5
+    },
+    "sell": {
+     "trades": 114,
+     "netR": -9.1
+    },
+    "inSample": {
+     "trades": 151,
+     "winRate": 28,
+     "netR": -28.1,
+     "profitFactor": 0.73
+    },
+    "unseen": {
+     "trades": 84,
+     "winRate": 35,
+     "netR": 0.5,
+     "profitFactor": 1.01
+    },
+    "passed": false
+   },
+   "inside_bar_breakout": {
+    "trades": 41,
+    "perWeek": 0.31,
+    "winRate": 27,
+    "inProfit": 49,
+    "netR": 1.2,
+    "avgR": 0.03,
+    "profitFactor": 1.09,
+    "maxDrawdownR": 3.5,
+    "buy": {
+     "trades": 15,
+     "netR": 0.8
+    },
+    "sell": {
+     "trades": 26,
+     "netR": 0.4
+    },
+    "inSample": {
+     "trades": 28,
+     "winRate": 30,
+     "netR": 0.8,
+     "profitFactor": 1.07
+    },
+    "unseen": {
+     "trades": 13,
+     "winRate": 0,
+     "netR": 0.5,
+     "profitFactor": 1.16
+    },
+    "passed": false
+   },
+   "keltner_breakout": {
+    "trades": 173,
+    "perWeek": 1.32,
+    "winRate": 37,
+    "inProfit": 42,
+    "netR": 10.9,
+    "avgR": 0.06,
+    "profitFactor": 1.11,
+    "maxDrawdownR": 15,
+    "buy": {
+     "trades": 88,
+     "netR": -14.8
+    },
+    "sell": {
+     "trades": 85,
+     "netR": 25.8
+    },
+    "inSample": {
+     "trades": 113,
+     "winRate": 41,
+     "netR": 18.3,
+     "profitFactor": 1.29
+    },
+    "unseen": {
+     "trades": 60,
+     "winRate": 27,
+     "netR": -7.3,
+     "profitFactor": 0.81
+    },
+    "passed": false
+   },
+   "prev_day_breakout": {
+    "trades": 200,
+    "perWeek": 1.53,
+    "winRate": 34,
+    "inProfit": 39,
+    "netR": -3.4,
+    "avgR": -0.02,
+    "profitFactor": 0.97,
+    "maxDrawdownR": 24.1,
+    "buy": {
+     "trades": 100,
+     "netR": -13.2
+    },
+    "sell": {
+     "trades": 100,
+     "netR": 9.7
+    },
+    "inSample": {
+     "trades": 127,
+     "winRate": 36,
+     "netR": 5.8,
+     "profitFactor": 1.07
+    },
+    "unseen": {
+     "trades": 73,
+     "winRate": 30,
+     "netR": -9.2,
+     "profitFactor": 0.81
+    },
+    "passed": false
+   },
+   "rsi_30_70": {
+    "trades": 368,
+    "perWeek": 2.81,
+    "winRate": 33,
+    "inProfit": 38,
+    "netR": -60.9,
+    "avgR": -0.17,
+    "profitFactor": 0.71,
+    "maxDrawdownR": 63.3,
+    "buy": {
+     "trades": 186,
+     "netR": -27.8
+    },
+    "sell": {
+     "trades": 182,
+     "netR": -33.2
+    },
+    "inSample": {
+     "trades": 240,
+     "winRate": 30,
+     "netR": -49.8,
+     "profitFactor": 0.64
+    },
+    "unseen": {
+     "trades": 128,
+     "winRate": 39,
+     "netR": -11.2,
+     "profitFactor": 0.84
+    },
+    "passed": false
+   },
+   "bollinger_reversal": {
+    "trades": 723,
+    "perWeek": 5.53,
+    "winRate": 35,
+    "inProfit": 41,
+    "netR": -88.3,
+    "avgR": -0.12,
+    "profitFactor": 0.78,
+    "maxDrawdownR": 96.6,
+    "buy": {
+     "trades": 349,
+     "netR": -37.5
+    },
+    "sell": {
+     "trades": 374,
+     "netR": -50.8
+    },
+    "inSample": {
+     "trades": 450,
+     "winRate": 34,
+     "netR": -51.8,
+     "profitFactor": 0.79
+    },
+    "unseen": {
+     "trades": 273,
+     "winRate": 36,
+     "netR": -36.5,
+     "profitFactor": 0.76
+    },
+    "passed": false
+   },
+   "cci_reversal": {
+    "trades": 832,
+    "perWeek": 6.36,
+    "winRate": 35,
+    "inProfit": 41,
+    "netR": -100.5,
+    "avgR": -0.12,
+    "profitFactor": 0.78,
+    "maxDrawdownR": 102.1,
+    "buy": {
+     "trades": 402,
+     "netR": -31.4
+    },
+    "sell": {
+     "trades": 430,
+     "netR": -69.1
+    },
+    "inSample": {
+     "trades": 530,
+     "winRate": 34,
+     "netR": -76.5,
+     "profitFactor": 0.74
+    },
+    "unseen": {
+     "trades": 302,
+     "winRate": 38,
+     "netR": -24,
+     "profitFactor": 0.85
+    },
+    "passed": false
+   },
+   "stoch_reversal": {
+    "trades": 856,
+    "perWeek": 6.55,
+    "winRate": 37,
+    "inProfit": 43,
+    "netR": -80.8,
+    "avgR": -0.09,
+    "profitFactor": 0.83,
+    "maxDrawdownR": 89.3,
+    "buy": {
+     "trades": 400,
+     "netR": -22.6
+    },
+    "sell": {
+     "trades": 456,
+     "netR": -58.2
+    },
+    "inSample": {
+     "trades": 544,
+     "winRate": 35,
+     "netR": -58.1,
+     "profitFactor": 0.8
+    },
+    "unseen": {
+     "trades": 312,
+     "winRate": 39,
+     "netR": -22.6,
+     "profitFactor": 0.87
+    },
+    "passed": false
+   },
+   "engulfing_1h": {
+    "trades": 281,
+    "perWeek": 2.15,
+    "winRate": 32,
+    "inProfit": 36,
+    "netR": -25.6,
+    "avgR": -0.09,
+    "profitFactor": 0.86,
+    "maxDrawdownR": 56.9,
+    "buy": {
+     "trades": 137,
+     "netR": -25.8
+    },
+    "sell": {
+     "trades": 144,
+     "netR": 0.2
+    },
+    "inSample": {
+     "trades": 181,
+     "winRate": 33,
+     "netR": -15.8,
+     "profitFactor": 0.87
+    },
+    "unseen": {
+     "trades": 100,
+     "winRate": 30,
+     "netR": -9.8,
+     "profitFactor": 0.85
+    },
+    "passed": false
+   },
+   "engulfing_4h": {
+    "trades": 83,
+    "perWeek": 0.63,
+    "winRate": 22,
+    "inProfit": 52,
+    "netR": 9.9,
+    "avgR": 0.12,
+    "profitFactor": 1.39,
+    "maxDrawdownR": 6.3,
+    "buy": {
+     "trades": 43,
+     "netR": 1.6
+    },
+    "sell": {
+     "trades": 40,
+     "netR": 8.3
+    },
+    "inSample": {
+     "trades": 51,
+     "winRate": 25,
+     "netR": 4.1,
+     "profitFactor": 1.25
+    },
+    "unseen": {
+     "trades": 32,
+     "winRate": 14,
+     "netR": 5.8,
+     "profitFactor": 1.66
+    },
+    "passed": true
+   },
+   "morning_evening_star": {
+    "trades": 45,
+    "perWeek": 0.34,
+    "winRate": 11,
+    "inProfit": 56,
+    "netR": 5.7,
+    "avgR": 0.13,
+    "profitFactor": 1.52,
+    "maxDrawdownR": 1.9,
+    "buy": {
+     "trades": 24,
+     "netR": -0.9
+    },
+    "sell": {
+     "trades": 21,
+     "netR": 6.6
+    },
+    "inSample": {
+     "trades": 26,
+     "winRate": 0,
+     "netR": 0.5,
+     "profitFactor": 1.07
+    },
+    "unseen": {
+     "trades": 19,
+     "winRate": 50,
+     "netR": 5.2,
+     "profitFactor": 2.58
+    },
+    "passed": false
+   },
+   "three_soldiers_crows": {
+    "trades": 19,
+    "perWeek": 0.15,
+    "winRate": 38,
+    "inProfit": 37,
+    "netR": -0.1,
+    "avgR": -0.01,
+    "profitFactor": 0.99,
+    "maxDrawdownR": 5.5,
+    "buy": {
+     "trades": 10,
+     "netR": -5.4
+    },
+    "sell": {
+     "trades": 9,
+     "netR": 5.2
+    },
+    "inSample": {
+     "trades": 12,
+     "winRate": 44,
+     "netR": 1.5,
+     "profitFactor": 1.24
+    },
+    "unseen": {
+     "trades": 7,
+     "winRate": 29,
+     "netR": -1.7,
+     "profitFactor": 0.7
+    },
+    "passed": false
+   },
+   "pin_bar_1h": {
+    "trades": 207,
+    "perWeek": 1.58,
+    "winRate": 32,
+    "inProfit": 37,
+    "netR": -12.9,
+    "avgR": -0.06,
+    "profitFactor": 0.9,
+    "maxDrawdownR": 23.3,
+    "buy": {
+     "trades": 111,
+     "netR": 1.7
+    },
+    "sell": {
+     "trades": 96,
+     "netR": -14.6
+    },
+    "inSample": {
+     "trades": 123,
+     "winRate": 33,
+     "netR": -4.8,
+     "profitFactor": 0.94
+    },
+    "unseen": {
+     "trades": 84,
+     "winRate": 29,
+     "netR": -8.1,
+     "profitFactor": 0.84
+    },
+    "passed": false
+   },
+   "fair_value_gap": {
+    "trades": 304,
+    "perWeek": 2.32,
+    "winRate": 32,
+    "inProfit": 38,
+    "netR": -18.5,
+    "avgR": -0.06,
+    "profitFactor": 0.9,
+    "maxDrawdownR": 41.5,
+    "buy": {
+     "trades": 143,
+     "netR": -6.5
+    },
+    "sell": {
+     "trades": 161,
+     "netR": -12
+    },
+    "inSample": {
+     "trades": 200,
+     "winRate": 33,
+     "netR": -9.7,
+     "profitFactor": 0.92
+    },
+    "unseen": {
+     "trades": 104,
+     "winRate": 31,
+     "netR": -8.8,
+     "profitFactor": 0.87
+    },
+    "passed": false
+   },
+   "order_block": {
+    "trades": 216,
+    "perWeek": 1.65,
+    "winRate": 35,
+    "inProfit": 42,
+    "netR": 7.1,
+    "avgR": 0.03,
+    "profitFactor": 1.06,
+    "maxDrawdownR": 18.2,
+    "buy": {
+     "trades": 108,
+     "netR": -8.7
+    },
+    "sell": {
+     "trades": 108,
+     "netR": 15.7
+    },
+    "inSample": {
+     "trades": 134,
+     "winRate": 36,
+     "netR": 6.5,
+     "profitFactor": 1.08
+    },
+    "unseen": {
+     "trades": 82,
+     "winRate": 34,
+     "netR": 0.5,
+     "profitFactor": 1.01
+    },
+    "passed": false
+   },
+   "break_of_structure": {
+    "trades": 319,
+    "perWeek": 2.44,
+    "winRate": 31,
+    "inProfit": 38,
+    "netR": -23.8,
+    "avgR": -0.07,
+    "profitFactor": 0.88,
+    "maxDrawdownR": 43.8,
+    "buy": {
+     "trades": 161,
+     "netR": -24.6
+    },
+    "sell": {
+     "trades": 158,
+     "netR": 0.8
+    },
+    "inSample": {
+     "trades": 195,
+     "winRate": 31,
+     "netR": -17.4,
+     "profitFactor": 0.86
+    },
+    "unseen": {
+     "trades": 124,
+     "winRate": 32,
+     "netR": -6.4,
+     "profitFactor": 0.92
+    },
+    "passed": false
+   },
+   "liquidity_sweep": {
+    "trades": 550,
+    "perWeek": 4.21,
+    "winRate": 35,
+    "inProfit": 38,
+    "netR": -98.2,
+    "avgR": -0.18,
+    "profitFactor": 0.72,
+    "maxDrawdownR": 98.7,
+    "buy": {
+     "trades": 261,
+     "netR": -31.8
+    },
+    "sell": {
+     "trades": 289,
+     "netR": -66.5
+    },
+    "inSample": {
+     "trades": 347,
+     "winRate": 36,
+     "netR": -57.7,
+     "profitFactor": 0.74
+    },
+    "unseen": {
+     "trades": 203,
+     "winRate": 34,
+     "netR": -40.5,
+     "profitFactor": 0.69
+    },
+    "passed": false
+   },
+   "supply_demand_zone": {
+    "trades": 5,
+    "perWeek": 0.04,
+    "winRate": null,
+    "inProfit": 40,
+    "netR": -0.4,
+    "avgR": -0.09,
+    "profitFactor": 0.65,
+    "maxDrawdownR": 0.8,
+    "buy": {
+     "trades": 1,
+     "netR": -0.2
+    },
+    "sell": {
+     "trades": 4,
+     "netR": -0.2
+    },
+    "inSample": {
+     "trades": 3,
+     "winRate": null,
+     "netR": -0.1,
+     "profitFactor": 0.64
+    },
+    "unseen": {
+     "trades": 2,
+     "winRate": null,
+     "netR": -0.3,
+     "profitFactor": 0.65
+    },
+    "passed": false
+   }
+  },
+  "NZDUSD": {
+   "tm_gold_4h_breakout": {
+    "trades": 95,
+    "perWeek": 0.73,
+    "winRate": 25,
+    "inProfit": 40,
+    "netR": -9,
+    "avgR": -0.1,
+    "profitFactor": 0.81,
+    "maxDrawdownR": 13.8,
+    "buy": {
+     "trades": 35,
+     "netR": -5.3
+    },
+    "sell": {
+     "trades": 60,
+     "netR": -3.7
+    },
+    "inSample": {
+     "trades": 63,
+     "winRate": 27,
+     "netR": -8.3,
+     "profitFactor": 0.75
+    },
+    "unseen": {
+     "trades": 32,
+     "winRate": 20,
+     "netR": -0.7,
+     "profitFactor": 0.95
+    },
+    "passed": false
+   },
+   "tm_gold_15m_breakout": {
+    "trades": 366,
+    "perWeek": 2.8,
+    "winRate": 32,
+    "inProfit": 36,
+    "netR": -55.4,
+    "avgR": -0.15,
+    "profitFactor": 0.8,
+    "maxDrawdownR": 71.5,
+    "buy": {
+     "trades": 143,
+     "netR": -35.1
+    },
+    "sell": {
+     "trades": 223,
+     "netR": -20.3
+    },
+    "inSample": {
+     "trades": 227,
+     "winRate": 29,
+     "netR": -54.6,
+     "profitFactor": 0.69
+    },
+    "unseen": {
+     "trades": 139,
+     "winRate": 37,
+     "netR": -0.9,
+     "profitFactor": 0.99
+    },
+    "passed": false
+   },
+   "tm_gold_pin_bar": {
+    "trades": 95,
+    "perWeek": 0.73,
+    "winRate": 11,
+    "inProfit": 42,
+    "netR": -5.5,
+    "avgR": -0.06,
+    "profitFactor": 0.83,
+    "maxDrawdownR": 11.2,
+    "buy": {
+     "trades": 43,
+     "netR": -14.3
+    },
+    "sell": {
+     "trades": 52,
+     "netR": 8.8
+    },
+    "inSample": {
+     "trades": 62,
+     "winRate": 18,
+     "netR": -0.3,
+     "profitFactor": 0.98
+    },
+    "unseen": {
+     "trades": 33,
+     "winRate": 0,
+     "netR": -5.2,
+     "profitFactor": 0.6
+    },
+    "passed": false
+   },
+   "tm_rsi2_pullback": {
+    "trades": 184,
+    "perWeek": 1.41,
+    "winRate": 27,
+    "inProfit": 43,
+    "netR": -11.1,
+    "avgR": -0.06,
+    "profitFactor": 0.89,
+    "maxDrawdownR": 36.5,
+    "buy": {
+     "trades": 87,
+     "netR": -12.1
+    },
+    "sell": {
+     "trades": 97,
+     "netR": 1
+    },
+    "inSample": {
+     "trades": 117,
+     "winRate": 31,
+     "netR": 0.1,
+     "profitFactor": 1
+    },
+    "unseen": {
+     "trades": 67,
+     "winRate": 21,
+     "netR": -11.3,
+     "profitFactor": 0.73
+    },
+    "passed": false
+   },
+   "ema_9_21_cross": {
+    "trades": 169,
+    "perWeek": 1.29,
+    "winRate": 30,
+    "inProfit": 37,
+    "netR": -16.8,
+    "avgR": -0.1,
+    "profitFactor": 0.85,
+    "maxDrawdownR": 44,
+    "buy": {
+     "trades": 66,
+     "netR": -14.4
+    },
+    "sell": {
+     "trades": 103,
+     "netR": -2.4
+    },
+    "inSample": {
+     "trades": 105,
+     "winRate": 34,
+     "netR": -2.5,
+     "profitFactor": 0.96
+    },
+    "unseen": {
+     "trades": 64,
+     "winRate": 25,
+     "netR": -14.3,
+     "profitFactor": 0.68
+    },
+    "passed": false
+   },
+   "ema_50_200_cross": {
+    "trades": 21,
+    "perWeek": 0.16,
+    "winRate": 38,
+    "inProfit": 48,
+    "netR": 1.4,
+    "avgR": 0.07,
+    "profitFactor": 1.16,
+    "maxDrawdownR": 2.9,
+    "buy": {
+     "trades": 12,
+     "netR": 0.6
+    },
+    "sell": {
+     "trades": 9,
+     "netR": 0.8
+    },
+    "inSample": {
+     "trades": 13,
+     "winRate": 20,
+     "netR": 0.2,
+     "profitFactor": 1.04
+    },
+    "unseen": {
+     "trades": 8,
+     "winRate": 67,
+     "netR": 1.1,
+     "profitFactor": 1.38
+    },
+    "passed": false
+   },
+   "macd_signal_cross": {
+    "trades": 146,
+    "perWeek": 1.12,
+    "winRate": 33,
+    "inProfit": 42,
+    "netR": -3.7,
+    "avgR": -0.03,
+    "profitFactor": 0.96,
+    "maxDrawdownR": 19.5,
+    "buy": {
+     "trades": 59,
+     "netR": -11.9
+    },
+    "sell": {
+     "trades": 87,
+     "netR": 8.2
+    },
+    "inSample": {
+     "trades": 94,
+     "winRate": 34,
+     "netR": -4.3,
+     "profitFactor": 0.93
+    },
+    "unseen": {
+     "trades": 52,
+     "winRate": 33,
+     "netR": 0.6,
+     "profitFactor": 1.02
+    },
+    "passed": false
+   },
+   "macd_zero_cross": {
+    "trades": 100,
+    "perWeek": 0.76,
+    "winRate": 16,
+    "inProfit": 54,
+    "netR": 5.2,
+    "avgR": 0.05,
+    "profitFactor": 1.12,
+    "maxDrawdownR": 7.2,
+    "buy": {
+     "trades": 50,
+     "netR": -4.2
+    },
+    "sell": {
+     "trades": 50,
+     "netR": 9.4
+    },
+    "inSample": {
+     "trades": 64,
+     "winRate": 13,
+     "netR": 9.3,
+     "profitFactor": 1.41
+    },
+    "unseen": {
+     "trades": 36,
+     "winRate": 19,
+     "netR": -4.1,
+     "profitFactor": 0.79
+    },
+    "passed": false
+   },
+   "adx_di_cross": {
+    "trades": 148,
+    "perWeek": 1.13,
+    "winRate": 35,
+    "inProfit": 38,
+    "netR": -5.6,
+    "avgR": -0.04,
+    "profitFactor": 0.94,
+    "maxDrawdownR": 21.4,
+    "buy": {
+     "trades": 84,
+     "netR": -13.8
+    },
+    "sell": {
+     "trades": 64,
+     "netR": 8.2
+    },
+    "inSample": {
+     "trades": 88,
+     "winRate": 32,
+     "netR": -11.8,
+     "profitFactor": 0.81
+    },
+    "unseen": {
+     "trades": 60,
+     "winRate": 41,
+     "netR": 6.2,
+     "profitFactor": 1.21
+    },
+    "passed": false
+   },
+   "supertrend_flip": {
+    "trades": 112,
+    "perWeek": 0.86,
+    "winRate": 28,
+    "inProfit": 33,
+    "netR": -18.9,
+    "avgR": -0.17,
+    "profitFactor": 0.76,
+    "maxDrawdownR": 35.9,
+    "buy": {
+     "trades": 44,
+     "netR": -17.5
+    },
+    "sell": {
+     "trades": 68,
+     "netR": -1.4
+    },
+    "inSample": {
+     "trades": 72,
+     "winRate": 31,
+     "netR": -7.2,
+     "profitFactor": 0.86
+    },
+    "unseen": {
+     "trades": 40,
+     "winRate": 24,
+     "netR": -11.7,
+     "profitFactor": 0.61
+    },
+    "passed": false
+   },
+   "psar_flip": {
+    "trades": 316,
+    "perWeek": 2.42,
+    "winRate": 32,
+    "inProfit": 37,
+    "netR": -23.1,
+    "avgR": -0.07,
+    "profitFactor": 0.89,
+    "maxDrawdownR": 44.2,
+    "buy": {
+     "trades": 138,
+     "netR": -37.6
+    },
+    "sell": {
+     "trades": 178,
+     "netR": 14.5
+    },
+    "inSample": {
+     "trades": 208,
+     "winRate": 29,
+     "netR": -31.9,
+     "profitFactor": 0.77
+    },
+    "unseen": {
+     "trades": 108,
+     "winRate": 37,
+     "netR": 8.8,
+     "profitFactor": 1.14
+    },
+    "passed": false
+   },
+   "ichimoku_tk_cross": {
+    "trades": 70,
+    "perWeek": 0.54,
+    "winRate": 14,
+    "inProfit": 56,
+    "netR": 2.5,
+    "avgR": 0.04,
+    "profitFactor": 1.09,
+    "maxDrawdownR": 7.5,
+    "buy": {
+     "trades": 31,
+     "netR": -7
+    },
+    "sell": {
+     "trades": 39,
+     "netR": 9.5
+    },
+    "inSample": {
+     "trades": 37,
+     "winRate": 7,
+     "netR": 0.9,
+     "profitFactor": 1.06
+    },
+    "unseen": {
+     "trades": 33,
+     "winRate": 23,
+     "netR": 1.6,
+     "profitFactor": 1.14
+    },
+    "passed": false
+   },
+   "ema20_pullback": {
+    "trades": 303,
+    "perWeek": 2.32,
+    "winRate": 35,
+    "inProfit": 40,
+    "netR": 0.9,
+    "avgR": 0,
+    "profitFactor": 1.01,
+    "maxDrawdownR": 34.9,
+    "buy": {
+     "trades": 132,
+     "netR": -20.2
+    },
+    "sell": {
+     "trades": 171,
+     "netR": 21.1
+    },
+    "inSample": {
+     "trades": 183,
+     "winRate": 36,
+     "netR": 3.1,
+     "profitFactor": 1.03
+    },
+    "unseen": {
+     "trades": 120,
+     "winRate": 35,
+     "netR": -2.2,
+     "profitFactor": 0.97
+    },
+    "passed": false
+   },
+   "stoch_trend_pullback": {
+    "trades": 228,
+    "perWeek": 1.74,
+    "winRate": 32,
+    "inProfit": 38,
+    "netR": -15.2,
+    "avgR": -0.07,
+    "profitFactor": 0.89,
+    "maxDrawdownR": 34.9,
+    "buy": {
+     "trades": 99,
+     "netR": -18.4
+    },
+    "sell": {
+     "trades": 129,
+     "netR": 3.2
+    },
+    "inSample": {
+     "trades": 147,
+     "winRate": 33,
+     "netR": -7.4,
+     "profitFactor": 0.92
+    },
+    "unseen": {
+     "trades": 81,
+     "winRate": 29,
+     "netR": -7.8,
+     "profitFactor": 0.85
+    },
+    "passed": false
+   },
+   "donchian_20": {
+    "trades": 267,
+    "perWeek": 2.04,
+    "winRate": 31,
+    "inProfit": 36,
+    "netR": -29,
+    "avgR": -0.11,
+    "profitFactor": 0.84,
+    "maxDrawdownR": 46,
+    "buy": {
+     "trades": 104,
+     "netR": -16
+    },
+    "sell": {
+     "trades": 163,
+     "netR": -12.9
+    },
+    "inSample": {
+     "trades": 167,
+     "winRate": 31,
+     "netR": -18.4,
+     "profitFactor": 0.84
+    },
+    "unseen": {
+     "trades": 100,
+     "winRate": 30,
+     "netR": -10.6,
+     "profitFactor": 0.84
+    },
+    "passed": false
+   },
+   "london_breakout": {
+    "trades": 392,
+    "perWeek": 3,
+    "winRate": 36,
+    "inProfit": 36,
+    "netR": -58.8,
+    "avgR": -0.15,
+    "profitFactor": 0.81,
+    "maxDrawdownR": 60.6,
+    "buy": {
+     "trades": 200,
+     "netR": -32.6
+    },
+    "sell": {
+     "trades": 192,
+     "netR": -26.2
+    },
+    "inSample": {
+     "trades": 238,
+     "winRate": 35,
+     "netR": -41.6,
+     "profitFactor": 0.78
+    },
+    "unseen": {
+     "trades": 154,
+     "winRate": 38,
+     "netR": -17.2,
+     "profitFactor": 0.85
+    },
+    "passed": false
+   },
+   "ny_opening_range": {
+    "trades": 538,
+    "perWeek": 4.11,
+    "winRate": 31,
+    "inProfit": 35,
+    "netR": -111,
+    "avgR": -0.21,
+    "profitFactor": 0.72,
+    "maxDrawdownR": 118.2,
+    "buy": {
+     "trades": 256,
+     "netR": -100.3
+    },
+    "sell": {
+     "trades": 282,
+     "netR": -10.7
+    },
+    "inSample": {
+     "trades": 338,
+     "winRate": 29,
+     "netR": -89.4,
+     "profitFactor": 0.65
+    },
+    "unseen": {
+     "trades": 200,
+     "winRate": 36,
+     "netR": -21.6,
+     "profitFactor": 0.84
+    },
+    "passed": false
+   },
+   "bollinger_squeeze": {
+    "trades": 224,
+    "perWeek": 1.71,
+    "winRate": 35,
+    "inProfit": 39,
+    "netR": -2.9,
+    "avgR": -0.01,
+    "profitFactor": 0.98,
+    "maxDrawdownR": 25.8,
+    "buy": {
+     "trades": 99,
+     "netR": -21.6
+    },
+    "sell": {
+     "trades": 125,
+     "netR": 18.7
+    },
+    "inSample": {
+     "trades": 140,
+     "winRate": 36,
+     "netR": 4.8,
+     "profitFactor": 1.06
+    },
+    "unseen": {
+     "trades": 84,
+     "winRate": 32,
+     "netR": -7.6,
+     "profitFactor": 0.86
+    },
+    "passed": false
+   },
+   "inside_bar_breakout": {
+    "trades": 51,
+    "perWeek": 0.39,
+    "winRate": 20,
+    "inProfit": 49,
+    "netR": -0.7,
+    "avgR": -0.01,
+    "profitFactor": 0.95,
+    "maxDrawdownR": 5.5,
+    "buy": {
+     "trades": 15,
+     "netR": -0.2
+    },
+    "sell": {
+     "trades": 36,
+     "netR": -0.6
+    },
+    "inSample": {
+     "trades": 29,
+     "winRate": 17,
+     "netR": -1,
+     "profitFactor": 0.89
+    },
+    "unseen": {
+     "trades": 22,
+     "winRate": 25,
+     "netR": 0.2,
+     "profitFactor": 1.03
+    },
+    "passed": false
+   },
+   "keltner_breakout": {
+    "trades": 186,
+    "perWeek": 1.42,
+    "winRate": 31,
+    "inProfit": 38,
+    "netR": -16.3,
+    "avgR": -0.09,
+    "profitFactor": 0.86,
+    "maxDrawdownR": 25.1,
+    "buy": {
+     "trades": 73,
+     "netR": -8.1
+    },
+    "sell": {
+     "trades": 113,
+     "netR": -8.1
+    },
+    "inSample": {
+     "trades": 114,
+     "winRate": 33,
+     "netR": -4,
+     "profitFactor": 0.94
+    },
+    "unseen": {
+     "trades": 72,
+     "winRate": 29,
+     "netR": -12.2,
+     "profitFactor": 0.74
+    },
+    "passed": false
+   },
+   "prev_day_breakout": {
+    "trades": 210,
+    "perWeek": 1.61,
+    "winRate": 29,
+    "inProfit": 33,
+    "netR": -34.7,
+    "avgR": -0.17,
+    "profitFactor": 0.76,
+    "maxDrawdownR": 44.4,
+    "buy": {
+     "trades": 85,
+     "netR": -23.9
+    },
+    "sell": {
+     "trades": 125,
+     "netR": -10.9
+    },
+    "inSample": {
+     "trades": 132,
+     "winRate": 28,
+     "netR": -27.5,
+     "profitFactor": 0.71
+    },
+    "unseen": {
+     "trades": 78,
+     "winRate": 31,
+     "netR": -7.2,
+     "profitFactor": 0.85
+    },
+    "passed": false
+   },
+   "rsi_30_70": {
+    "trades": 381,
+    "perWeek": 2.91,
+    "winRate": 32,
+    "inProfit": 38,
+    "netR": -78.6,
+    "avgR": -0.21,
+    "profitFactor": 0.65,
+    "maxDrawdownR": 84.2,
+    "buy": {
+     "trades": 216,
+     "netR": -55.1
+    },
+    "sell": {
+     "trades": 165,
+     "netR": -23.5
+    },
+    "inSample": {
+     "trades": 233,
+     "winRate": 29,
+     "netR": -54.5,
+     "profitFactor": 0.61
+    },
+    "unseen": {
+     "trades": 148,
+     "winRate": 37,
+     "netR": -24.1,
+     "profitFactor": 0.72
+    },
+    "passed": false
+   },
+   "bollinger_reversal": {
+    "trades": 745,
+    "perWeek": 5.7,
+    "winRate": 40,
+    "inProfit": 44,
+    "netR": -46.9,
+    "avgR": -0.06,
+    "profitFactor": 0.88,
+    "maxDrawdownR": 54.8,
+    "buy": {
+     "trades": 411,
+     "netR": -51.6
+    },
+    "sell": {
+     "trades": 334,
+     "netR": 4.7
+    },
+    "inSample": {
+     "trades": 470,
+     "winRate": 38,
+     "netR": -39.5,
+     "profitFactor": 0.84
+    },
+    "unseen": {
+     "trades": 275,
+     "winRate": 42,
+     "netR": -7.4,
+     "profitFactor": 0.95
+    },
+    "passed": false
+   },
+   "cci_reversal": {
+    "trades": 871,
+    "perWeek": 6.66,
+    "winRate": 35,
+    "inProfit": 39,
+    "netR": -134.8,
+    "avgR": -0.15,
+    "profitFactor": 0.73,
+    "maxDrawdownR": 137,
+    "buy": {
+     "trades": 493,
+     "netR": -112.5
+    },
+    "sell": {
+     "trades": 378,
+     "netR": -22.3
+    },
+    "inSample": {
+     "trades": 546,
+     "winRate": 34,
+     "netR": -90,
+     "profitFactor": 0.72
+    },
+    "unseen": {
+     "trades": 325,
+     "winRate": 35,
+     "netR": -44.8,
+     "profitFactor": 0.76
+    },
+    "passed": false
+   },
+   "stoch_reversal": {
+    "trades": 894,
+    "perWeek": 6.84,
+    "winRate": 36,
+    "inProfit": 41,
+    "netR": -105.5,
+    "avgR": -0.12,
+    "profitFactor": 0.79,
+    "maxDrawdownR": 119.7,
+    "buy": {
+     "trades": 476,
+     "netR": -87.2
+    },
+    "sell": {
+     "trades": 418,
+     "netR": -18.3
+    },
+    "inSample": {
+     "trades": 565,
+     "winRate": 36,
+     "netR": -75,
+     "profitFactor": 0.77
+    },
+    "unseen": {
+     "trades": 329,
+     "winRate": 38,
+     "netR": -30.4,
+     "profitFactor": 0.83
+    },
+    "passed": false
+   },
+   "engulfing_1h": {
+    "trades": 269,
+    "perWeek": 2.06,
+    "winRate": 31,
+    "inProfit": 37,
+    "netR": -24.1,
+    "avgR": -0.09,
+    "profitFactor": 0.86,
+    "maxDrawdownR": 43.9,
+    "buy": {
+     "trades": 103,
+     "netR": -8.9
+    },
+    "sell": {
+     "trades": 166,
+     "netR": -15.2
+    },
+    "inSample": {
+     "trades": 170,
+     "winRate": 31,
+     "netR": -21.1,
+     "profitFactor": 0.82
+    },
+    "unseen": {
+     "trades": 99,
+     "winRate": 33,
+     "netR": -3.1,
+     "profitFactor": 0.95
+    },
+    "passed": false
+   },
+   "engulfing_4h": {
+    "trades": 81,
+    "perWeek": 0.62,
+    "winRate": 19,
+    "inProfit": 49,
+    "netR": 6.4,
+    "avgR": 0.08,
+    "profitFactor": 1.29,
+    "maxDrawdownR": 4.6,
+    "buy": {
+     "trades": 34,
+     "netR": 4.5
+    },
+    "sell": {
+     "trades": 47,
+     "netR": 1.9
+    },
+    "inSample": {
+     "trades": 54,
+     "winRate": 17,
+     "netR": 4.1,
+     "profitFactor": 1.28
+    },
+    "unseen": {
+     "trades": 27,
+     "winRate": 25,
+     "netR": 2.3,
+     "profitFactor": 1.3
+    },
+    "passed": true
+   },
+   "morning_evening_star": {
+    "trades": 40,
+    "perWeek": 0.31,
+    "winRate": 11,
+    "inProfit": 53,
+    "netR": 1.4,
+    "avgR": 0.03,
+    "profitFactor": 1.12,
+    "maxDrawdownR": 3,
+    "buy": {
+     "trades": 20,
+     "netR": -5.7
+    },
+    "sell": {
+     "trades": 20,
+     "netR": 7
+    },
+    "inSample": {
+     "trades": 26,
+     "winRate": 0,
+     "netR": -0.1,
+     "profitFactor": 0.99
+    },
+    "unseen": {
+     "trades": 14,
+     "winRate": 20,
+     "netR": 1.4,
+     "profitFactor": 1.3
+    },
+    "passed": false
+   },
+   "three_soldiers_crows": {
+    "trades": 20,
+    "perWeek": 0.15,
+    "winRate": 31,
+    "inProfit": 45,
+    "netR": 0,
+    "avgR": 0,
+    "profitFactor": 1,
+    "maxDrawdownR": 3.3,
+    "buy": {
+     "trades": 7,
+     "netR": -1.7
+    },
+    "sell": {
+     "trades": 13,
+     "netR": 1.7
+    },
+    "inSample": {
+     "trades": 13,
+     "winRate": 36,
+     "netR": 1.1,
+     "profitFactor": 1.14
+    },
+    "unseen": {
+     "trades": 7,
+     "winRate": 20,
+     "netR": -1.1,
+     "profitFactor": 0.76
+    },
+    "passed": false
+   },
+   "pin_bar_1h": {
+    "trades": 224,
+    "perWeek": 1.71,
+    "winRate": 28,
+    "inProfit": 33,
+    "netR": -41.9,
+    "avgR": -0.19,
+    "profitFactor": 0.73,
+    "maxDrawdownR": 56,
+    "buy": {
+     "trades": 104,
+     "netR": -31.7
+    },
+    "sell": {
+     "trades": 120,
+     "netR": -10.2
+    },
+    "inSample": {
+     "trades": 134,
+     "winRate": 28,
+     "netR": -27.7,
+     "profitFactor": 0.71
+    },
+    "unseen": {
+     "trades": 90,
+     "winRate": 28,
+     "netR": -14.3,
+     "profitFactor": 0.76
+    },
+    "passed": false
+   },
+   "fair_value_gap": {
+    "trades": 276,
+    "perWeek": 2.11,
+    "winRate": 32,
+    "inProfit": 39,
+    "netR": -11.1,
+    "avgR": -0.04,
+    "profitFactor": 0.93,
+    "maxDrawdownR": 38.7,
+    "buy": {
+     "trades": 117,
+     "netR": -15.4
+    },
+    "sell": {
+     "trades": 159,
+     "netR": 4.3
+    },
+    "inSample": {
+     "trades": 176,
+     "winRate": 29,
+     "netR": -27.1,
+     "profitFactor": 0.77
+    },
+    "unseen": {
+     "trades": 100,
+     "winRate": 39,
+     "netR": 15.9,
+     "profitFactor": 1.3
+    },
+    "passed": false
+   },
+   "order_block": {
+    "trades": 209,
+    "perWeek": 1.6,
+    "winRate": 33,
+    "inProfit": 40,
+    "netR": -5.5,
+    "avgR": -0.03,
+    "profitFactor": 0.96,
+    "maxDrawdownR": 38,
+    "buy": {
+     "trades": 88,
+     "netR": -17.2
+    },
+    "sell": {
+     "trades": 121,
+     "netR": 11.7
+    },
+    "inSample": {
+     "trades": 130,
+     "winRate": 35,
+     "netR": 3.4,
+     "profitFactor": 1.04
+    },
+    "unseen": {
+     "trades": 79,
+     "winRate": 29,
+     "netR": -8.9,
+     "profitFactor": 0.83
+    },
+    "passed": false
+   },
+   "break_of_structure": {
+    "trades": 322,
+    "perWeek": 2.46,
+    "winRate": 31,
+    "inProfit": 36,
+    "netR": -33,
+    "avgR": -0.1,
+    "profitFactor": 0.84,
+    "maxDrawdownR": 48.6,
+    "buy": {
+     "trades": 126,
+     "netR": -19.8
+    },
+    "sell": {
+     "trades": 196,
+     "netR": -13.2
+    },
+    "inSample": {
+     "trades": 200,
+     "winRate": 31,
+     "netR": -26,
+     "profitFactor": 0.81
+    },
+    "unseen": {
+     "trades": 122,
+     "winRate": 32,
+     "netR": -7,
+     "profitFactor": 0.91
+    },
+    "passed": false
+   },
+   "liquidity_sweep": {
+    "trades": 546,
+    "perWeek": 4.18,
+    "winRate": 40,
+    "inProfit": 42,
+    "netR": -41.2,
+    "avgR": -0.08,
+    "profitFactor": 0.87,
+    "maxDrawdownR": 50,
+    "buy": {
+     "trades": 286,
+     "netR": -48.4
+    },
+    "sell": {
+     "trades": 260,
+     "netR": 7.1
+    },
+    "inSample": {
+     "trades": 350,
+     "winRate": 39,
+     "netR": -36.4,
+     "profitFactor": 0.83
+    },
+    "unseen": {
+     "trades": 196,
+     "winRate": 43,
+     "netR": -4.9,
+     "profitFactor": 0.96
+    },
+    "passed": false
+   },
+   "supply_demand_zone": {
+    "trades": 9,
+    "perWeek": 0.07,
+    "winRate": 0,
+    "inProfit": 56,
+    "netR": 0.5,
+    "avgR": 0.05,
+    "profitFactor": 1.19,
+    "maxDrawdownR": 2.1,
+    "buy": {
+     "trades": 4,
+     "netR": -1.1
+    },
+    "sell": {
+     "trades": 5,
+     "netR": 1.6
+    },
+    "inSample": {
+     "trades": 9,
+     "winRate": 0,
+     "netR": 0.5,
+     "profitFactor": 1.19
+    },
+    "unseen": {
+     "trades": 0,
+     "winRate": null,
+     "netR": 0,
+     "profitFactor": null
+    },
+    "passed": false
+   }
+  }
+ }
+}

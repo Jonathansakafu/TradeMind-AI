@@ -20,6 +20,7 @@ const navItems = [
   { path: "/analytics", labelKey: "nav.aiAnalytics", icon: BarChart2 },
   { path: "/ask-ai", labelKey: "nav.askAI", icon: Sparkles },
   { path: "/live", labelKey: "nav.liveAnalysis", icon: Zap },
+  { path: "/robot", labelKey: "nav.autoRobot", icon: Bot },
   { path: "/mt5", labelKey: "nav.mt5AutoTrade", icon: Bot },
   { path: "/tradingview", labelKey: "nav.tradingView", icon: Webhook },
   { path: "/session", labelKey: "nav.tradingRobot", icon: Target },

@@ -68,8 +68,9 @@ exports.getSignals = async (req, res) => {
 exports.updateSignalStatus = async (req, res) => {
   try {
     const { status, mt5Response } = req.body;
-    const signal = await MT5Signal.findByIdAndUpdate(
-      req.params.id,
+    // Fixed 2026-12-03: only the signal's owner may change it.
+    const signal = await MT5Signal.findOneAndUpdate(
+      { _id: req.params.id, user: req.user._id },
       {
         status,
         mt5Response,
@@ -78,6 +79,24 @@ exports.updateSignalStatus = async (req, res) => {
       { new: true }
     );
     res.json(signal);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
+// The EA key for the signed-in user (created on first use). The MT5 page
+// puts it in the EA it generates.
+exports.getEaKey = async (req, res) => {
+  try {
+    const User = require("../models/User");
+    const user = await User.findById(req.user._id).select("+eaKey");
+    if (!user.eaKey) {
+      user.eaKey = crypto.randomBytes(24).toString("hex");
+      // updateOne, not save(): no re-validation of the rest of an old user doc.
+      await User.updateOne({ _id: user._id, eaKey: null }, { eaKey: user.eaKey });
+      user.eaKey = (await User.findById(user._id).select("+eaKey")).eaKey; // another tab may have won
+    }
+    res.json({ key: user.eaKey });
   } catch (err) {
     res.status(500).json({ message: err.message });
   }

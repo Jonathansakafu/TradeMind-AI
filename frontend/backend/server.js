@@ -58,6 +58,7 @@ app.use("/api/mt5", require("./routes/mt5PublicRoutes"));
 app.use("/api/sessions", require("./routes/sessionRoutes"));
 app.use("/api/quick-trade-bot", require("./routes/quickTradeBotRoutes"));
 app.use("/api/cron", require("./routes/cronRoutes"));
+app.use("/api/robot", require("./routes/robotRoutes"));
 app.use("/api/tradingview", require("./routes/tradingviewRoutes"));
 app.use("/api/push", require("./routes/pushRoutes"));
 
@@ -121,4 +122,8 @@ app.listen(PORT, async () => {
   // this interval is left in place as a harmless bonus for whenever the
   // server is already awake between those external pings.
   setInterval(runAutoGenerate, 15 * 60 * 1000);
+
+  // Auto-trading robot (services/robot/engine.js): every 2 minutes while
+  // the server is awake; each cron cycle runs it too (services/cronJobs.js).
+  require("./services/robot/engine").start();
 });

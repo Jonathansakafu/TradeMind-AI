@@ -98,6 +98,13 @@ async function runCycle() {
       );
     }
   }
+  // Auto-trading robot accounts (services/robot/engine.js).
+  try {
+    await require("./robot/engine").runAll();
+  } catch (err) {
+    console.error("Robot run failed:", err.message);
+  }
+
   // Trail the stops of open strategy signals (services/ruleStrategy.js)
   // before scoring, so the score uses the stop the trader was told.
   try {

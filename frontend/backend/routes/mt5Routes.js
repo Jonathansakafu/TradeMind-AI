@@ -4,6 +4,7 @@ const {
   getSignals,
   updateSignalStatus,
   getStats,
+  getEaKey,
 } = require("../controllers/mt5Controller");
 const { protect } = require("../middleware/authMiddleware");
 
@@ -17,5 +18,6 @@ router.post("/signal", protect, sendSignal);
 router.get("/signals", protect, getSignals);
 router.put("/signal/:id/status", protect, updateSignalStatus);
 router.get("/stats", protect, getStats);
+router.get("/ea-key", protect, getEaKey);
 
 module.exports = router;

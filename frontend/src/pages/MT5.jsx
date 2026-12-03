@@ -1,5 +1,7 @@
 import { useState } from "react";
+import axios from "axios";
 import MainLayout from "../layouts/MainLayout";
+import { Link } from "react-router-dom";
 import {
   Zap, CheckCircle, XCircle, Clock,
   TrendingUp, TrendingDown, Copy, Check, ExternalLink,
@@ -46,7 +48,11 @@ function MT5() {
   };
 
   const SERVER_URL = API_URL;
-  const MT5_ENDPOINT = `${SERVER_URL}/api/mt5/pending?userId=${user._id}`;
+  // The EA key (User.eaKey) proves the EA is this user's; without it the
+  // public EA endpoints refuse (added 2026-12-03).
+  const { data: eaKeyData } = useResource("mt5-ea-key", () => axios.get(`${API_URL}/api/mt5/ea-key`, { headers }).then((r) => r.data), 60 * 60 * 1000);
+  const eaKey = eaKeyData?.key || "";
+  const MT5_ENDPOINT = `${SERVER_URL}/api/mt5/pending?userId=${user._id}&key=${eaKey}`;
   const MT5_EXECUTED_ENDPOINT = `${SERVER_URL}/api/mt5/executed`;
   const MT5_REPORT_TRADE_ENDPOINT = `${SERVER_URL}/api/mt5/report-trade`;
 
@@ -99,6 +105,7 @@ input string ServerURL = "${MT5_ENDPOINT}";
 input string ExecutedURL = "${MT5_EXECUTED_ENDPOINT}";
 input string ReportTradeURL = "${MT5_REPORT_TRADE_ENDPOINT}";
 input string AccountUserId = "${user._id}";
+input string EAKey = "${eaKey}";
 input double DefaultLotSize = ${lotSize};
 input int    CheckIntervalSeconds = 10;
 input bool   EnableAutoTrading = true;
@@ -169,6 +176,7 @@ void ReportClosedTrade(ulong ticket, string symbol, string direction,
    string headers = "Content-Type: application/json\\r\\n";
    string body = "{"
       + "\\"userId\\":\\"" + AccountUserId + "\\","
+      + "\\"key\\":\\"" + EAKey + "\\","
       + "\\"ticket\\":" + IntegerToString(ticket) + ","
       + "\\"symbol\\":\\"" + symbol + "\\","
       + "\\"direction\\":\\"" + direction + "\\","
@@ -290,6 +298,18 @@ void OnDeinit(const int reason) {
     <MainLayout>
 
       <SessionBanner className="mb-6" />
+
+      {/* The cloud robot (pages/Robot.jsx) needs no EA or open terminal. */}
+      <Link to="/robot" className="flex items-center gap-3 mb-6 rounded-2xl border border-green-500/30 bg-green-500/10 p-4 hover:bg-green-500/15 transition">
+        <Zap className="text-green-500 flex-shrink-0" size={22} />
+        <div className="text-sm">
+          <p className="font-bold text-slate-900 dark:text-white">New: Auto Trading Robot</p>
+          <p className="text-slate-500 dark:text-slate-400 text-xs mt-0.5">Log in with your MT4/MT5 account and choose from 35 backtested strategies — runs in the cloud, no EA to install, your computer can be off.</p>
+        </div>
+      </Link>
+      {eaKey && (
+        <p className="text-xs text-amber-600 dark:text-amber-400 mb-4">Security update (Dec 2026): the EA now includes a private key. If your EA stopped receiving signals, download it again below.</p>
+      )}
 
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
