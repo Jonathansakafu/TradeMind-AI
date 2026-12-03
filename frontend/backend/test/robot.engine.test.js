@@ -286,3 +286,20 @@ test("repeated errors are logged once an hour", async () => {
   for (let k = 0; k < 4; k++) await engine.runAll({ now: NOW + k * 120e3, market: marketAt(4000), brokers: () => b });
   assert.equal(await RobotEvent.countDocuments({ account: acc._id, message: /MetaApi is down/ }), 1);
 });
+
+test("a stopped (UNDEPLOYED) MetaApi terminal is started again, at most every 10 minutes", async () => {
+  let deploys = 0, state = "UNDEPLOYED";
+  const b = { ...fakeBroker({ type: "demo" }), status: async () => (state === "CONNECTED" ? { connected: true } : { connected: false, state, message: "stopped" }), deploy: async () => { deploys++; } };
+  const acc = await liveAccount({ connection: { status: "connecting" }, running: false, accountType: "unknown" });
+  await engine.runAll({ now: NOW, market: marketAt(4000), brokers: () => b });
+  assert.equal(deploys, 1);
+  let saved = await RobotAccount.findById(acc._id);
+  assert.equal(saved.connection.status, "connecting");
+  assert.ok(saved.deployRequestedAt);
+  await engine.runAll({ now: NOW + 60e3, market: marketAt(4000), brokers: () => b });
+  assert.equal(deploys, 1, "not again within 10 minutes");
+  state = "CONNECTED";
+  await engine.runAll({ now: NOW + 120e3, market: marketAt(4000), brokers: () => b });
+  saved = await RobotAccount.findById(acc._id);
+  assert.equal(saved.connection.status, "connected");
+});

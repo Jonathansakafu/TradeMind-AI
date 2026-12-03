@@ -193,6 +193,23 @@ async function syncConnection(acc, broker) {
   }
   const st = await broker.status(acc);
   if (!st.connected) {
+    // A stopped terminal (never started, stopped from MetaApi's dashboard or
+    // by MetaApi) can't log in: start it -- at most every 10 minutes, so a
+    // terminal that fails to start isn't hammered. Also retried after a
+    // failed start.
+    if (["UNDEPLOYED", "CREATED", "DEPLOY_FAILED"].includes(st.state) && broker.deploy
+      && Date.now() - new Date(acc.deployRequestedAt || 0).getTime() > 10 * 60e3) {
+      try {
+        await broker.deploy(acc);
+        acc.deployRequestedAt = new Date();
+        acc.connection = { status: "connecting", message: "Starting the cloud terminal and logging in -- this can take a few minutes.", checkedAt: new Date() };
+        await log(acc, "info", "The MetaApi cloud terminal was stopped; starting it.");
+      } catch (err) {
+        acc.deployRequestedAt = new Date();
+        acc.connection = { status: "error", message: `Could not start the cloud terminal: ${err.message}`, code: err.code || null, checkedAt: new Date() };
+      }
+      return false;
+    }
     const failed = st.state === "DEPLOY_FAILED";
     acc.connection = { status: failed ? "error" : "connecting", message: st.message, checkedAt: new Date() };
     return false;

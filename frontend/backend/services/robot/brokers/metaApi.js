@@ -118,6 +118,7 @@ async function status(acc) {
   const connected = data.state === "DEPLOYED" && data.connectionStatus === "CONNECTED";
   const message = connected ? "Connected to the broker"
     : data.state === "DEPLOY_FAILED" ? "MetaApi could not start the terminal for this account."
+    : data.state === "UNDEPLOYED" ? "The cloud terminal is stopped -- starting it."
     : data.connectionStatus === "DISCONNECTED_FROM_BROKER" ? "The terminal is running but not logged in to the broker (wrong password or server?)."
     : ["CREATED", "DEPLOYING", "DEPLOYED"].includes(data.state) ? "Starting the cloud terminal and logging in -- this can take a few minutes."
     : `MetaApi state: ${data.state}`;

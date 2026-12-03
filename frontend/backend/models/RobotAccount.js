@@ -13,6 +13,7 @@ const robotAccountSchema = new mongoose.Schema({
   label: { type: String, default: "" },
   brokerAccountId: { type: String, default: null }, // MetaApi account id
   region: { type: String, default: null },
+  deployRequestedAt: { type: Date, default: null }, // last time the robot asked MetaApi to start the terminal
   // What the broker says: "demo" or "live" (MetaApi account-information type).
   accountType: { type: String, enum: ["demo", "live", "unknown"], default: "unknown" },
   connection: {
